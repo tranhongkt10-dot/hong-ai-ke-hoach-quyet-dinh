@@ -79,7 +79,7 @@ I. CĂN CỨ XÂY DỰNG KẾ HOẠCH
 7. Kế hoạch thực hiện nhiệm vụ năm học 2026–2027 và văn bản hướng dẫn công tác thư viện, thiết bị của cơ quan quản lý giáo dục địa phương sau khi được ban hành.
 8. Kế hoạch giáo dục nhà trường năm học 2026–2027 và điều kiện thực tế của ${scope}.
 
-Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp lý ban đầu cần đối chiếu bản chính thức, tình trạng hiệu lực, sửa đổi và phạm vi áp dụng trước khi ký. Mục 6–7 phải cập nhật đúng số, ngày, cơ quan ban hành và nội dung thực tế; không tự tạo số hiệu công văn địa phương.
+Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp lý ban đầu cần đối chiếu bản chính thức, tình trạng hiệu lực, sửa đổi và phạm vi áp dụng trước khi ký. Mục 7–8 phải cập nhật đúng số, ngày, cơ quan ban hành và nội dung thực tế; không tự tạo số hiệu công văn địa phương.
 
 II. ĐẶC ĐIỂM TÌNH HÌNH
 
