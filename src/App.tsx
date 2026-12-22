@@ -43,7 +43,8 @@ export default function App() {
   }
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
-    const isLibraryPlan = docType==='Kế hoạch' && /thư viện|thiết bị|văn hóa đọc/i.test(subject+' '+scope)
+    const librarySignal = /thư\\s*viện|thiết\\s*bị|văn\\s*hóa\\s*đọc/i.test([subject,scope,source,notes].join(' '))
+    const isLibraryPlan = docType==='Kế hoạch' && librarySignal
     if(isLibraryPlan){
       setBusy(true);setNotice('')
       const draft=buildLibraryPlanDraft(subject.trim(),scope,source,notes)
