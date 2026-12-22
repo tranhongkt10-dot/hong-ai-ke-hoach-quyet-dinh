@@ -23,9 +23,16 @@ export const LIBRARY_REFERENCES = [
   {
     title: 'Thông tư 13/2025/TT-BGDĐT ngày 12/6/2025',
     issuer: 'Bộ Giáo dục và Đào tạo',
-    relevance: 'Phân quyền, phân cấp và phân định thẩm quyền trong lĩnh vực giáo dục; chỉ dùng khi nội dung kế hoạch liên quan.',
+    relevance: 'Điều chỉnh phân quyền, phân cấp và thay đổi một số đầu mối thẩm quyền tại Điều 25, Điều 26 của quy định tiêu chuẩn thư viện ban hành kèm Thông tư 16/2022/TT-BGDĐT.',
     url: 'https://vbpl.vn/',
-    note: 'Cần đối chiếu nhiệm vụ, thẩm quyền cụ thể trước khi viện dẫn.'
+    note: 'Đọc cùng Thông tư 27/2025/TT-BGDĐT; không viện dẫn riêng các thẩm quyền đánh giá, công nhận đã bị bãi bỏ sau đó.'
+  },
+  {
+    title: 'Thông tư 27/2025/TT-BGDĐT ngày 31/12/2025',
+    issuer: 'Bộ Giáo dục và Đào tạo',
+    relevance: 'Sửa đổi quy định tự đánh giá thư viện: người làm công tác thư viện lập báo cáo tự đánh giá, Hiệu trưởng kiểm tra, phê duyệt; cơ sở giáo dục hằng năm tự đánh giá và báo cáo cơ quan quản lý giáo dục cấp trên; đồng thời bãi bỏ một số quy định về đánh giá, công nhận thư viện.',
+    url: 'https://chinhphu.vn/?classid=1&docid=216773&orggroupid=4&pageid=27160',
+    note: 'Có hiệu lực từ 31/12/2025; đối chiếu chính văn và các điều khoản sửa đổi trước khi lập hồ sơ năm học.'
   },
   {
     title: 'Nghị định 30/2020/NĐ-CP ngày 05/3/2020',
@@ -65,11 +72,12 @@ I. CĂN CỨ XÂY DỰNG KẾ HOẠCH
 
 1. Luật Thư viện số 46/2019/QH14 ngày 21/11/2019; đối chiếu nội dung đã được sửa đổi, bổ sung theo Văn bản hợp nhất số 39/VBHN-VPQH ngày 16/3/2026 của Văn phòng Quốc hội.
 2. Nghị định số 93/2020/NĐ-CP ngày 18/8/2020 của Chính phủ quy định chi tiết một số điều của Luật Thư viện.
-3. Thông tư số 16/2022/TT-BGDĐT ngày 22/11/2022 của Bộ trưởng Bộ Giáo dục và Đào tạo ban hành Quy định tiêu chuẩn thư viện cơ sở giáo dục mầm non và phổ thông, cùng các văn bản sửa đổi, bổ sung còn hiệu lực tại thời điểm ban hành.
-4. Thông tư số 13/2025/TT-BGDĐT ngày 12/6/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo về phân quyền, phân cấp và phân định thẩm quyền trong lĩnh vực giáo dục (chỉ viện dẫn khi nội dung kế hoạch liên quan).
-5. Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ về công tác văn thư (đối với thể thức văn bản hành chính).
-6. Kế hoạch thực hiện nhiệm vụ năm học 2026–2027 và văn bản hướng dẫn công tác thư viện, thiết bị của cơ quan quản lý giáo dục địa phương sau khi được ban hành.
-7. Kế hoạch giáo dục nhà trường năm học 2026–2027 và điều kiện thực tế của ${scope}.
+3. Thông tư số 16/2022/TT-BGDĐT ngày 22/11/2022 của Bộ trưởng Bộ Giáo dục và Đào tạo ban hành Quy định tiêu chuẩn thư viện cơ sở giáo dục mầm non và phổ thông.
+4. Thông tư số 13/2025/TT-BGDĐT ngày 12/6/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo sửa đổi, phân định một số thẩm quyền liên quan đến tiêu chuẩn thư viện trong bối cảnh tổ chức chính quyền địa phương hai cấp.
+5. Thông tư số 27/2025/TT-BGDĐT ngày 31/12/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo sửa đổi, bổ sung và bãi bỏ một số quy định tại Thông tư số 16/2022/TT-BGDĐT, trong đó có quy định về tự đánh giá, báo cáo và đánh giá, công nhận thư viện.
+6. Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ về công tác văn thư (đối với thể thức văn bản hành chính).
+7. Kế hoạch thực hiện nhiệm vụ năm học 2026–2027 và văn bản hướng dẫn công tác thư viện, thiết bị của cơ quan quản lý giáo dục địa phương sau khi được ban hành.
+8. Kế hoạch giáo dục nhà trường năm học 2026–2027 và điều kiện thực tế của ${scope}.
 
 Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp lý ban đầu cần đối chiếu bản chính thức, tình trạng hiệu lực, sửa đổi và phạm vi áp dụng trước khi ký. Mục 6–7 phải cập nhật đúng số, ngày, cơ quan ban hành và nội dung thực tế; không tự tạo số hiệu công văn địa phương.
 
@@ -111,7 +119,7 @@ IV. CHỈ TIÊU VÀ KẾT QUẢ PHẤN ĐẤU
 3. 100% thiết bị dạy học được kiểm tra tình trạng trước khi đưa vào sử dụng; việc mượn, trả, sửa chữa được ghi nhận.
 4. Duy trì phục vụ tại 02 điểm trường; thực hiện 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo phân công và thời khóa biểu được duyệt; thống kê số tiết thực tế, lớp tham gia và sản phẩm học sinh.
 5. Tổ chức giới thiệu sách theo chủ điểm và hoạt động hưởng ứng Ngày Sách và Văn hóa đọc Việt Nam theo hướng dẫn của cấp có thẩm quyền.
-6. Thực hiện hồ sơ quản lý, thống kê, báo cáo và tự đánh giá thư viện cuối năm theo quy định.
+6. Người làm công tác thư viện lập báo cáo tự đánh giá hoạt động thư viện hằng năm; Hiệu trưởng kiểm tra, phê duyệt; nhà trường báo cáo cơ quan quản lý giáo dục cấp trên theo quy định hiện hành.
 7. Sau kiểm kê, chốt chỉ tiêu cụ thể về tổng số bản sách, lượt bạn đọc, lượt mượn, số tiết/hoạt động đọc, tỷ lệ lớp tham gia, tỷ lệ thiết bị sử dụng được và số thiết bị cần sửa chữa.
 
 V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
@@ -152,8 +160,8 @@ V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 6. Kiểm tra, đánh giá và báo cáo
 - Theo dõi thường xuyên việc thực hiện kế hoạch; kiểm tra hồ sơ, chất lượng phục vụ, tình trạng tài nguyên và thiết bị.
 - Thống kê lượt bạn đọc, lượt mượn, số tiết/hoạt động đọc, lớp tham gia, thiết bị được khai thác và tình trạng thiết bị.
-- Tự đánh giá thư viện cuối năm theo tiêu chuẩn hiện hành; thu thập minh chứng trung thực, đối chiếu từng tiêu chí, xác định điểm mạnh, hạn chế và kế hoạch cải tiến.
-- Báo cáo định kỳ, đột xuất theo yêu cầu của Hiệu trưởng và cơ quan quản lý; chỉ gửi số liệu đã được kiểm tra, thống nhất.
+- Người làm công tác thư viện lập báo cáo tự đánh giá hoạt động thư viện hằng năm theo tiêu chuẩn hiện hành; Hiệu trưởng kiểm tra, phê duyệt. Thu thập minh chứng trung thực, đối chiếu từng tiêu chí, xác định điểm mạnh, hạn chế và kế hoạch cải tiến; nhà trường báo cáo cơ quan quản lý giáo dục cấp trên. Không tự ghi kết quả “được công nhận” khi chưa có quyết định hợp lệ.
+- Báo cáo định kỳ, đột xuất theo yêu cầu của Hiệu trưởng và cơ quan quản lý giáo dục cấp trên; chỉ gửi số liệu đã được kiểm tra, thống nhất. Thực hiện quy trình tự đánh giá theo Thông tư 16/2022/TT-BGDĐT đã được sửa đổi, bổ sung bởi Thông tư 13/2025/TT-BGDĐT và Thông tư 27/2025/TT-BGDĐT.
 
 VI. TIẾN ĐỘ THỰC HIỆN
 
@@ -246,5 +254,5 @@ GHI CHÚ KIỂM SOÁT
 - Đây là bản tham mưu chuyên môn có nội dung triển khai và phụ lục, không phải xác nhận pháp lý tự động.
 - Chưa có văn bản hướng dẫn năm học 2026–2027 của địa phương trong hồ sơ đầu vào; không tự tạo số hiệu hoặc mốc báo cáo.
 - Chỉ tiêu 100% là mục tiêu quản trị đề xuất, cần Hiệu trưởng xem xét tính khả thi và phê duyệt.
-- Phải rà soát văn bản sửa đổi sau Thông tư 16/2022/TT-BGDĐT trước khi trình ký; không dùng tiêu chuẩn cũ đã bị thay thế.${sourceBlock}${noteBlock}`
+- Đã đối chiếu các sửa đổi liên quan của Thông tư 13/2025/TT-BGDĐT và Thông tư 27/2025/TT-BGDĐT; vẫn phải kiểm tra bản chính thức, hiệu lực và hướng dẫn địa phương tại ngày ký.${sourceBlock}${noteBlock}`
 }
