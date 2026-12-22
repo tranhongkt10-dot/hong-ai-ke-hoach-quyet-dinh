@@ -50,15 +50,15 @@ const MONTHS = [
   ['Tháng 6–7/2027','Bảo quản, sắp xếp tài nguyên và thiết bị trong hè; chuẩn bị điều kiện phục vụ năm học mới.','Danh mục bảo quản; biên bản kiểm tra; đề xuất chuẩn bị năm học mới.']
 ]
 
-const timelineText = () => MONTHS.map((r,i) => \`${i+1}. ${r[0]}\\n   Nội dung: ${r[1]}\\n   Sản phẩm: ${r[2]}\`).join('\\n')
+const timelineText = () => MONTHS.map((r,i) => `${i+1}. ${r[0]}\\n   Nội dung: ${r[1]}\\n   Sản phẩm: ${r[2]}`).join('\\n')
 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
   const timeline = timelineText()
-  const refs = LIBRARY_REFERENCES.map((r,i) => \`${i+1}. ${r.title} — ${r.issuer}\\n   Liên quan: ${r.relevance}\\n   Nguồn: ${r.url}\\n   Lưu ý: ${r.note}\`).join('\\n')
-  const sourceBlock = source.trim() ? \`\\n\\nVăn bản/nội dung nguồn người dùng cung cấp để đối chiếu:\\n${source.trim()}\` : ''
-  const noteBlock = notes.trim() ? \`\\n\\nYêu cầu riêng cần tích hợp: ${notes.trim()}\` : ''
-  return \`KẾ HOẠCH
+  const refs = LIBRARY_REFERENCES.map((r,i) => `${i+1}. ${r.title} — ${r.issuer}\\n   Liên quan: ${r.relevance}\\n   Nguồn: ${r.url}\\n   Lưu ý: ${r.note}`).join('\\n')
+  const sourceBlock = source.trim() ? `\\n\\nVăn bản/nội dung nguồn người dùng cung cấp để đối chiếu:\\n${source.trim()}` : ''
+  const noteBlock = notes.trim() ? `\\n\\nYêu cầu riêng cần tích hợp: ${notes.trim()}` : ''
+  return `KẾ HOẠCH
 Hoạt động thư viện${equipment ? ' và quản lý, sử dụng thiết bị dạy học' : ''} năm học 2026–2027
 
 I. CĂN CỨ XÂY DỰNG KẾ HOẠCH
@@ -246,5 +246,5 @@ GHI CHÚ KIỂM SOÁT
 - Đây là bản tham mưu chuyên môn có nội dung triển khai và phụ lục, không phải xác nhận pháp lý tự động.
 - Chưa có văn bản hướng dẫn năm học 2026–2027 của địa phương trong hồ sơ đầu vào; không tự tạo số hiệu hoặc mốc báo cáo.
 - Chỉ tiêu 100% là mục tiêu quản trị đề xuất, cần Hiệu trưởng xem xét tính khả thi và phê duyệt.
-- Phải rà soát văn bản sửa đổi sau Thông tư 16/2022/TT-BGDĐT trước khi trình ký; không dùng tiêu chuẩn cũ đã bị thay thế.${sourceBlock}${noteBlock}\`
+- Phải rà soát văn bản sửa đổi sau Thông tư 16/2022/TT-BGDĐT trước khi trình ký; không dùng tiêu chuẩn cũ đã bị thay thế.${sourceBlock}${noteBlock}`
 }
