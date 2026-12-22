@@ -50,16 +50,16 @@ const MONTHS = [
   ['Tháng 6–7/2027','Bảo quản, sắp xếp tài nguyên và thiết bị trong hè; chuẩn bị điều kiện phục vụ năm học mới.','Danh mục bảo quản; biên bản kiểm tra; đề xuất chuẩn bị năm học mới.']
 ]
 
-const timelineText = () => MONTHS.map((r,i) => \`\${i+1}. \${r[0]}\\n   Nội dung: \${r[1]}\\n   Sản phẩm: \${r[2]}\`).join('\\n')
+const timelineText = () => MONTHS.map((r,i) => \`${i+1}. ${r[0]}\\n   Nội dung: ${r[1]}\\n   Sản phẩm: ${r[2]}\`).join('\\n')
 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
   const timeline = timelineText()
-  const refs = LIBRARY_REFERENCES.map((r,i) => \`\${i+1}. \${r.title} — \${r.issuer}\\n   Liên quan: \${r.relevance}\\n   Nguồn: \${r.url}\\n   Lưu ý: \${r.note}\`).join('\\n')
-  const sourceBlock = source.trim() ? \`\\n\\nVăn bản/nội dung nguồn người dùng cung cấp để đối chiếu:\\n\${source.trim()}\` : ''
-  const noteBlock = notes.trim() ? \`\\n\\nYêu cầu riêng cần tích hợp: \${notes.trim()}\` : ''
+  const refs = LIBRARY_REFERENCES.map((r,i) => \`${i+1}. ${r.title} — ${r.issuer}\\n   Liên quan: ${r.relevance}\\n   Nguồn: ${r.url}\\n   Lưu ý: ${r.note}\`).join('\\n')
+  const sourceBlock = source.trim() ? \`\\n\\nVăn bản/nội dung nguồn người dùng cung cấp để đối chiếu:\\n${source.trim()}\` : ''
+  const noteBlock = notes.trim() ? \`\\n\\nYêu cầu riêng cần tích hợp: ${notes.trim()}\` : ''
   return \`KẾ HOẠCH
-Hoạt động thư viện\${equipment ? ' và quản lý, sử dụng thiết bị dạy học' : ''} năm học 2026–2027
+Hoạt động thư viện${equipment ? ' và quản lý, sử dụng thiết bị dạy học' : ''} năm học 2026–2027
 
 I. CĂN CỨ XÂY DỰNG KẾ HOẠCH
 
@@ -69,7 +69,7 @@ I. CĂN CỨ XÂY DỰNG KẾ HOẠCH
 4. Thông tư số 13/2025/TT-BGDĐT ngày 12/6/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo về phân quyền, phân cấp và phân định thẩm quyền trong lĩnh vực giáo dục (chỉ viện dẫn khi nội dung kế hoạch liên quan).
 5. Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ về công tác văn thư (đối với thể thức văn bản hành chính).
 6. Kế hoạch thực hiện nhiệm vụ năm học 2026–2027 và văn bản hướng dẫn công tác thư viện, thiết bị của cơ quan quản lý giáo dục địa phương sau khi được ban hành.
-7. Kế hoạch giáo dục nhà trường năm học 2026–2027 và điều kiện thực tế của \${scope}.
+7. Kế hoạch giáo dục nhà trường năm học 2026–2027 và điều kiện thực tế của ${scope}.
 
 Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp lý ban đầu cần đối chiếu bản chính thức, tình trạng hiệu lực, sửa đổi và phạm vi áp dụng trước khi ký. Mục 6–7 phải cập nhật đúng số, ngày, cơ quan ban hành và nội dung thực tế; không tự tạo số hiệu công văn địa phương.
 
@@ -157,7 +157,7 @@ V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 
 VI. TIẾN ĐỘ THỰC HIỆN
 
-\${timeline}
+${timeline}
 
 VII. TỔ CHỨC THỰC HIỆN
 
@@ -210,7 +210,7 @@ HIỆU TRƯỞNG
 
 PHỤ LỤC 1. TIẾN ĐỘ, SẢN PHẨM VÀ MINH CHỨNG
 
-\${timeline}
+${timeline}
 
 PHỤ LỤC 2. CHỈ TIÊU CẦN CHỐT SAU KIỂM KÊ
 1. Tổng số bản sách/tài liệu: [LẤY TỪ BIÊN BẢN KIỂM KÊ].
@@ -240,11 +240,11 @@ HỒ SƠ CẦN XÁC NHẬN TRƯỚC KHI TRÌNH KÝ
 6. Tình trạng hiệu lực, nội dung sửa đổi/bổ sung của từng văn bản tại ngày ký.
 
 DANH MỤC NGUỒN PHÁP LÝ ĐÃ ĐỊNH HƯỚNG TRA CỨU
-\${refs}
+${refs}
 
 GHI CHÚ KIỂM SOÁT
 - Đây là bản tham mưu chuyên môn có nội dung triển khai và phụ lục, không phải xác nhận pháp lý tự động.
 - Chưa có văn bản hướng dẫn năm học 2026–2027 của địa phương trong hồ sơ đầu vào; không tự tạo số hiệu hoặc mốc báo cáo.
 - Chỉ tiêu 100% là mục tiêu quản trị đề xuất, cần Hiệu trưởng xem xét tính khả thi và phê duyệt.
-- Phải rà soát văn bản sửa đổi sau Thông tư 16/2022/TT-BGDĐT trước khi trình ký; không dùng tiêu chuẩn cũ đã bị thay thế.\${sourceBlock}\${noteBlock}\`
+- Phải rà soát văn bản sửa đổi sau Thông tư 16/2022/TT-BGDĐT trước khi trình ký; không dùng tiêu chuẩn cũ đã bị thay thế.${sourceBlock}${noteBlock}\`
 }
