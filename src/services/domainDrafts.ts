@@ -109,7 +109,7 @@ IV. CHỈ TIÊU VÀ KẾT QUẢ PHẤN ĐẤU
 1. 100% tài nguyên thông tin và thiết bị thuộc phạm vi quản lý được kiểm kê, lập danh mục, ghi nhận tình trạng trong đợt rà soát đầu năm.
 2. 100% lớp được phổ biến nội quy, hướng dẫn sử dụng thư viện và hình thức tiếp cận sách phù hợp điều kiện nhà trường.
 3. 100% thiết bị dạy học được kiểm tra tình trạng trước khi đưa vào sử dụng; việc mượn, trả, sửa chữa được ghi nhận.
-4. Duy trì lịch phục vụ và hoạt động đọc theo kế hoạch được Hiệu trưởng phê duyệt; quan tâm cơ hội tiếp cận thư viện của học sinh ở các điểm trường.
+4. Duy trì phục vụ tại 02 điểm trường; thực hiện 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo phân công và thời khóa biểu được duyệt; thống kê số tiết thực tế, lớp tham gia và sản phẩm học sinh.
 5. Tổ chức giới thiệu sách theo chủ điểm và hoạt động hưởng ứng Ngày Sách và Văn hóa đọc Việt Nam theo hướng dẫn của cấp có thẩm quyền.
 6. Thực hiện hồ sơ quản lý, thống kê, báo cáo và tự đánh giá thư viện cuối năm theo quy định.
 7. Sau kiểm kê, chốt chỉ tiêu cụ thể về tổng số bản sách, lượt bạn đọc, lượt mượn, số tiết/hoạt động đọc, tỷ lệ lớp tham gia, tỷ lệ thiết bị sử dụng được và số thiết bị cần sửa chữa.
@@ -117,7 +117,7 @@ IV. CHỈ TIÊU VÀ KẾT QUẢ PHẤN ĐẤU
 V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 
 1. Tham mưu, xây dựng kế hoạch và quản lý hồ sơ
-- Tham mưu Hiệu trưởng ban hành kế hoạch hoạt động thư viện gắn với kế hoạch giáo dục nhà trường; phân công nhiệm vụ và lịch phục vụ theo tuần, tháng, học kỳ, năm học.
+- Tham mưu Hiệu trưởng ban hành kế hoạch hoạt động thư viện gắn với kế hoạch giáo dục nhà trường; phê duyệt lịch phục vụ tại 02 điểm trường, lịch luân chuyển sách và lịch 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo phân công chuyên môn.
 - Rà soát, cập nhật văn bản pháp luật và hướng dẫn chuyên môn của Bộ Giáo dục và Đào tạo, cơ quan quản lý giáo dục địa phương; lưu danh mục văn bản và bản điện tử/bản giấy.
 - Quản lý sổ đăng ký, sổ mượn trả, hồ sơ kiểm kê, hồ sơ thanh lọc, theo dõi thiết bị, báo cáo và minh chứng theo quy định.
 - Tham mưu nội quy thư viện; quy trình mượn trả, bảo quản, xử lý tài liệu hư hỏng và khai thác thiết bị.
@@ -144,7 +144,7 @@ V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 - Phối hợp kiểm tra việc bảo quản thiết bị tại lớp, phòng chức năng và các điểm trường; không tự ý sửa thiết bị có yêu cầu kỹ thuật hoặc nguy cơ mất an toàn.
 
 5. Phối hợp chuyên môn và tổ chức hoạt động tại các điểm trường
-- Nhân viên thư viện – thiết bị phối hợp tổ trưởng chuyên môn xây dựng kế hoạch theo tuần, tháng, học kỳ; giáo viên chủ nhiệm phối hợp tổ chức hoạt động đọc và quản lý sách luân chuyển tại lớp.
+- Nhân viên phụ trách thư viện – thiết bị tại điểm trường Trần Quốc Toản tham mưu kế hoạch theo tuần, tháng, học kỳ; quản lý hồ sơ, tài nguyên và thiết bị thuộc phạm vi được giao; phối hợp tổ trưởng chuyên môn, giáo viên chủ nhiệm tổ chức hoạt động đọc và luân chuyển sách tại lớp.
 - Với lớp 1, 2, nhân viên phụ trách phối hợp giáo viên thực hiện 04 tiết/tuần Giáo dục văn hóa đọc theo phân công và thời khóa biểu được duyệt; chuẩn bị sách, mục tiêu đọc, hoạt động trước–trong–sau khi đọc và sản phẩm đánh giá phù hợp năng lực học sinh. Ghi sổ/biểu theo dõi từng tiết, lớp, chủ đề và kết quả; không tự ý thay đổi phân công chuyên môn.
 - Xây dựng lịch phục vụ tại từng điểm trường, phân bổ tài nguyên luân chuyển hợp lý; bảo đảm học sinh ở các điểm trường có cơ hội tiếp cận sách.
 - Phối hợp Tổng phụ trách Đội, giáo viên và cha mẹ học sinh tổ chức ngày hội đọc, tiếp nhận tặng sách tự nguyện đúng quy định và kiểm soát chất lượng tài liệu.
