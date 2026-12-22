@@ -16,7 +16,8 @@
     "react-dom": "latest",
     "lucide-react": "latest",
     "pdfjs-dist": "4.10.38",
-    "mammoth": "1.9.0"
+    "mammoth": "1.9.0",
+    "docx": "^9.5.1"
   },
   "devDependencies": {
     "@types/react": "latest",
