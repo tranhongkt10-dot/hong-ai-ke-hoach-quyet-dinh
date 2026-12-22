@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { LEGAL_SOURCES } from './data/legalSources'
+import { DOCUMENT_PATTERNS, DOCUMENT_LEARNING_RULES } from './data/documentPatterns'
 import { extractDocumentText } from './services/documentParser'
 import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDrafts'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
@@ -27,6 +28,7 @@ export default function App() {
   const [result,setResult] = useState('')
   const [busy,setBusy] = useState(false)
   const [mobile,setMobile] = useState(false)
+  const [showPatterns,setShowPatterns] = useState(false)
   const [notice,setNotice] = useState('')
   const wordCount = useMemo(()=>source.trim().split(/\\s+/).filter(Boolean).length,[source])
   async function handleFile(file?: File){
@@ -119,7 +121,7 @@ export default function App() {
       <div className="brand"><div className="brand-mark"><BookOpen size={23}/></div><div><b>HỒNG AI</b><small>VĂN BẢN GIÁO DỤC</small></div>{mobile&&<button className="icon-btn close" onClick={()=>setMobile(false)}><X/></button>}</div>
       <div className="nav-label">KHÔNG GIAN LÀM VIỆC</div>
       <button className="nav-item active"><Sparkles size={18}/> Soạn thảo văn bản</button>
-      <button className="nav-item" onClick={()=>setNotice('Thư viện mẫu đang được phát triển.')}><BookOpen size={18}/> Thư viện biểu mẫu</button>
+      <button className={'nav-item '+(showPatterns?'active':'')} onClick={()=>setShowPatterns(v=>!v)}><BookOpen size={18}/> Thư viện biểu mẫu</button>
       <button className="nav-item" onClick={()=>setNotice('Chức năng lịch sử sẽ được bổ sung ở phiên bản tiếp theo.')}><FileText size={18}/> Lịch sử soạn thảo</button>
       <div className="side-bottom"><ShieldCheck size={18}/><span><b>Kiểm soát nội dung</b><small>Không tự tạo căn cứ pháp lý</small></span></div>
     </aside>
@@ -127,7 +129,17 @@ export default function App() {
       <header className="topbar"><button className="icon-btn hamburger" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Trang chủ <span>/</span> <b>Soạn thảo văn bản</b></div><div className="top-tag"><span/> BẢN DÙNG THỬ</div></header>
       <div className="content">
         <section className="welcome"><div><div className="eyebrow">TRỢ LÝ HÀNH CHÍNH GIÁO DỤC</div><h1>Biến văn bản chỉ đạo<br/><em>thành kế hoạch hành động.</em></h1><p>Tạo dự thảo kế hoạch, quyết định và văn bản nhà trường theo cấu trúc rõ ràng, có kiểm soát căn cứ và thông tin.</p></div><div className="welcome-art"><div className="art-ring"><FileText size={52}/><Sparkles className="spark" size={23}/></div><span>CHÍNH XÁC · MẠCH LẠC · DỄ KIỂM TRA</span></div></section>
-        <div className="section-heading"><div><span className="step">01</span><h2>Chọn loại văn bản</h2></div><small>Chọn mẫu phù hợp với mục đích sử dụng</small></div>
+        {showPatterns&&<section className="panel" style={{marginBottom:24}}>
+          <div className="panel-title"><div><span className="step">MẪU</span><h2>Kho cấu trúc văn bản đã nạp</h2></div><span className="draft-state"><span/> {DOCUMENT_PATTERNS.length} cấu trúc</span></div>
+          <p>Trợ lý sử dụng các mẫu này để nhận diện bố cục và tiêu chí chất lượng. Đây là kho tri thức cấu trúc, không phải dữ liệu huấn luyện mô hình AI.</p>
+          <div className="type-grid">{DOCUMENT_PATTERNS.map(pattern=><article key={pattern.id} className="type-card" style={{display:'block',textAlign:'left',cursor:'default'}}>
+            <b>{pattern.name}</b><small>{pattern.purpose}</small>
+            <small><strong>Bố cục:</strong> {pattern.structure.join(' → ')}</small>
+            <small><strong>Kiểm soát:</strong> {pattern.requiredChecks.join(' ')}</small>
+            {pattern.sampleBasis&&<small><strong>Mẫu tham chiếu:</strong> {pattern.sampleBasis}</small>}
+          </article>)}</div>
+          <div className="notice"><ShieldCheck size={16}/><span>{DOCUMENT_LEARNING_RULES.join(' • ')}</span></div>
+        </section>}\n        <div className="section-heading"><div><span className="step">01</span><h2>Chọn loại văn bản</h2></div><small>Chọn mẫu phù hợp với mục đích sử dụng</small></div>
         <div className="type-grid">{types.map(t=><button key={t.name} onClick={()=>setDocType(t.name)} className={'type-card '+(docType===t.name?'selected':'')}><div className="type-icon"><FileText size={19}/></div><div><b>{t.name}</b><small>{t.desc}</small></div>{docType===t.name&&<CheckCircle2 className="selected-check" size={18}/>}</button>)}</div>
         <div className="workspace">
           <section className="panel input-panel"><div className="panel-title"><div><span className="step">02</span><h2>Thông tin đầu vào</h2></div><span className="required">* Bắt buộc</span></div>
