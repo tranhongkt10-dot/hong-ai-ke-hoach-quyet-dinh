@@ -13,7 +13,7 @@ const types: {name:DocType;desc:string}[] = [
   {name:'Biên bản',desc:'Ghi nhận cuộc họp, ý kiến và kết luận'},
   {name:'Phân công nhiệm vụ',desc:'Giao việc, người phụ trách và thời hạn'},
 ]
-const initialText = 'Căn cứ văn bản chỉ đạo của cấp trên, nhà trường xây dựng kế hoạch triển khai thực hiện phù hợp với điều kiện thực tế.'
+const initialText = ''
 export default function App() {
   const [docType,setDocType] = useState<DocType>('Kế hoạch')
   const [scope,setScope] = useState('Nhà trường')
