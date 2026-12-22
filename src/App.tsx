@@ -45,8 +45,10 @@ export default function App() {
   }
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
-    const librarySignal = /thư\\s*viện|thiết\\s*bị|văn\\s*hóa\\s*đọc/i.test([subject,scope,source,notes].join(' '))
-    const isLibraryPlan = docType==='Kế hoạch' && librarySignal
+    // Nhận diện nghiệp vụ sau khi chuẩn hóa dấu câu/khoảng trắng để tránh rơi về mẫu dự phòng.
+    const libraryInput = [subject, scope, source, notes].join(' ').normalize('NFC').replace(/[–—-]/g, ' ').replace(/\\s+/g, ' ')
+    const librarySignal = /thư\\s*viện|thiết\\s*bị|văn\\s*hóa\\s*đọc|hoạt\\s*động\\s*đọc/i.test(libraryInput)
+    const isLibraryPlan = docType === 'Kế hoạch' && librarySignal
     if(isLibraryPlan){
       setBusy(true);setNotice('')
       const draft=buildLibraryPlanDraft(subject.trim(),scope,source,notes)
