@@ -57,7 +57,7 @@ const MONTHS = [
   ['Tháng 6–7/2027','Bảo quản, sắp xếp tài nguyên và thiết bị trong hè; chuẩn bị điều kiện phục vụ năm học mới.','Danh mục bảo quản; biên bản kiểm tra; đề xuất chuẩn bị năm học mới.']
 ]
 
-const timelineText = () => MONTHS.map((r,i) => `${i+1}. ${r[0]}\\n   Nội dung: ${r[1]}\\n   Sản phẩm: ${r[2]}`).join('\\n')
+const timelineText = () => MONTHS.map((r,i) => `${i+1}. ${r[0]}\n   Nội dung: ${r[1]}\n   Sản phẩm/minh chứng: ${r[2]}\n   Chủ trì, phối hợp: Nhân viên phụ trách thư viện – thiết bị chủ trì tham mưu và tổng hợp; Hiệu trưởng chỉ đạo; tổ chuyên môn, giáo viên chủ nhiệm, Tổng phụ trách Đội phối hợp theo nội dung hoạt động.`).join('\n')
 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
