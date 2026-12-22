@@ -37,10 +37,10 @@ export const LIBRARY_REFERENCES = [
 ]
 
 const MONTHS = [
-  ['Tháng 8/2026','Rà soát hiện trạng, kiểm kê sách và thiết bị; phân loại, vệ sinh, sắp xếp; xây dựng nội quy, lịch phục vụ, kế hoạch.','Biên bản kiểm kê; danh mục sách/thiết bị; lịch phục vụ; kế hoạch được phê duyệt.'],
-  ['Tháng 9/2026','Ổn định phục vụ đầu năm; hướng dẫn học sinh nội quy, mượn trả, giữ gìn sách; phối hợp giáo viên lập lịch đọc.','Nội quy; lịch đọc; sổ theo dõi mượn trả; minh chứng hướng dẫn.'],
-  ['Tháng 10/2026','Giới thiệu sách theo chủ điểm; tổ chức đọc có hướng dẫn; hưởng ứng tuần lễ học tập suốt đời nếu có hướng dẫn của cấp trên.','Tin/bài giới thiệu sách; kế hoạch hoạt động; minh chứng tham gia.'],
-  ['Tháng 11/2026','Trưng bày, giới thiệu sách về thầy cô, mái trường; phối hợp giáo viên khai thác tài liệu phục vụ dạy học.','Góc trưng bày; danh mục sách; sản phẩm học sinh.'],
+  ['Tháng 8/2026','Đối chiếu công việc đầu năm đã triển khai; rà soát hồ sơ kiểm kê, danh mục tài liệu, thiết bị, nội quy và lịch phục vụ. Nội dung chưa thực hiện phải lập kế hoạch khắc phục, không ghi nhận thay cho kết quả thực tế.','Biên bản/phiếu rà soát; danh mục đã kiểm kê; nội dung tồn tại và thời hạn khắc phục.'],
+  ['Tháng 9/2026','Đối chiếu việc ổn định phục vụ đầu năm, hướng dẫn học sinh nội quy, mượn trả, giữ gìn sách và lịch đọc tại từng điểm trường; bổ sung minh chứng còn thiếu.','Nội quy; lịch đọc; sổ mượn trả; minh chứng thực hiện hoặc kế hoạch khắc phục.'],
+  ['Tháng 10/2026','Rà soát hoạt động giới thiệu sách theo chủ điểm, đọc có hướng dẫn và hoạt động hưởng ứng Tuần lễ học tập suốt đời (nếu đã được triển khai theo hướng dẫn); cập nhật minh chứng.','Tin/bài giới thiệu sách; kế hoạch, hình ảnh/sản phẩm thực tế; nội dung cần bổ sung.'],
+  ['Tháng 11/2026','Đối chiếu hoạt động trưng bày, giới thiệu sách về thầy cô, mái trường và phối hợp giáo viên khai thác tài liệu; hoàn thiện hồ sơ minh chứng đã phát sinh.','Hình ảnh/góc trưng bày thực tế; danh mục sách; sản phẩm học sinh; biên bản rà soát.'],
   ['Tháng 12/2026','Chủ điểm Uống nước nhớ nguồn; giới thiệu sách lịch sử, quê hương, Quân đội nhân dân Việt Nam; rà soát thiết bị học kỳ I.','Chuyên mục giới thiệu sách; biên bản rà soát thiết bị; số liệu sơ kết.'],
   ['Tháng 1/2027','Sơ kết học kỳ I; thống kê lượt phục vụ, mượn trả, hoạt động đọc; điều chỉnh nhiệm vụ học kỳ II.','Báo cáo sơ kết; bảng thống kê; đề xuất bổ sung/sửa chữa.'],
   ['Tháng 2/2027','Củng cố nền nếp sau kỳ nghỉ; hoạt động đọc đầu xuân; kiểm tra tài liệu và thiết bị.','Lịch hoạt động; biên bản kiểm tra; sản phẩm chia sẻ sách.'],
@@ -76,7 +76,7 @@ Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp 
 II. ĐẶC ĐIỂM TÌNH HÌNH
 
 1. Phạm vi phục vụ
-Thư viện phục vụ cán bộ quản lý, giáo viên, nhân viên và học sinh tiểu học. Tài nguyên thông tin, thiết bị và hoạt động phải gắn với Chương trình giáo dục phổ thông, nhu cầu đọc theo lứa tuổi, kế hoạch giáo dục nhà trường và điều kiện tại từng điểm trường.
+Thư viện Trường Tiểu học Lê Đình Chinh phục vụ cán bộ quản lý, giáo viên, nhân viên và học sinh tại hơn 40 lớp, thuộc 02 điểm trường. Hoạt động phải bảo đảm cơ hội tiếp cận tài liệu cho học sinh ở cả hai điểm; bố trí lịch phục vụ, luân chuyển sách và phối hợp giáo viên theo thời khóa biểu. Nhân viên phụ trách thư viện – thiết bị thực hiện nhiệm vụ tại điểm trường Trần Quốc Toản theo phân công; phối hợp thực hiện 04 tiết/tuần Giáo dục văn hóa đọc cho học sinh lớp 1, 2 theo thời khóa biểu được duyệt. Tài nguyên và hoạt động gắn với Chương trình giáo dục phổ thông, nhu cầu đọc theo lứa tuổi và kế hoạch giáo dục nhà trường.
 
 2. Thuận lợi
 - Hoạt động thư viện có thể tích hợp với môn học, hoạt động trải nghiệm, giáo dục đạo đức, kỹ năng sống và chủ điểm giáo dục trong năm học.
@@ -84,7 +84,7 @@ Thư viện phục vụ cán bộ quản lý, giáo viên, nhân viên và học
 - Có thể tổ chức phục vụ linh hoạt tại thư viện, lớp học và các điểm trường.
 
 3. Khó khăn và nội dung phải rà soát
-- Điều kiện phòng đọc, kho sách, góc đọc tại lớp, thiết bị chuyên dùng và phương tiện bảo quản.
+- Điều kiện phòng đọc, kho sách, góc đọc tại lớp, thiết bị chuyên dùng và phương tiện bảo quản; rà soát phương án bố trí không gian thư viện phù hợp do nhà trường chưa có phòng thư viện độc lập.
 - Số lượng, cơ cấu, tình trạng tài liệu; mức độ đáp ứng nhu cầu học tập, giảng dạy và đọc mở rộng.
 - Nhân lực, lịch phục vụ, lịch tiết đọc, kinh phí bổ sung và sửa chữa.
 - Số liệu hiện trạng phải lấy từ kiểm kê đầu năm; không dùng số liệu ước đoán.
@@ -145,7 +145,7 @@ V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 
 5. Phối hợp chuyên môn và tổ chức hoạt động tại các điểm trường
 - Nhân viên thư viện – thiết bị phối hợp tổ trưởng chuyên môn xây dựng kế hoạch theo tuần, tháng, học kỳ; giáo viên chủ nhiệm phối hợp tổ chức hoạt động đọc và quản lý sách luân chuyển tại lớp.
-- Với lớp 1, 2, phối hợp bố trí nội dung giáo dục văn hóa đọc/tiết đọc theo phân công chuyên môn và thời khóa biểu được duyệt; chuẩn bị sách và hoạt động phù hợp năng lực đọc của học sinh.
+- Với lớp 1, 2, nhân viên phụ trách phối hợp giáo viên thực hiện 04 tiết/tuần Giáo dục văn hóa đọc theo phân công và thời khóa biểu được duyệt; chuẩn bị sách, mục tiêu đọc, hoạt động trước–trong–sau khi đọc và sản phẩm đánh giá phù hợp năng lực học sinh. Ghi sổ/biểu theo dõi từng tiết, lớp, chủ đề và kết quả; không tự ý thay đổi phân công chuyên môn.
 - Xây dựng lịch phục vụ tại từng điểm trường, phân bổ tài nguyên luân chuyển hợp lý; bảo đảm học sinh ở các điểm trường có cơ hội tiếp cận sách.
 - Phối hợp Tổng phụ trách Đội, giáo viên và cha mẹ học sinh tổ chức ngày hội đọc, tiếp nhận tặng sách tự nguyện đúng quy định và kiểm soát chất lượng tài liệu.
 
