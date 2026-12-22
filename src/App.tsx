@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { LEGAL_SOURCES } from './data/legalSources'
 import { extractDocumentText } from './services/documentParser'
+import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDrafts'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
 type DocType = 'Kế hoạch' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
@@ -40,6 +41,15 @@ export default function App() {
     }
   }
   function generate(){
+    if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
+    const isLibraryPlan = docType==='Kế hoạch' && /thư viện|thiết bị|văn hóa đọc/i.test(subject+' '+scope)
+    if(isLibraryPlan){
+      setBusy(true);setNotice('')
+      const draft=buildLibraryPlanDraft(subject.trim(),scope,source,notes)
+      setResult(draft);setBusy(false)
+      setNotice('Đã tạo bản tham mưu chuyên sâu theo lĩnh vực thư viện – thiết bị, có căn cứ định hướng, nhiệm vụ, tiến độ tháng và phụ lục. Cần xác minh văn bản địa phương và số liệu thực tế trước khi trình ký.')
+      return
+    }
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     setBusy(true);setNotice('')
     const title = subject.trim()
@@ -99,6 +109,7 @@ export default function App() {
                 <span>{item.name}<small>{item.purpose}</small></span><strong>Mở nguồn ↗</strong>
               </a>)}
             </div>
+            {/thư viện|thiết bị|văn hóa đọc/i.test(subject)&&<div className="legal-sources"><b>Căn cứ chuyên ngành được nhận diện theo yêu cầu</b><p>Danh mục định hướng tra cứu từ nguồn chính thức. Trợ lý chưa tự động xác nhận hiệu lực từng văn bản; cần đối chiếu văn bản sửa đổi và hướng dẫn địa phương.</p>{LIBRARY_REFERENCES.map(ref=><a key={ref.title} href={ref.url} target="_blank" rel="noreferrer"><span>{ref.title}<small>{ref.issuer} · {ref.relevance}</small></span><strong>Mở nguồn ↗</strong></a>)}</div>}
             <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (trích xuất chữ ngay trên thiết bị)</small><input type="file" accept=".pdf,.docx,.txt" onChange={e=>void handleFile(e.target.files?.[0])}/></label>
             {fileName&&<div className="file-chip"><FileText size={15}/>{fileName}<button onClick={()=>handleFile()}>×</button></div>}{fileStatus&&<div className="notice"><FileText size={16}/>{fileStatus}</div>}
             <label>Ghi chú / thời hạn / yêu cầu riêng</label><input value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Ví dụ: hoàn thành trước ngày ..."/>
