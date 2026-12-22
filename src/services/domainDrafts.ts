@@ -62,9 +62,9 @@ const timelineText = () => MONTHS.map((r,i) => `${i+1}. ${r[0]}\n   Nội dung: 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
   const timeline = timelineText()
-  const refs = LIBRARY_REFERENCES.map((r,i) => `${i+1}. ${r.title} — ${r.issuer}\\n   Liên quan: ${r.relevance}\\n   Nguồn: ${r.url}\\n   Lưu ý: ${r.note}`).join('\\n')
-  const sourceBlock = source.trim() ? `\\n\\nVăn bản/nội dung nguồn người dùng cung cấp để đối chiếu:\\n${source.trim()}` : ''
-  const noteBlock = notes.trim() ? `\\n\\nYêu cầu riêng cần tích hợp: ${notes.trim()}` : ''
+  const refs = LIBRARY_REFERENCES.map((r,i) => `${i+1}. ${r.title} — ${r.issuer}\n   Liên quan: ${r.relevance}\n   Nguồn: ${r.url}\n   Lưu ý: ${r.note}`).join('\n')
+  const sourceBlock = source.trim() ? `\n\nVăn bản/nội dung nguồn người dùng cung cấp để đối chiếu:\n${source.trim()}` : ''
+  const noteBlock = notes.trim() ? `\n\nYêu cầu riêng cần tích hợp: ${notes.trim()}` : ''
   return `KẾ HOẠCH
 Hoạt động thư viện${equipment ? ' và quản lý, sử dụng thiết bị dạy học' : ''} năm học 2026–2027
 
