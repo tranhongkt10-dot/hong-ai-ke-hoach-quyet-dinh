@@ -5,7 +5,7 @@ export type DocumentPattern = {
   purpose: string
   structure: string[]
   requiredChecks: string[]
-  sampleBasis: string
+  sampleBasis?: string
 }
 
 export const DOCUMENT_PATTERNS: DocumentPattern[] = [
