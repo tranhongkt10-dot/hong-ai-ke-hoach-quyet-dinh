@@ -125,7 +125,8 @@ IV. CHỈ TIÊU VÀ KẾT QUẢ PHẤN ĐẤU
 V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 
 1. Tham mưu, xây dựng kế hoạch và quản lý hồ sơ
-- Tham mưu Hiệu trưởng ban hành kế hoạch hoạt động thư viện gắn với kế hoạch giáo dục nhà trường; phê duyệt lịch phục vụ tại 02 điểm trường, lịch luân chuyển sách và lịch 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo phân công chuyên môn.
+- Tham mưu Hiệu trưởng ban hành kế hoạch hoạt động thư viện gắn với kế hoạch giáo dục nhà trường; trình phê duyệt lịch phục vụ tại 02 điểm trường, lịch luân chuyển sách và lịch 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo phân công chuyên môn.
+- Tham mưu phương án cải thiện không gian thư viện, tiến tới bố trí không gian/phòng thư viện phù hợp; trong thời gian chưa có phòng độc lập, sắp xếp khu vực lưu trữ và đọc tạm thời bảo đảm khô ráo, thông thoáng, an toàn, dễ tiếp cận; không bố trí sách ở nơi ẩm thấp hoặc có nguy cơ ảnh hưởng sức khỏe, tài sản.
 - Rà soát, cập nhật văn bản pháp luật và hướng dẫn chuyên môn của Bộ Giáo dục và Đào tạo, cơ quan quản lý giáo dục địa phương; lưu danh mục văn bản và bản điện tử/bản giấy.
 - Quản lý sổ đăng ký, sổ mượn trả, hồ sơ kiểm kê, hồ sơ thanh lọc, theo dõi thiết bị, báo cáo và minh chứng theo quy định.
 - Tham mưu nội quy thư viện; quy trình mượn trả, bảo quản, xử lý tài liệu hư hỏng và khai thác thiết bị.
@@ -167,7 +168,7 @@ VI. TIẾN ĐỘ THỰC HIỆN
 
 ${timeline}
 
-VII. TỔ CHỨC THỰC HIỆN
+VII. PHÂN CÔNG TRÁCH NHIỆM
 
 1. Hiệu trưởng
 - Chỉ đạo chung, phê duyệt kế hoạch, nội quy, lịch hoạt động và đề xuất thuộc thẩm quyền.
@@ -175,10 +176,10 @@ VII. TỔ CHỨC THỰC HIỆN
 - Chỉ đạo tổ chuyên môn, giáo viên phối hợp; xem xét kết quả sơ kết, tổng kết và tự đánh giá.
 
 2. Nhân viên phụ trách thư viện – thiết bị
-- Tham mưu kế hoạch chi tiết; quản lý hồ sơ, tài nguyên thông tin, thiết bị và thống kê hoạt động.
-- Chủ trì phục vụ bạn đọc, giới thiệu sách, phối hợp tiết đọc/hoạt động đọc; chuẩn bị và luân chuyển tài liệu.
-- Kiểm kê, theo dõi mượn trả, đề xuất bổ sung/sửa chữa/thanh lọc; lập báo cáo và minh chứng; báo cáo Hiệu trưởng vấn đề vượt thẩm quyền.
-- Phối hợp các điểm trường, tổ chuyên môn và giáo viên để tổ chức hoạt động đúng lịch.
+- Tham mưu kế hoạch chi tiết; trực tiếp quản lý hồ sơ, tài nguyên thông tin và thiết bị thuộc phạm vi được giao tại điểm trường Trần Quốc Toản; phối hợp bảo đảm phục vụ học sinh tại cả 02 điểm trường.
+- Chủ trì phục vụ bạn đọc, giới thiệu sách, chuẩn bị và luân chuyển tài liệu; phối hợp thực hiện 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo phân công và thời khóa biểu được duyệt.
+- Lập kế hoạch nội dung từng tiết đọc; ghi nhận lớp, chủ đề, tài liệu, số tiết thực hiện và sản phẩm học sinh; phối hợp giáo viên đánh giá mức độ tham gia, không tự ý thay đổi phân công chuyên môn.
+- Kiểm kê, theo dõi mượn trả, đề xuất bổ sung/sửa chữa/thanh lọc; lập báo cáo tự đánh giá thư viện hằng năm và minh chứng để Hiệu trưởng kiểm tra, phê duyệt; báo cáo vấn đề vượt thẩm quyền.
 
 3. Tổ trưởng chuyên môn
 - Đưa hoạt động thư viện, khai thác tài liệu và thiết bị vào kế hoạch chuyên môn theo tuần, tháng, học kỳ.
@@ -207,8 +208,8 @@ IX. TỔ CHỨC THỰC HIỆN
 Các bộ phận, cá nhân căn cứ nhiệm vụ được giao triển khai thực hiện. Khi có khó khăn, vướng mắc hoặc văn bản chỉ đạo mới, kịp thời báo cáo Hiệu trưởng để xem xét điều chỉnh, bổ sung kế hoạch.
 
 Nơi nhận:
-- Hiệu trưởng (để chỉ đạo);
 - Các tổ chuyên môn, giáo viên, nhân viên (để thực hiện);
+- Cơ quan quản lý giáo dục cấp trên (báo cáo khi có yêu cầu/theo chế độ báo cáo áp dụng);
 - Lưu: VT, hồ sơ thư viện – thiết bị.
 
 Trường Xuân, ngày ...... tháng ...... năm 2026
