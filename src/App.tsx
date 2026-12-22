@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { LEGAL_SOURCES } from './data/legalSources'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
 type DocType = 'Kế hoạch' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
@@ -58,6 +59,13 @@ export default function App() {
             <label>Căn cứ pháp lý đã có (mỗi văn bản một dòng)</label>
             <textarea value={legalBases} onChange={e=>setLegalBases(e.target.value)} rows={5} placeholder="Ví dụ: Nghị định số .../.../NĐ-CP ngày ... của Chính phủ, quy định ...\nChỉ nhập căn cứ đã có nguồn gốc để đối chiếu; không ghi số hiệu phỏng đoán."/>
             <div className="notice"><ShieldCheck size={16}/> Hiện tại ứng dụng chưa kết nối cơ sở dữ liệu pháp luật để xác minh hiệu lực. Không nhập căn cứ thì hệ thống sẽ để trống và cảnh báo, không tự tạo căn cứ.</div>
+            <div className="legal-sources">
+              <b>Nguồn tra cứu pháp lý chính thống</b>
+              <p>Ứng dụng cung cấp liên kết để đối chiếu thủ công; chưa tự động đọc hoặc xác nhận hiệu lực văn bản.</p>
+              {LEGAL_SOURCES.map(item=><a key={item.url} href={item.url} target="_blank" rel="noreferrer">
+                <span>{item.name}<small>{item.purpose}</small></span><strong>Mở nguồn ↗</strong>
+              </a>)}
+            </div>
             <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (bản thử nghiệm: ghi nhận tên tệp)</small><input type="file" accept=".pdf,.doc,.docx,.txt" onChange={e=>setFileName(e.target.files?.[0]?.name||'')}/></label>
             {fileName&&<div className="file-chip"><FileText size={15}/>{fileName}<button onClick={()=>setFileName('')}>×</button></div>}
             <label>Ghi chú / thời hạn / yêu cầu riêng</label><input value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Ví dụ: hoàn thành trước ngày ..."/>
