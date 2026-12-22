@@ -16,6 +16,7 @@ export default function App() {
   const [scope,setScope] = useState('Nhà trường')
   const [subject,setSubject] = useState('')
   const [source,setSource] = useState(initialText)
+  const [legalBases,setLegalBases] = useState('')
   const [notes,setNotes] = useState('')
   const [fileName,setFileName] = useState('')
   const [result,setResult] = useState('')
@@ -26,7 +27,7 @@ export default function App() {
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     setBusy(true);setNotice('')
-    const text = `\n\n\t\t\t\t${docType.toUpperCase()}\n\nVề việc ${subject.trim()}\n\nI. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\nTổ chức triển khai ${subject.trim()} bảo đảm thiết thực, đúng yêu cầu chỉ đạo và phù hợp điều kiện thực tế của ${scope.toLowerCase()}.\n2. Yêu cầu\nThực hiện nghiêm túc, đúng tiến độ; xác định rõ trách nhiệm của từng bộ phận, cá nhân; thường xuyên kiểm tra, tổng hợp kết quả.\n\nII. NỘI DUNG THỰC HIỆN\n${source.trim()}\n\nIII. TỔ CHỨC THỰC HIỆN\n1. Người đứng đầu ${scope.toLowerCase()} chỉ đạo, theo dõi và kiểm tra việc thực hiện.\n2. Các bộ phận, cá nhân được phân công căn cứ nhiệm vụ để triển khai; báo cáo khó khăn, vướng mắc để xem xét giải quyết.\n3. Thời gian thực hiện: ${notes.trim() || '[CẦN BỔ SUNG THỜI GIAN]'}\n\nNơi nhận: [BỔ SUNG]\nLưu: VT.\n\n[ĐỊA DANH], ngày ...... tháng ...... năm ......\n\nNGƯỜI CÓ THẨM QUYỀN\n(Ký, ghi rõ họ tên)\n\n---\nLƯU Ý KIỂM TRA: Bản dự thảo khung. Cần đối chiếu văn bản gốc, căn cứ pháp lý, thẩm quyền ký, số/ký hiệu, ngày tháng, nơi nhận và nhiệm vụ cụ thể trước khi ban hành.`
+    const text = `\n\n\t\t\t\t${docType.toUpperCase()}\n\nVề việc ${subject.trim()}\n\nCĂN CỨ PHÁP LÝ\n${legalBases.trim() || '[CHƯA CÓ CĂN CỨ PHÁP LÝ ĐƯỢC CUNG CẤP – KHÔNG TỰ BỔ SUNG]'}\n\nI. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\nTổ chức triển khai ${subject.trim()} bảo đảm thiết thực, đúng yêu cầu chỉ đạo và phù hợp điều kiện thực tế của ${scope.toLowerCase()}.\n2. Yêu cầu\nThực hiện nghiêm túc, đúng tiến độ; xác định rõ trách nhiệm của từng bộ phận, cá nhân; thường xuyên kiểm tra, tổng hợp kết quả.\n\nII. NỘI DUNG THỰC HIỆN\n${source.trim()}\n\nIII. TỔ CHỨC THỰC HIỆN\n1. Người đứng đầu ${scope.toLowerCase()} chỉ đạo, theo dõi và kiểm tra việc thực hiện.\n2. Các bộ phận, cá nhân được phân công căn cứ nhiệm vụ để triển khai; báo cáo khó khăn, vướng mắc để xem xét giải quyết.\n3. Thời gian thực hiện: ${notes.trim() || '[CẦN BỔ SUNG THỜI GIAN]'}\n\nNơi nhận: [BỔ SUNG]\nLưu: VT.\n\n[ĐỊA DANH], ngày ...... tháng ...... năm ......\n\nNGƯỜI CÓ THẨM QUYỀN\n(Ký, ghi rõ họ tên)\n\n---\nLƯU Ý KIỂM TRA: Các căn cứ pháp lý nêu trên (nếu có) mới là thông tin do người soạn cung cấp, CHƯA được hệ thống xác minh hiệu lực, nội dung, phạm vi áp dụng hoặc thẩm quyền. Phải đối chiếu văn bản gốc và Cơ sở dữ liệu quốc gia về pháp luật; kiểm tra thẩm quyền ký, số/ký hiệu, ngày tháng, nơi nhận và nhiệm vụ cụ thể trước khi ban hành.`
     setResult(text);setBusy(false);setNotice('Đã tạo bản dự thảo khung. Vui lòng rà soát các mục được đánh dấu trước khi sử dụng.')
   }
   function download(){
@@ -54,6 +55,9 @@ export default function App() {
             <label>Tên nội dung / nhiệm vụ <i>*</i></label><input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Ví dụ: Tổ chức các hoạt động hưởng ứng Ngày Sách..." />
             <div className="label-row"><label>Văn bản chỉ đạo / nội dung nguồn</label><small>{wordCount} từ</small></div>
             <textarea value={source} onChange={e=>setSource(e.target.value)} rows={8} placeholder="Dán nội dung công văn, kế hoạch hoặc hướng dẫn của cấp trên vào đây..."/>
+            <label>Căn cứ pháp lý đã có (mỗi văn bản một dòng)</label>
+            <textarea value={legalBases} onChange={e=>setLegalBases(e.target.value)} rows={5} placeholder="Ví dụ: Nghị định số .../.../NĐ-CP ngày ... của Chính phủ, quy định ...\nChỉ nhập căn cứ đã có nguồn gốc để đối chiếu; không ghi số hiệu phỏng đoán."/>
+            <div className="notice"><ShieldCheck size={16}/> Hiện tại ứng dụng chưa kết nối cơ sở dữ liệu pháp luật để xác minh hiệu lực. Không nhập căn cứ thì hệ thống sẽ để trống và cảnh báo, không tự tạo căn cứ.</div>
             <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (bản thử nghiệm: ghi nhận tên tệp)</small><input type="file" accept=".pdf,.doc,.docx,.txt" onChange={e=>setFileName(e.target.files?.[0]?.name||'')}/></label>
             {fileName&&<div className="file-chip"><FileText size={15}/>{fileName}<button onClick={()=>setFileName('')}>×</button></div>}
             <label>Ghi chú / thời hạn / yêu cầu riêng</label><input value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Ví dụ: hoàn thành trước ngày ..."/>
