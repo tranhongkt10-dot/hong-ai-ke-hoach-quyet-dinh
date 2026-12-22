@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { LEGAL_SOURCES } from './data/legalSources'
+import { extractDocumentText } from './services/documentParser'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
 type DocType = 'Kế hoạch' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
@@ -20,11 +21,24 @@ export default function App() {
   const [legalBases,setLegalBases] = useState('')
   const [notes,setNotes] = useState('')
   const [fileName,setFileName] = useState('')
+  const [fileStatus,setFileStatus] = useState('')
   const [result,setResult] = useState('')
   const [busy,setBusy] = useState(false)
   const [mobile,setMobile] = useState(false)
   const [notice,setNotice] = useState('')
   const wordCount = useMemo(()=>source.trim().split(/\\s+/).filter(Boolean).length,[source])
+  async function handleFile(file?: File){
+    if(!file){setFileName('');setFileStatus('');return}
+    setFileName(file.name);setFileStatus('Đang đọc nội dung tệp ngay trên trình duyệt...')
+    try {
+      const extracted = await extractDocumentText(file)
+      if(!extracted){setFileStatus('Không trích xuất được văn bản. Tệp có thể là bản scan/ảnh; cần OCR hoặc bản PDF có lớp chữ.');return}
+      setSource(extracted)
+      setFileStatus('Đã trích xuất nội dung. Hãy kiểm tra lại số hiệu, ngày tháng, bảng biểu và phần chữ ký trong văn bản gốc.')
+    } catch (error) {
+      setFileStatus(error instanceof Error ? error.message : 'Không đọc được tệp. Vui lòng thử lại bằng PDF, DOCX hoặc TXT.')
+    }
+  }
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     setBusy(true);setNotice('')
