@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { LEGAL_SOURCES } from './data/legalSources'
 import { extractDocumentText } from './services/documentParser'
 import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDrafts'
+import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
 type DocType = 'Kế hoạch' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
@@ -74,7 +75,41 @@ export default function App() {
     const text = `\n\n${body}\n\nNơi nhận: [BỔ SUNG THEO THỰC TẾ].\nLưu: VT.\n\n[ĐỊA DANH], ngày ...... tháng ...... năm ......\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN]\n(Ký, ghi rõ họ tên)\n\n================ KIỂM TRA TRƯỚC KHI BAN HÀNH ================\n- Căn cứ pháp lý người soạn nhập (chưa được hệ thống xác minh):\n${bases}\n- Thể thức tham chiếu: Nghị định 30/2020/NĐ-CP đối với văn bản hành chính; cần kiểm tra đúng loại văn bản và quy định chuyên ngành nếu có.\n- Kiểm tra thẩm quyền ban hành/ký, trình tự, đối tượng áp dụng, số liệu, thời hạn, nơi nhận và phụ lục.\n- Mọi nội dung trong [ngoặc vuông] là thông tin còn thiếu hoặc cần người có trách nhiệm xác nhận.\n- Bản dự thảo này không phải xác nhận tính hợp pháp và không thay thế việc thẩm định, phê duyệt của người có thẩm quyền.`
     setResult(text);setBusy(false);setNotice('Đã tạo dự thảo theo cấu trúc riêng của loại văn bản. Các phần trong [ngoặc vuông] cần được bổ sung và kiểm tra.')
   }
-  function download(){
+  async function downloadWord(){
+    const font='Times New Roman'
+    const run=(text:string,bold=false,size=14)=>new TextRun({text,bold,font,size:size*2})
+    const para=(text:string,opts:any={})=>new Paragraph({children:[run(text,!!opts.bold,opts.size||14)],alignment:opts.alignment||AlignmentType.JUSTIFIED,spacing:{line:360,before:0,after:0},indent:opts.indent===false?undefined:{firstLine:567},...opts.extra})
+    const lines=result.replace(/^\\s+/, '').split('\\n')
+    const bodyLines=lines.slice(0,2).length?lines.slice(2):lines
+    const noBorder={top:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},bottom:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},left:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},right:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideHorizontal:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideVertical:{style:BorderStyle.NONE,size:0,color:'FFFFFF'}}
+    const header=new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[4500,4500],borders:noBorder,rows:[new TableRow({children:[
+      new TableCell({width:{size:4500,type:WidthType.DXA},children:[
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('UBND XÃ TRƯỜNG XUÂN',true,12)]}),
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH',true,12)]}),
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('____________',false,11)]})
+      ]}),
+      new TableCell({width:{size:4500,type:WidthType.DXA},children:[
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',true,12)]}),
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('Độc lập - Tự do - Hạnh phúc',true,13)]}),
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('________________________',false,10)]})
+      ]})
+    ]})]})
+    const children:any[]=[header,new Paragraph({text:'',spacing:{after:180}})]
+    if(lines[0]) children.push(para(lines[0],{bold:true,size:16,alignment:AlignmentType.CENTER,indent:false,extra:{spacing:{line:360,before:0,after:80}}}))
+    if(lines[1]) children.push(para(lines[1],{bold:true,size:14,alignment:AlignmentType.CENTER,indent:false,extra:{spacing:{line:360,before:0,after:240}}}))
+    for(const line of bodyLines){
+      const t=line.trim()
+      if(!t){children.push(new Paragraph({text:'',spacing:{line:360,before:0,after:0}}));continue}
+      const isSection=/^(I{1,3}V?\\.|V?I{0,3}\\.|PHỤ LỤC|DANH MỤC NGUỒN|GHI CHÚ KIỂM SOÁT|HỒ SƠ CẦN XÁC NHẬN)/i.test(t)
+      const isDate=/^(Trường Xuân|\\[ĐỊA DANH\\]), ngày/i.test(t)
+      const isSign=/^(HIỆU TRƯỞNG|GIÁM ĐỐC|CHỦ TỊCH|KT\\.|TL\\.|TM\\.)/i.test(t)
+      children.push(para(t,{bold:isSection||isSign,size:14,alignment:isDate||isSign?AlignmentType.RIGHT:AlignmentType.JUSTIFIED,indent:!isSection&&!isSign&&!t.startsWith('-')&&!/^\\d+\\./.test(t)}))
+    }
+    const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850,header:567,footer:567}}},children}],styles:{default:{document:{run:{font:'Times New Roman',size:28},paragraph:{spacing:{line:360,before:0,after:0}}}}}})
+    const blob=await Packer.toBlob(doc)
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Du-thao-van-ban-Hong-AI.docx';a.click();URL.revokeObjectURL(url)
+  }
+  function downloadText(){
     const blob = new Blob([result],{type:'text/plain;charset=utf-8'})
     const url = URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='Du-thao-van-ban-Hong-AI.txt';a.click();URL.revokeObjectURL(url)
   }
@@ -117,7 +152,7 @@ export default function App() {
             {notice&&<div className="notice"><AlertTriangle size={16}/>{notice}</div>}
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
-            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={download}><Download size={16}/> Tải nội dung</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
+            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()}><Download size={16}/> Tải Word (.docx)</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra.</p></div></div>
           </section>
         </div>
