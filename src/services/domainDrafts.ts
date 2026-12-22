@@ -25,7 +25,7 @@ export const LIBRARY_REFERENCES = [
     issuer: 'Bộ Giáo dục và Đào tạo',
     relevance: 'Điều chỉnh phân quyền, phân cấp và thay đổi một số đầu mối thẩm quyền tại Điều 25, Điều 26 của quy định tiêu chuẩn thư viện ban hành kèm Thông tư 16/2022/TT-BGDĐT.',
     url: 'https://vbpl.vn/',
-    note: 'Đọc cùng Thông tư 27/2025/TT-BGDĐT; không viện dẫn riêng các thẩm quyền đánh giá, công nhận đã bị bãi bỏ sau đó.'
+    note: 'Có hiệu lực từ 01/7/2025 và hết hiệu lực từ 01/3/2027 theo Điều 19; chỉ áp dụng trong thời gian còn hiệu lực. Với công việc từ 01/3/2027 trở đi phải kiểm tra văn bản thay thế/quy định mới, không mặc nhiên tiếp tục áp dụng.'
   },
   {
     title: 'Thông tư 27/2025/TT-BGDĐT ngày 31/12/2025',
@@ -73,13 +73,13 @@ I. CĂN CỨ XÂY DỰNG KẾ HOẠCH
 1. Luật Thư viện số 46/2019/QH14 ngày 21/11/2019; đối chiếu nội dung đã được sửa đổi, bổ sung theo Văn bản hợp nhất số 39/VBHN-VPQH ngày 16/3/2026 của Văn phòng Quốc hội.
 2. Nghị định số 93/2020/NĐ-CP ngày 18/8/2020 của Chính phủ quy định chi tiết một số điều của Luật Thư viện.
 3. Thông tư số 16/2022/TT-BGDĐT ngày 22/11/2022 của Bộ trưởng Bộ Giáo dục và Đào tạo ban hành Quy định tiêu chuẩn thư viện cơ sở giáo dục mầm non và phổ thông.
-4. Thông tư số 13/2025/TT-BGDĐT ngày 12/6/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo sửa đổi, phân định một số thẩm quyền liên quan đến tiêu chuẩn thư viện trong bối cảnh tổ chức chính quyền địa phương hai cấp.
+4. Thông tư số 13/2025/TT-BGDĐT ngày 12/6/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo về phân quyền, phân cấp và phân định thẩm quyền trong lĩnh vực giáo dục; Điều 14 có điều chỉnh thẩm quyền liên quan đến tiêu chuẩn thư viện. Văn bản có hiệu lực từ 01/7/2025 và hết hiệu lực từ 01/3/2027 theo Điều 19.
 5. Thông tư số 27/2025/TT-BGDĐT ngày 31/12/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo sửa đổi, bổ sung và bãi bỏ một số quy định tại Thông tư số 16/2022/TT-BGDĐT, trong đó có quy định về tự đánh giá, báo cáo và đánh giá, công nhận thư viện.
 6. Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ về công tác văn thư (đối với thể thức văn bản hành chính).
 7. Kế hoạch thực hiện nhiệm vụ năm học 2026–2027 và văn bản hướng dẫn công tác thư viện, thiết bị của cơ quan quản lý giáo dục địa phương sau khi được ban hành.
 8. Kế hoạch giáo dục nhà trường năm học 2026–2027 và điều kiện thực tế của ${scope}.
 
-Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp lý ban đầu cần đối chiếu bản chính thức, tình trạng hiệu lực, sửa đổi và phạm vi áp dụng trước khi ký. Mục 7–8 phải cập nhật đúng số, ngày, cơ quan ban hành và nội dung thực tế; không tự tạo số hiệu công văn địa phương.
+Lưu ý: Các văn bản nêu trên là danh mục căn cứ chuyên môn/pháp lý ban đầu cần đối chiếu bản chính thức, tình trạng hiệu lực, sửa đổi và phạm vi áp dụng trước khi ký. Thông tư 13/2025/TT-BGDĐT hết hiệu lực từ 01/3/2027; trước khi thực hiện các nhiệm vụ từ tháng 3/2027 phải tra cứu văn bản thay thế hoặc quy định mới về thẩm quyền, không tiếp tục viện dẫn máy móc. Mục 7–8 phải cập nhật đúng số, ngày, cơ quan ban hành và nội dung thực tế; không tự tạo số hiệu công văn địa phương.
 
 II. ĐẶC ĐIỂM TÌNH HÌNH
 
@@ -254,5 +254,5 @@ GHI CHÚ KIỂM SOÁT
 - Đây là bản tham mưu chuyên môn có nội dung triển khai và phụ lục, không phải xác nhận pháp lý tự động.
 - Chưa có văn bản hướng dẫn năm học 2026–2027 của địa phương trong hồ sơ đầu vào; không tự tạo số hiệu hoặc mốc báo cáo.
 - Chỉ tiêu 100% là mục tiêu quản trị đề xuất, cần Hiệu trưởng xem xét tính khả thi và phê duyệt.
-- Đã đối chiếu các sửa đổi liên quan của Thông tư 13/2025/TT-BGDĐT và Thông tư 27/2025/TT-BGDĐT; vẫn phải kiểm tra bản chính thức, hiệu lực và hướng dẫn địa phương tại ngày ký.${sourceBlock}${noteBlock}`
+- Đã đối chiếu các sửa đổi liên quan của Thông tư 13/2025/TT-BGDĐT và Thông tư 27/2025/TT-BGDĐT. Thông tư 13/2025/TT-BGDĐT hết hiệu lực từ 01/3/2027; phải kiểm tra văn bản thay thế trước khi thực hiện nhiệm vụ từ thời điểm đó. Vẫn phải kiểm tra bản chính thức và hướng dẫn địa phương tại ngày ký.${sourceBlock}${noteBlock}`
 }
