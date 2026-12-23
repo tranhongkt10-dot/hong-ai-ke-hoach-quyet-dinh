@@ -1,4 +1,4 @@
-type Kind = 'Kế hoạch' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
+type Kind = 'Kế hoạch' | 'Phương án' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
 
 const clean = (s:string) => s.trim()
 const missing = (s:string, label:string) => s.trim() || `[CẦN XÁC NHẬN: ${label}]`
@@ -241,6 +241,81 @@ THÔNG TIN PHẢI ĐỐI CHIẾU TRƯỚC KHI TRÌNH KÝ
 Không phát hành nếu chưa xác định được thẩm quyền, nội dung quyết định hoặc dữ liệu bắt buộc. ${missing(notes,'nội dung cụ thể, đối tượng/phạm vi, thời điểm áp dụng và thông tin phụ lục')}${closing}`
 }
 
+function actionPlan(title:string,scope:string,source:string,notes:string) {
+ const all=(title+' '+scope+' '+source+' '+notes).normalize('NFC').toLocaleLowerCase('vi')
+ const isEmergency=/pccc|phòng cháy|cháy|thoát nạn|cứu nạn|sự cố|khẩn cấp|thiên tai|dịch bệnh|ngộ độc|tai nạn/.test(all)
+ const subjectFocus=isEmergency
+  ? 'Xử lý tình huống, bảo đảm an toàn con người, thông tin báo động, huy động lực lượng đúng thẩm quyền, sơ tán/kiểm đếm và phối hợp lực lượng chuyên trách.'
+  : 'Xử lý vấn đề được giao theo trình tự có đầu mối điều phối, bước thực hiện, điều kiện chuyển bước, nguồn lực, kiểm soát rủi ro và tiêu chí kết thúc.'
+ return `PHƯƠNG ÁN
+${title}
+
+I. CĂN CỨ, SỰ CẦN THIẾT VÀ PHẠM VI
+1. Căn cứ, hồ sơ đầu vào:
+${bullets(source)}
+2. Sự cần thiết: nêu vấn đề/tình huống cần xử lý, hậu quả nếu không xử lý, đối tượng và phạm vi tác động. Không khẳng định dữ kiện chưa được cung cấp.
+3. Phạm vi áp dụng: ${scope}.
+4. Mục tiêu xử lý: ${subjectFocus}
+
+II. ĐÁNH GIÁ TÌNH HÌNH VÀ CÁC KỊCH BẢN
+- Hiện trạng, điều kiện thực tế và dữ liệu đã xác minh: ${missing(notes,'hiện trạng, địa điểm, quy mô, lực lượng, điều kiện và các mốc thời gian thực tế')}.
+- Kịch bản 1 – Tình huống thông thường: mô tả dấu hiệu nhận biết, điều kiện kích hoạt, cách xử lý và tiêu chí kết thúc.
+- Kịch bản 2 – Tình huống bất lợi/tăng mức độ: nêu điều kiện chuyển cấp, người có quyền quyết định, lực lượng bổ sung và phương án dự phòng.
+- Kịch bản 3 – Tình huống khẩn cấp (nếu có căn cứ): ưu tiên an toàn, thông tin báo động, liên hệ lực lượng chuyên trách/cơ quan có thẩm quyền, sơ tán hoặc biện pháp bảo vệ phù hợp. Không tự đặt số điện thoại, vị trí hoặc thao tác chuyên môn chưa xác minh.
+
+III. NGUYÊN TẮC VÀ PHƯƠNG ÁN ĐƯỢC LỰA CHỌN
+1. Nguyên tắc: đúng thẩm quyền; bảo đảm an toàn; thông tin kịp thời; chỉ huy thống nhất; phối hợp rõ; ghi nhận và báo cáo trung thực.
+2. Phương án lựa chọn: nêu cách xử lý được đề xuất, căn cứ lựa chọn, điều kiện triển khai và giới hạn.
+3. Các lựa chọn khác và lý do không chọn: chỉ nêu khi đã có cơ sở so sánh; không dựng phương án thay thế giả định như dữ kiện.
+
+IV. TỔ CHỨC CHỈ HUY, ĐIỀU PHỐI VÀ PHỐI HỢP
+- Người có thẩm quyền quyết định/kích hoạt: [cần xác nhận chức danh và căn cứ thẩm quyền].
+- Đầu mối chỉ huy/điều phối: [cần xác nhận].
+- Các bộ phận/tổ thực hiện: xác định nhiệm vụ, phạm vi, người thay thế và tuyến báo cáo theo cơ cấu thực tế.
+- Đơn vị phối hợp bên ngoài: chỉ ghi cơ quan/lực lượng có chức năng và đầu mối đã được xác nhận.
+- Kênh thông tin, cách bàn giao và chế độ cập nhật: [cần xác nhận theo điều kiện thực tế].
+
+V. TRÌNH TỰ TỔ CHỨC THỰC HIỆN
+| Bước | Điều kiện/đầu vào | Công việc và cách xử lý | Chủ trì/phối hợp | Thời hạn/điều kiện chuyển bước | Sản phẩm/minh chứng |
+|---|---|---|---|---|---|
+| 1. Tiếp nhận/phát hiện | Có thông tin hoặc dấu hiệu | Ghi nhận, xác minh ban đầu trong phạm vi được giao; báo đầu mối | [xác nhận] | [xác nhận] | Nhật ký/phiếu tiếp nhận |
+| 2. Đánh giá/kích hoạt | Đã có thông tin ban đầu | Đánh giá mức độ; người có thẩm quyền quyết định kích hoạt và cấp độ xử lý | [xác nhận] | [xác nhận] | Phiếu đánh giá/quyết định kích hoạt |
+| 3. Triển khai | Phương án được kích hoạt | Thực hiện nhiệm vụ theo vai trò; bảo đảm an toàn và ghi nhận diễn biến | [xác nhận] | [xác nhận] | Nhật ký, biên bản, sản phẩm |
+| 4. Phối hợp/điều chỉnh | Vượt khả năng hoặc phát sinh tình huống | Báo cáo, đề nghị hỗ trợ; điều chỉnh theo quyết định của người có thẩm quyền | [xác nhận] | [xác nhận] | Thông tin bàn giao/biên bản |
+| 5. Kết thúc/khắc phục | Đủ điều kiện kết thúc được xác nhận | Kiểm tra an toàn, kiểm đếm/đối chiếu, khắc phục và thông báo kết thúc | [xác nhận] | [xác nhận] | Biên bản kết thúc, danh mục tồn tại |
+| 6. Báo cáo/rút kinh nghiệm | Sau khi kết thúc | Tổng hợp kết quả, thiệt hại/tác động nếu có căn cứ, nguyên nhân và kiến nghị | [xác nhận] | [xác nhận] | Báo cáo, hồ sơ lưu |
+
+VI. NGUỒN LỰC VÀ ĐIỀU KIỆN BẢO ĐẢM
+- Nhân lực: số lượng, năng lực, ca/kíp, người thay thế; chỉ ghi theo danh sách được xác nhận.
+- Phương tiện, thiết bị, vật tư, địa điểm: kiểm kê hiện trạng, khả năng sử dụng và người quản lý.
+- Kinh phí: nguồn đã được bố trí/dự toán cần phê duyệt; không tự tạo số tiền hoặc cam kết nguồn chưa có.
+- Điều kiện thông tin, hậu cần, bảo vệ dữ liệu và hỗ trợ đối tượng yếu thế (nếu có).
+
+VII. RỦI RO VÀ PHƯƠNG ÁN DỰ PHÒNG
+| Rủi ro | Dấu hiệu/điều kiện kích hoạt | Biện pháp phòng ngừa | Cách xử lý dự phòng | Người/đầu mối |
+|---|---|---|---|---|
+| Thiếu nhân lực | [xác nhận] | Phân công người thay thế, cập nhật liên hệ | Điều chỉnh lực lượng theo thẩm quyền | [xác nhận] |
+| Thiếu thiết bị/điều kiện | [xác nhận] | Kiểm tra trước, bảo dưỡng, chuẩn bị phương án thay thế | Huy động nguồn lực được phép/đề nghị hỗ trợ | [xác nhận] |
+| Thông tin chậm/sai | [xác nhận] | Quy định đầu mối, kênh xác nhận | Xác minh lại, thông báo đính chính | [xác nhận] |
+| Tình huống vượt khả năng | [xác nhận] | Xác định ngưỡng chuyển cấp | Báo cơ quan/lực lượng chuyên trách, không tự xử lý vượt năng lực | [xác nhận] |
+
+VIII. KIỂM TRA, KẾT THÚC VÀ LƯU HỒ SƠ
+- Tiêu chí kích hoạt, tạm dừng và kết thúc phải được người có thẩm quyền xác nhận.
+- Kiểm tra mức độ hoàn thành theo mục tiêu, thời gian, an toàn, phối hợp và sản phẩm.
+- Lập hồ sơ diễn biến, quyết định, thông tin liên lạc, biên bản, hình ảnh và báo cáo theo quy định; bảo vệ dữ liệu cá nhân.
+- Tổ chức rút kinh nghiệm, cập nhật phương án sau diễn tập/sự cố/thay đổi điều kiện.
+
+IX. DANH MỤC DỮ LIỆU PHẢI XÁC MINH TRƯỚC KHI PHÊ DUYỆT
+- Căn cứ pháp lý, thẩm quyền kích hoạt/chỉ huy và phạm vi trách nhiệm.
+- Địa điểm, sơ đồ/mặt bằng, lối đi, điểm tập kết, thiết bị và nguồn lực thực tế (nếu có).
+- Danh sách nhân sự, chức năng, số liên hệ, đơn vị phối hợp và người thay thế.
+- Kịch bản, ngưỡng chuyển cấp, nguồn lực, kinh phí, tiêu chí kết thúc và hồ sơ lưu.
+
+LƯU Ý AN TOÀN VÀ TRẠNG THÁI
+Đây là khung dự thảo dự phòng khi chưa kết nối mô hình AI; không phải phương án đã khảo sát hoặc được phê duyệt. Với PCCC, cứu nạn, y tế và tình huống nguy hiểm, phải tuân thủ quy trình chuyên môn, gọi lực lượng chuyên trách và không giao người chưa được huấn luyện thực hiện thao tác nguy hiểm. Chỉ sử dụng sơ đồ mặt bằng sau khi có dữ liệu khảo sát và được người có chuyên môn kiểm tra.
+${closing}`
+}
+
 function notice(title:string,scope:string,source:string,notes:string) {
  return `THÔNG BÁO\nVề ${title}\n\nKính gửi: ${missing(scope,'đối tượng nhận thông báo')}\n\nĐể triển khai thống nhất ${title.toLowerCase()}, [tên cơ quan/đơn vị] thông báo các nội dung sau:\n\n1. Nội dung thông báo\n${bullets(source)}\n\n2. Thời gian, địa điểm và thành phần\n${missing(notes,'thời gian, địa điểm, thành phần hoặc hạn thực hiện')}. Thông tin chỉ được công bố sau khi người có thẩm quyền xác nhận.\n\n3. Yêu cầu thực hiện\n- Các bộ phận/cá nhân thuộc đối tượng nhận thông báo chủ động nghiên cứu và thực hiện đúng nội dung, thời hạn đã được xác nhận.\n- Bộ phận được giao đầu mối có trách nhiệm hướng dẫn, tiếp nhận phản hồi và tổng hợp tình hình.\n- Nếu phát sinh khó khăn, vướng mắc, phản ánh về [đầu mối được xác nhận] để tổng hợp, báo cáo người có thẩm quyền.\n\nĐề nghị các bộ phận, cá nhân liên quan biết và phối hợp thực hiện./.${closing}`
 }
@@ -261,6 +336,7 @@ export function buildStructuredDraft(kind:Kind,subject:string,scope:string,sourc
  const title=clean(subject), s=clean(scope), src=clean(source), n=clean(notes)
  switch(kind){
   case 'Kế hoạch': return plan(title,s,src,n)
+  case 'Phương án': return actionPlan(title,s,src,n)
   case 'Quyết định': return decision(title,s,src,n)
   case 'Thông báo': return notice(title,s,src,n)
   case 'Báo cáo': return report(title,s,src,n)
