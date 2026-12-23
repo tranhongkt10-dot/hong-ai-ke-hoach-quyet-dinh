@@ -19,6 +19,43 @@ const types: {name:DocType;desc:string}[] = [
   {name:'Phân công nhiệm vụ',desc:'Giao việc, người phụ trách và thời hạn'},
 ]
 const initialText = ''
+
+function splitMarkdownTableRow(line:string):string[] {
+  return line.trim().replace(/^\\|/,'').replace(/\\|$/,'').split('|').map(cell=>cell.trim())
+}
+function isMarkdownTableSeparator(line:string):boolean {
+  const cells=splitMarkdownTableRow(line)
+  return cells.length>=2 && cells.every(cell=>/^:?-{3,}:?$/.test(cell))
+}
+function renderDocumentPreview(text:string) {
+  const lines=text.replace(/^\\s+/, '').split('\\n')
+  const output:any[]=[]
+  for(let i=0;i<lines.length;){
+    const line=lines[i]
+    if(line.includes('|') && splitMarkdownTableRow(line).length>=2 && !isMarkdownTableSeparator(line)){
+      const rows:string[][]=[]
+      while(i<lines.length && lines[i].includes('|')){
+        if(!isMarkdownTableSeparator(lines[i])){
+          const row=splitMarkdownTableRow(lines[i])
+          if(row.length>=2) rows.push(row)
+        }
+        i++
+      }
+      const columns=Math.max(0,...rows.map(row=>row.length))
+      output.push(<div className="preview-table-wrap" key={`table-${i}`}><table className="preview-table"><tbody>{rows.map((row,r)=><tr key={r}>{Array.from({length:columns},(_,c)=>r===0
+        ? <th key={c}>{row[c]||''}</th>
+        : <td key={c}>{row[c]||''}</td>)}</tr>)}</tbody></table></div>)
+      continue
+    }
+    const trimmed=line.trim()
+    if(!trimmed){output.push(<div className="preview-spacer" key={`space-${i}`}/>);i++;continue}
+    if(/^\\s*---+\\s*$/.test(trimmed)){output.push(<hr key={`hr-${i}`}/>);i++;continue}
+    const heading=/^(I{1,3}V?\\.|V?I{0,3}\\.|PHỤ LỤC|BẢNG MA TRẬN|NƠI NHẬN)/i.test(trimmed)
+    output.push(heading?<h3 key={i}>{trimmed}</h3>:<p key={i}>{trimmed}</p>)
+    i++
+  }
+  return <>{output}</>
+}
 function withOfficialHeader(draft:string,kind:DocType,issuerType:'UBND cấp xã'|'Nhà trường'):string {
   const symbols:Record<DocType,string>={'Kế hoạch':'KH','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
   const isSchool=issuerType==='Nhà trường'
@@ -147,8 +184,10 @@ export default function App() {
       if(line.includes('|')&&cells.length>=2){
         const rows:string[][]=[]
         while(i<bodyLines.length&&bodyLines[i].includes('|')){
-          const row=bodyLines[i].split('|').map(x=>x.trim()).filter((x,j,a)=>!(j===0&&x==='')&&!(j===a.length-1&&x===''))
-          if(row.length>=2) rows.push(row)
+          const rawRow=bodyLines[i].trim()
+          const row=rawRow.replace(/^\\|/,'').replace(/\\|$/,'').split('|').map(x=>x.trim())
+          const isSeparator=row.every(cell=>/^:?-{3,}:?$/.test(cell))
+          if(row.length>=2&&!isSeparator) rows.push(row)
           i++
         }
         const colCount=Math.max(...rows.map(r=>r.length))
@@ -227,7 +266,7 @@ export default function App() {
             {notice&&<div className="notice"><AlertTriangle size={16}/>{notice}</div>}
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
-            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!quality.ready} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Hoàn thiện các trường còn thiếu trước khi xuất Word'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Word đang khóa – cần hoàn thiện'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
+            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!quality.ready} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Hoàn thiện các trường còn thiếu trước khi xuất Word'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Word đang khóa – cần hoàn thiện'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><div className="result-preview">{renderDocumentPreview(result)}</div></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
             <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành thay đổi theo lựa chọn UBND cấp xã hoặc nhà trường; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3,5 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5. Số, ký hiệu và thẩm quyền ký vẫn phải được kiểm tra theo loại văn bản.</div>
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra.</p></div></div>
           </section>
