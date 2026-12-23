@@ -126,9 +126,8 @@ ${specific.map((x,i)=>`${i+1}. ${x}`).join('\n')}
 5. Quản lý hồ sơ và dữ liệu: lập danh mục hồ sơ, biểu mẫu, nguồn dữ liệu, người cập nhật và thời hạn lưu; bảo đảm chính xác, bảo mật và truy xuất được.
 6. Phối hợp: thống nhất đầu mối, quy trình trao đổi, thời hạn phản hồi và cách xử lý nội dung phát sinh.
 
-VI. TIẾN ĐỘ THỰC HIỆN THEO TỪNG THÁNG
-Kế hoạch được cụ thể hóa theo chu kỳ năm học từ tháng 8 đến tháng 7; các mốc bắt buộc trong văn bản chỉ đạo và lịch thực tế của đơn vị được ưu tiên.
-${monthlyTable}
+VI. TIẾN ĐỘ THỰC HIỆN
+Kế hoạch được cụ thể hóa theo chu kỳ năm học từ tháng 8 đến tháng 7. Bảng tiến độ chi tiết theo từng tháng, gắn trực tiếp với các nhiệm vụ tại Mục V, được đặt tại phụ lục cuối kế hoạch. Các mốc bắt buộc trong văn bản chỉ đạo và lịch thực tế của đơn vị được ưu tiên.
 Mốc thời gian/điều kiện riêng do người soạn cung cấp: ${missing(notes,'thời hạn hoặc mốc đặc thù; nếu không có thì xác nhận không phát sinh')}
 
 VII. PHÂN CÔNG TỔ CHỨC THỰC HIỆN
