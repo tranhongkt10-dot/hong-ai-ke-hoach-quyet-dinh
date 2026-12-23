@@ -125,13 +125,33 @@ export default function App() {
     const children:any[]=[header,new Paragraph({text:'',spacing:{after:180}})]
     if(lines[0]) children.push(para(lines[0],{bold:true,size:16,alignment:AlignmentType.CENTER,indent:false,extra:{spacing:{line:360,before:0,after:80}}}))
     if(lines[1]) children.push(para(lines[1],{bold:true,size:14,alignment:AlignmentType.CENTER,indent:false,extra:{spacing:{line:360,before:0,after:240}}}))
-    for(const line of bodyLines){
+    for(let i=0;i<bodyLines.length;){
+      const line=bodyLines[i]
+      const cells=line.split('|').map(x=>x.trim()).filter((x,j,a)=>!(j===0&&x==='')&&!(j===a.length-1&&x===''))
+      if(line.includes('|')&&cells.length>=2){
+        const rows:string[][]=[]
+        while(i<bodyLines.length&&bodyLines[i].includes('|')){
+          const row=bodyLines[i].split('|').map(x=>x.trim()).filter((x,j,a)=>!(j===0&&x==='')&&!(j===a.length-1&&x===''))
+          if(row.length>=2) rows.push(row)
+          i++
+        }
+        const colCount=Math.max(...rows.map(r=>r.length))
+        const colWidths=Array.from({length:colCount},()=>Math.floor(9000/colCount))
+        const tableRows=rows.map((row,rowIndex)=>new TableRow({children:Array.from({length:colCount},(_,colIndex)=>new TableCell({
+          width:{size:colWidths[colIndex],type:WidthType.DXA},
+          children:[para(row[colIndex]||'',{bold:rowIndex===0,indent:false,alignment:AlignmentType.LEFT})]
+        }))}))
+        const grid={top:{style:BorderStyle.SINGLE,size:4,color:'808080'},bottom:{style:BorderStyle.SINGLE,size:4,color:'808080'},left:{style:BorderStyle.SINGLE,size:4,color:'808080'},right:{style:BorderStyle.SINGLE,size:4,color:'808080'},insideHorizontal:{style:BorderStyle.SINGLE,size:4,color:'808080'},insideVertical:{style:BorderStyle.SINGLE,size:4,color:'808080'}}
+        children.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:colWidths,borders:grid,rows:tableRows}))
+        continue
+      }
       const t=line.trim()
+      i++
       if(!t){children.push(new Paragraph({text:'',spacing:{line:360,before:0,after:0}}));continue}
       const isSection=/^(I{1,3}V?\.|V?I{0,3}\.|PHỤ LỤC|DANH MỤC NGUỒN|GHI CHÚ KIỂM SOÁT|HỒ SƠ CẦN XÁC NHẬN)/i.test(t)
       const isDate=/^(Trường Xuân|\[ĐỊA DANH\]), ngày/i.test(t)
       const isSign=/^(HIỆU TRƯỞNG|GIÁM ĐỐC|CHỦ TỊCH|KT\.|TL\.|TM\.)/i.test(t)
-      children.push(para(t,{bold:isSection||isSign,size:14,alignment:isDate||isSign?AlignmentType.RIGHT:AlignmentType.JUSTIFIED,indent:!isSection&&!isSign&&!t.startsWith('-')&&!/^-?\d+\./.test(t)}))
+      children.push(para(t,{bold:isSection||isSign,size:14,alignment:isDate||isSign?AlignmentType.RIGHT:AlignmentType.JUSTIFIED,indent:!isSection&&!isSign&&!t.startsWith('-')&&!/^\d+\./.test(t)}))
     }
     const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850,header:567,footer:567}}},children}],styles:{default:{document:{run:{font:'Times New Roman',size:28},paragraph:{spacing:{line:360,before:0,after:0}}}}}})
     const blob=await Packer.toBlob(doc)
