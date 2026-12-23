@@ -11,3 +11,15 @@
 .legal-sources>a:hover span{text-decoration:underline}
 
 .format-note{margin-top:10px;padding:11px 13px;border:1px solid #dfe8ee;border-radius:7px;background:#f8fafb;color:#536a7b;font-size:10px;line-height:1.7}.format-note b{color:#29465c}
+
+
+/* Structured document preview: render Markdown tables as real rows and columns */
+.result-preview{max-height:78vh;overflow:auto;padding:28px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;color:#1f2937;font-family:"Times New Roman",serif;font-size:14px;line-height:1.5}
+.result-preview p{margin:0 0 8px;white-space:pre-wrap}
+.result-preview h3{margin:18px 0 8px;font-size:15px;font-weight:700}
+.result-preview hr{border:0;border-top:1px solid #cbd5e1;margin:14px 0}
+.preview-spacer{height:7px}
+.preview-table-wrap{width:100%;overflow-x:auto;margin:12px 0 18px}
+.preview-table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:"Times New Roman",serif;font-size:12px;line-height:1.35}
+.preview-table th,.preview-table td{border:1px solid #64748b;padding:7px 8px;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.preview-table th{background:#e9eef5;font-weight:700;text-align:center}
