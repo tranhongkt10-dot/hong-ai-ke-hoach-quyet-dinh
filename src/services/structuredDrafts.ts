@@ -136,16 +136,20 @@ ${closing}`
 }
 function decision(title:string,scope:string,source:string,notes:string) {
  const normalized=title.normalize('NFC').toLocaleLowerCase('vi')
- const isEstablish=/thành lập|kiện toàn|thành lập mới/.test(normalized)
+ const isEstablish=/thành lập|kiện toàn/.test(normalized)
+ const isConsolidate=/kiện toàn/.test(normalized)
  const isAssign=/phân công|giao nhiệm vụ|giao phụ trách/.test(normalized)
- const isApprove=/phê duyệt|ban hành|thông qua/.test(normalized)
- const isRecognize=/công nhận|công nhận kết quả/.test(normalized)
+ const isPromulgate=/ban hành/.test(normalized)
+ const isApprove=/phê duyệt|thông qua/.test(normalized)
+ const isRecognize=/công nhận/.test(normalized)
  const articleOne=isEstablish
-  ? `Thành lập/kiện toàn ${title}. Danh sách thành viên, chức vụ, nhiệm vụ và thời hạn hoạt động (nếu có) được thể hiện tại phụ lục kèm theo sau khi được người có thẩm quyền xác nhận.`
+  ? `${isConsolidate?'Kiện toàn':'Thành lập'} ${title}. Tên tổ chức, cơ cấu, danh sách thành viên, chức vụ, nhiệm vụ và thời hạn hoạt động (nếu có) phải thống nhất với phụ lục đã được người có thẩm quyền xác nhận.`
   : isAssign
-  ? `Phân công nhiệm vụ ${title}. Cá nhân/bộ phận được giao, nội dung công việc, phạm vi trách nhiệm và thời hạn thực hiện phải được ghi cụ thể tại phụ lục kèm theo.`
+  ? `Phân công nhiệm vụ ${title}. Cá nhân/bộ phận được giao, nội dung công việc, phạm vi trách nhiệm, sản phẩm và thời hạn thực hiện được xác định cụ thể tại phụ lục kèm theo.`
+  : isPromulgate
+  ? `Ban hành kèm theo Quyết định này ${title.replace(/^ban hành\\s*/i,'')}. Văn bản kèm theo là bộ phận không tách rời của Quyết định; nội dung, phiên bản và phạm vi áp dụng phải được rà soát thống nhất trước khi ký.`
   : isApprove
-  ? `Phê duyệt ${title}. Hồ sơ, nội dung, phạm vi, đối tượng và điều kiện thực hiện được xác định theo tài liệu trình duyệt đã được kiểm tra, xác nhận và đính kèm (nếu có).`
+  ? `Phê duyệt ${title}. Hồ sơ, nội dung, phạm vi, đối tượng, điều kiện và thời hạn thực hiện được xác định theo tài liệu trình duyệt đã được kiểm tra, xác nhận và đính kèm (nếu có).`
   : isRecognize
   ? `Công nhận ${title}. Đối tượng, phạm vi, kết quả và thời điểm công nhận phải căn cứ hồ sơ kiểm chứng và danh sách/phụ lục được xác nhận.`
   : `Quyết định ${title}. Đối tượng, phạm vi, nội dung và thời điểm áp dụng phải được xác định cụ thể theo hồ sơ tham mưu và thẩm quyền của người ký.`
@@ -153,6 +157,8 @@ function decision(title:string,scope:string,source:string,notes:string) {
   ? 'Tổ chức/cá nhân được nêu tại Điều 1 thực hiện nhiệm vụ đúng chức năng, phạm vi được giao; người phụ trách chịu trách nhiệm điều phối, báo cáo và không tự ý mở rộng thẩm quyền.'
   : isAssign
   ? 'Cá nhân/bộ phận được phân công chịu trách nhiệm về tiến độ, chất lượng, hồ sơ và kết quả đầu ra; đơn vị phối hợp thực hiện đúng phần việc, báo cáo vướng mắc theo đầu mối.'
+  : isPromulgate
+  ? 'Các bộ phận, cá nhân có liên quan tổ chức thực hiện văn bản ban hành kèm theo; bộ phận được giao theo dõi tổng hợp tình hình, đề xuất xử lý nội dung phát sinh theo thẩm quyền.'
   : 'Các tổ chức, cá nhân liên quan chịu trách nhiệm tổ chức thực hiện đúng nội dung được phê duyệt/giao; bảo đảm hồ sơ, nguồn lực và báo cáo theo quy định.'
  return `QUYẾT ĐỊNH
 Về việc ${title}
@@ -166,7 +172,7 @@ Theo đề nghị của [đơn vị/cá nhân tham mưu],
 
 QUYẾT ĐỊNH:
 
-Điều 1. ${isEstablish?'Thành lập/kiện toàn tổ chức':isAssign?'Phân công nhiệm vụ':isApprove?'Phê duyệt nội dung':isRecognize?'Công nhận đối tượng/kết quả':'Nội dung quyết định'}
+Điều 1. ${isEstablish?'Thành lập/kiện toàn tổ chức':isAssign?'Phân công nhiệm vụ':isPromulgate?'Ban hành văn bản kèm theo':isApprove?'Phê duyệt nội dung':isRecognize?'Công nhận đối tượng/kết quả':'Nội dung quyết định'}
 ${articleOne}
 
 Điều 2. Trách nhiệm tổ chức thực hiện
