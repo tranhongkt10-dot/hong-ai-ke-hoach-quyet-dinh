@@ -4,6 +4,7 @@ import { DOCUMENT_PATTERNS, DOCUMENT_LEARNING_RULES } from './data/documentPatte
 import { extractDocumentText } from './services/documentParser'
 import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDrafts'
 import { buildStructuredDraft } from './services/structuredDrafts'
+import { buildLibraryCollaboratorPlan } from './services/libraryCollaboratorPlan'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
@@ -56,6 +57,14 @@ export default function App() {
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     // Nhận diện nghiệp vụ sau khi chuẩn hóa dấu câu/khoảng trắng để tránh rơi về mẫu dự phòng.
     const libraryInput = [subject, scope, source, notes].join(' ').normalize('NFC').replace(/[–—-]/g, ' ').replace(/\\s+/g, ' ')
+    const collaboratorSignal = libraryInput.includes('cộng tác viên thư viện') || libraryInput.includes('đội cộng tác viên') || libraryInput.includes('cộng tác viên thư viện')
+    if(docType === 'Kế hoạch' && collaboratorSignal){
+      setBusy(true);setNotice('')
+      const draft=buildLibraryCollaboratorPlan(subject.trim(),scope,[source,legalBases].filter(Boolean).join('\\n\\nCăn cứ pháp lý người soạn cung cấp để đối chiếu:\\n'),notes)
+      setResult(withOfficialHeader(draft,docType));setBusy(false)
+      setNotice('Đã tạo kế hoạch chuyên sâu cho Đội cộng tác viên thư viện: có tiêu chuẩn, nhiệm vụ học sinh, người giám sát, tiến độ tháng, phụ lục phân công và phiếu theo dõi. Cần cập nhật danh sách, lịch và căn cứ thực tế trước khi trình ký.')
+      return
+    }
     const librarySignal = /thư\\s*viện|thiết\\s*bị|văn\\s*hóa\\s*đọc|hoạt\\s*động\\s*đọc/i.test(libraryInput)
     const isLibraryPlan = docType === 'Kế hoạch' && librarySignal
     if(isLibraryPlan){
