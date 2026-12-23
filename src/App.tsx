@@ -167,7 +167,7 @@ export default function App() {
         const images:AIImageReference[]=campusImage?[...referenceImages.slice(0,3),{name:'Ảnh ghép khuôn viên theo lưới phương hướng 3x3 (Bắc ở trên, Đông bên phải)',mimeType:'image/jpeg',dataUrl:campusImage}]:referenceImages
         const ai=await requestAIDraft({
           endpoint:aiEndpoint,docType,issuer:issuerType,scope,subject:subject.trim(),
-          source,legalBases,notes:notes+(campusSurvey?'\\n\\nDỮ LIỆU KHẢO SÁT KHUÔN VIÊN DO NGƯỜI DÙNG CUNG CẤP (cần ghi nguồn/xác minh):\\n'+campusSurvey:'')+(campusImage?'\n\nẢNH KHUÔN VIÊN ĐÍNH KÈM LÀ ẢNH GHÉP LƯỚI 3x3: Bắc ở hàng trên, Nam ở hàng dưới, Tây bên trái, Đông bên phải. Mỗi ô mang nhãn vị trí; ô trống là chưa có ảnh, không được suy đoán công trình ở đó. Đây là ghép bố cục theo vùng, KHÔNG phải ảnh panorama đã căn chỉnh phối cảnh. Hãy giữ đúng quan hệ vị trí, nêu vùng chưa rõ và yêu cầu xác minh thực địa.':''),extractedFiles:'',images
+          source,legalBases,notes:notes+(campusSurvey?'\n\nDỮ LIỆU KHẢO SÁT KHUÔN VIÊN DO NGƯỜI DÙNG CUNG CẤP (cần ghi nguồn/xác minh):\n'+campusSurvey:'')+(campusImage?'\n\nẢNH KHUÔN VIÊN ĐÍNH KÈM LÀ ẢNH GHÉP LƯỚI 3x3: Bắc ở hàng trên, Nam ở hàng dưới, Tây bên trái, Đông bên phải. Mỗi ô mang nhãn vị trí; ô trống là chưa có ảnh, không được suy đoán công trình ở đó. Đây là ghép bố cục theo vùng, KHÔNG phải ảnh panorama đã căn chỉnh phối cảnh. Hãy giữ đúng quan hệ vị trí, nêu vùng chưa rõ và yêu cầu xác minh thực địa.':''),extractedFiles:'',images
         })
         const validDiagrams=(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0)
         setDiagrams(validDiagrams)
