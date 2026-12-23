@@ -35,7 +35,8 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
 
   const isPlan=input.docType==='Kế hoạch'
   const isDecision=input.docType==='Quyết định'
-  const requiresLegalReview=isPlan||isDecision
+  const isActionPlan=input.docType==='Phương án'
+  const requiresLegalReview=isPlan||isDecision||isActionPlan
 
   // Không tính số, ngày phát hành ở đầu văn bản là lỗi nội dung; các placeholder khác vẫn phải xử lý.
   const contentForPlaceholderCheck=documentText.split(/\r?\n/)
@@ -94,6 +95,32 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
       issues.push('Chỉ viện dẫn chức năng, nhiệm vụ chung chưa đủ chứng minh thẩm quyền ký; cần xác định điều khoản giao thẩm quyền cụ thể.')
     }
     if(!input.source.trim()) issues.push('Quyết định chưa có hồ sơ đề xuất/tờ trình hoặc dữ liệu chứng minh sự cần thiết và đối tượng áp dụng.')
+  }
+
+  if(isActionPlan) {
+    const required:[string,RegExp][]=[
+      ['vấn đề/tình huống và phạm vi',/tình huống|vấn đề|phạm vi/],
+      ['mục tiêu và nguyên tắc xử lý',/mục tiêu|nguyên tắc/],
+      ['đánh giá kịch bản hoặc điều kiện kích hoạt',/kịch bản|điều kiện kích hoạt|đánh giá tình hình/],
+      ['cơ cấu chỉ huy/điều phối và tuyến báo cáo',/chỉ huy|điều phối|tuyến báo cáo/],
+      ['trình tự thực hiện theo bước',/trình tự|bước 1|tiếp nhận|phát hiện/],
+      ['phối hợp và nguồn lực',/phối hợp|nguồn lực|điều kiện bảo đảm/],
+      ['rủi ro và phương án dự phòng',/rủi ro|dự phòng/],
+      ['kiểm tra, kết thúc và lưu hồ sơ',/kết thúc|lưu hồ sơ|rút kinh nghiệm/]
+    ]
+    const absent=required.filter(([,re])=>!re.test(text)).map(([label])=>label)
+    if(absent.length) issues.push('Phương án còn thiếu thành phần chuyên môn: '+absent.join('; ')+'.')
+    if(!/\|\s*bước\s*\||\|\s*trình tự\s*\||\|\s*rủi ro\s*\|/i.test(documentText)) {
+      issues.push('Phương án cần có bảng trình tự xử lý và/hoặc bảng rủi ro – biện pháp dự phòng phù hợp với tính chất nhiệm vụ.')
+    }
+    if(/pccc|phòng cháy|thoát nạn|cứu nạn|khẩn cấp|sự cố/i.test(input.subject+' '+documentText)) {
+      if(!/gọi.*114|lực lượng chuyên trách|cơ quan có thẩm quyền|sơ tán|kiểm đếm|báo động/i.test(text)) {
+        issues.push('Phương án an toàn/khẩn cấp cần rà soát cơ chế báo động, liên hệ lực lượng chuyên trách, sơ tán/kiểm đếm và giới hạn thao tác của người chưa được huấn luyện.')
+      }
+      if(/sơ đồ mặt bằng|lối thoát|điểm tập kết|vị trí thiết bị/i.test(text)&&!/khảo sát|đo đạc|bản vẽ hiện trạng|xác minh thực địa/i.test(text)) {
+        issues.push('Có nội dung sơ đồ/mặt bằng nhưng chưa thể hiện nguồn khảo sát hoặc xác minh hiện trường.')
+      }
+    }
   }
 
   if(input.docType==='Báo cáo'&&!/số liệu|kết quả|hạn chế|nguyên nhân/.test(text)) issues.push('Báo cáo cần có số liệu/kết quả, hạn chế và nguyên nhân để bảo đảm tính phân tích.')
