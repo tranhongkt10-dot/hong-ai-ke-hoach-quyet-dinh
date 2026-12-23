@@ -201,9 +201,8 @@ Về việc ${title}
 
 [CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]
 
-Căn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};
-${legalBasisBlock.length?legalBasisBlock.map(x=>'Căn cứ '+x.replace(/^Căn cứ\s*/i,'')+';').join('\n'):'Căn cứ văn bản quy định/chỉ đạo trực tiếp có liên quan (chưa được người soạn cung cấp số hiệu; phải bổ sung và xác minh trước khi ký);'}
-Căn cứ hồ sơ, tờ trình hoặc đề xuất của bộ phận tham mưu;
+${legalBasisBlock.length?legalBasisBlock.map(x=>'Căn cứ '+x.replace(/^Căn cứ\s*/i,'')+';').join('\n'):'[CẦN XÁC NHẬN: văn bản quy định chức năng, nhiệm vụ và điều khoản xác lập thẩm quyền ban hành quyết định];'}
+Căn cứ hồ sơ, tờ trình hoặc đề xuất của bộ phận tham mưu [bổ sung số, ngày và đơn vị trình nếu có];
 Theo đề nghị của [đơn vị/cá nhân tham mưu],
 
 QUYẾT ĐỊNH:
