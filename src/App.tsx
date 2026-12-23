@@ -5,6 +5,7 @@ import { extractDocumentText } from './services/documentParser'
 import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDrafts'
 import { buildStructuredDraft } from './services/structuredDrafts'
 import { buildLibraryCollaboratorPlan } from './services/libraryCollaboratorPlan'
+import { inspectDocumentReadiness } from './services/documentQuality'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
@@ -41,6 +42,7 @@ export default function App() {
   const [showPatterns,setShowPatterns] = useState(false)
   const [notice,setNotice] = useState('')
   const wordCount = useMemo(()=>source.trim().split(/\s+/).filter(Boolean).length,[source])
+  const quality = useMemo(()=>inspectDocumentReadiness(result,{docType,subject,source,legalBases,scope}),[result,docType,subject,source,legalBases,scope])
   async function handleFile(file?: File){
     if(!file){setFileName('');setFileStatus('');return}
     setFileName(file.name);setFileStatus('Đang đọc nội dung tệp ngay trên trình duyệt...')
@@ -75,7 +77,7 @@ export default function App() {
       return
     }
     setBusy(true);setNotice('')
-    const structured = buildStructuredDraft(docType,subject.trim(),scope,source,notes)
+    const structured = buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\n'),notes)
     setResult(withOfficialHeader(structured,docType));setBusy(false)
     setNotice('Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
     return
@@ -188,7 +190,7 @@ export default function App() {
             {notice&&<div className="notice"><AlertTriangle size={16}/>{notice}</div>}
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
-            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()}><Download size={16}/> Tải Word (.docx)</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
+            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Tải Word – cần rà soát'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
             <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành: UBND XÃ TRƯỜNG XUÂN / TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5.</div>
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra.</p></div></div>
           </section>
