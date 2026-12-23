@@ -64,16 +64,16 @@ function plan(title:string,scope:string,source:string,notes:string) {
  'Tổ chức kiểm tra tiến độ, xử lý vướng mắc, đánh giá kết quả và đề xuất điều chỉnh.'
  ]
  const sourceBlock=bullets(source)
- return \`KẾ HOẠCH
-Triển khai \${title}
+ return `KẾ HOẠCH
+Triển khai ${title}
 
 I. CĂN CỨ VÀ BỐI CẢNH
-Kế hoạch thuộc lĩnh vực \${domain}, áp dụng trong phạm vi \${scope}. Căn cứ xây dựng gồm chức năng, nhiệm vụ của đơn vị; kế hoạch năm học/kế hoạch công tác; văn bản chỉ đạo và quy định chuyên ngành có liên quan. Chỉ ghi số hiệu, ngày ban hành và điều khoản sau khi đối chiếu bản chính, hiệu lực và thẩm quyền.
+Kế hoạch thuộc lĩnh vực ${domain}, áp dụng trong phạm vi ${scope}. Căn cứ xây dựng gồm chức năng, nhiệm vụ của đơn vị; kế hoạch năm học/kế hoạch công tác; văn bản chỉ đạo và quy định chuyên ngành có liên quan. Chỉ ghi số hiệu, ngày ban hành và điều khoản sau khi đối chiếu bản chính, hiệu lực và thẩm quyền.
 
 II. MỤC ĐÍCH, YÊU CẦU
 1. Mục đích
-- Cụ thể hóa \${title} thành các hoạt động có mục tiêu, sản phẩm, thời hạn và trách nhiệm rõ ràng.
-- Bảo đảm nhiệm vụ phù hợp đối tượng, điều kiện thực tế và yêu cầu chuyên môn của lĩnh vực \${domain}.
+- Cụ thể hóa ${title} thành các hoạt động có mục tiêu, sản phẩm, thời hạn và trách nhiệm rõ ràng.
+- Bảo đảm nhiệm vụ phù hợp đối tượng, điều kiện thực tế và yêu cầu chuyên môn của lĩnh vực ${domain}.
 - Tạo căn cứ theo dõi, kiểm tra, đánh giá và cải tiến.
 2. Yêu cầu
 - Bám sát văn bản chỉ đạo; không tự mở rộng nhiệm vụ hoặc vượt thẩm quyền.
@@ -81,8 +81,8 @@ II. MỤC ĐÍCH, YÊU CẦU
 - Chỉ tiêu phải có số liệu nền hoặc căn cứ; không tự đặt số lượng, tỷ lệ, kinh phí.
 
 III. ĐÁNH GIÁ HIỆN TRẠNG VÀ ĐIỀU KIỆN
-1. Hiện trạng: \${missing(sourceBlock,'số liệu/hiện trạng cụ thể từ hồ sơ hoặc khảo sát')}.
-2. Đối tượng, phạm vi: \${scope}; cần xác định quy mô, nhóm thụ hưởng và địa bàn thực hiện.
+1. Hiện trạng: ${missing(sourceBlock,'số liệu/hiện trạng cụ thể từ hồ sơ hoặc khảo sát')}.
+2. Đối tượng, phạm vi: ${scope}; cần xác định quy mô, nhóm thụ hưởng và địa bàn thực hiện.
 3. Nguồn lực: rà soát nhân sự, thời gian, cơ sở vật chất, trang thiết bị, kinh phí và khả năng phối hợp.
 4. Rủi ro: xác định nguy cơ chậm tiến độ, thiếu nguồn lực, an toàn, dữ liệu và thay đổi văn bản; có biện pháp ứng phó tương ứng.
 
@@ -94,7 +94,7 @@ IV. MỤC TIÊU VÀ KẾT QUẢ CẦN ĐẠT
 - Chỉ tiêu định lượng: chốt sau khảo sát số liệu nền và phê duyệt; không tự tạo số.
 
 V. NỘI DUNG, GIẢI PHÁP CHUYÊN MÔN
-\${specific.map((x,i)=>\`\${i+1}. \${x}\`).join('\\n')}
+${specific.map((x,i)=>`${i+1}. ${x}`).join('\\n')}
 5. Quản lý hồ sơ và dữ liệu: lập danh mục hồ sơ, biểu mẫu, nguồn dữ liệu, người cập nhật và thời hạn lưu; bảo đảm chính xác, bảo mật và truy xuất được.
 6. Phối hợp: thống nhất đầu mối, quy trình trao đổi, thời hạn phản hồi và cách xử lý nội dung phát sinh.
 
@@ -103,7 +103,7 @@ VI. TIẾN ĐỘ VÀ SẢN PHẨM
 2. Triển khai: thực hiện các hoạt động chuyên môn nêu tại Mục V. Sản phẩm: hồ sơ triển khai, kết quả, dữ liệu và minh chứng.
 3. Kiểm tra giữa kỳ: đối chiếu tiến độ, chất lượng, nguồn lực và rủi ro. Sản phẩm: phiếu kiểm tra, biên bản và phương án điều chỉnh.
 4. Tổng kết: đánh giá kết quả theo mục tiêu, xác định tồn tại và kiến nghị. Sản phẩm: báo cáo tổng kết và hồ sơ lưu.
-5. Mốc thời gian cụ thể: \${missing(notes,'thời hạn/giai đoạn triển khai; cần xác nhận nếu chưa có')}
+5. Mốc thời gian cụ thể: ${missing(notes,'thời hạn/giai đoạn triển khai; cần xác nhận nếu chưa có')}
 
 VII. PHÂN CÔNG TỔ CHỨC THỰC HIỆN
 1. Người đứng đầu đơn vị: chỉ đạo, phê duyệt, bố trí điều kiện, kiểm tra và quyết định vấn đề vượt thẩm quyền bộ phận tham mưu.
@@ -124,7 +124,7 @@ X. TỔ CHỨC THỰC HIỆN
 Các bộ phận, cá nhân thực hiện theo phân công được phê duyệt. Khi có thay đổi về văn bản chỉ đạo, đối tượng, nguồn lực hoặc tiến độ, đầu mối tham mưu báo cáo người đứng đầu xem xét điều chỉnh. Kế hoạch triển khai sau khi được người có thẩm quyền phê duyệt.
 
 TÀI LIỆU NGUỒN TÍCH HỢP
-\${sourceBlock}
+${sourceBlock}
 
 THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
 - Văn bản chỉ đạo/căn cứ chuyên ngành: số, ngày, cơ quan ban hành, điều khoản áp dụng và tình trạng hiệu lực.
@@ -132,7 +132,7 @@ THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
 - Người chủ trì, phối hợp, người ký, thời hạn và chế độ báo cáo.
 - Kinh phí, nguồn lực và thẩm quyền phê duyệt.
 - Phụ lục tiến độ/phân công/biểu mẫu theo yêu cầu riêng của nhiệm vụ.
-\${closing}\`
+${closing}`
 }
 function decision(title:string,scope:string,source:string,notes:string) {
  return `QUYẾT ĐỊNH\nVề việc ${title}\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]\n\nCăn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};\nCăn cứ văn bản quy định/ chỉ đạo có liên quan (ghi đúng số, ngày, cơ quan ban hành sau khi xác minh);\nCăn cứ yêu cầu thực tế và hồ sơ tham mưu;\nTheo đề nghị của [đơn vị/cá nhân tham mưu],\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Nội dung quyết định\nQuyết định ${title.toLowerCase()}. Đối tượng, phạm vi, thành phần hoặc nội dung cụ thể được xác định theo hồ sơ kèm theo và thẩm quyền của người ký: ${missing(notes,'đối tượng/thành phần/phạm vi và thời điểm áp dụng')}.\n\nĐiều 2. Nhiệm vụ và trách nhiệm\nCác tổ chức, cá nhân có tên hoặc được giao nhiệm vụ tại Điều 1 có trách nhiệm thực hiện đúng chức năng, nhiệm vụ; phối hợp với bộ phận liên quan; quản lý hồ sơ và báo cáo kết quả theo yêu cầu.\n\nĐiều 3. Hiệu lực và tổ chức thi hành\nQuyết định này có hiệu lực kể từ ngày [xác định theo thẩm quyền và ý chí ban hành]. [Các bộ phận/cá nhân liên quan] chịu trách nhiệm thi hành Quyết định này.\n\nHỒ SƠ THAM MƯU/NGUỒN ĐẦU VÀO\n${bullets(source)}\n\nKiểm tra bắt buộc: thẩm quyền ký; căn cứ pháp lý; danh sách/phụ lục; kinh phí; thời hạn hoạt động; điều khoản hiệu lực. Không phát hành nếu chưa xác định được thẩm quyền hoặc nội dung quyết định.${closing}`
