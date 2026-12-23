@@ -74,6 +74,7 @@ export default function App() {
   const [subject,setSubject] = useState('')
   const [source,setSource] = useState(initialText)
   const [legalBases,setLegalBases] = useState('')
+  const [legalReviewConfirmed,setLegalReviewConfirmed] = useState(false)
   const [notes,setNotes] = useState('')
   const [fileName,setFileName] = useState('')
   const [fileStatus,setFileStatus] = useState('')
@@ -83,7 +84,7 @@ export default function App() {
   const [showPatterns,setShowPatterns] = useState(false)
   const [notice,setNotice] = useState('')
   const wordCount = useMemo(()=>source.trim().split(/\s+/).filter(Boolean).length,[source])
-  const quality = useMemo(()=>inspectDocumentReadiness(result,{docType,subject,source,legalBases,scope}),[result,docType,subject,source,legalBases,scope])
+  const quality = useMemo(()=>inspectDocumentReadiness(result,{docType,subject,source,legalBases,scope,legalReviewConfirmed}),[result,docType,subject,source,legalBases,scope])
   async function handleFiles(files: FileList | null){
     if(!files?.length) return
     const selected=Array.from(files)
@@ -252,7 +253,8 @@ export default function App() {
             <textarea value={source} onChange={e=>setSource(e.target.value)} rows={8} placeholder="Dán nội dung công văn, kế hoạch hoặc hướng dẫn của cấp trên vào đây..."/>
             <label>Căn cứ pháp lý đã có (mỗi văn bản một dòng)</label>
             <textarea value={legalBases} onChange={e=>setLegalBases(e.target.value)} rows={5} placeholder="Ví dụ: Nghị định số .../.../NĐ-CP ngày ... của Chính phủ, quy định ...\nChỉ nhập căn cứ đã có nguồn gốc để đối chiếu; không ghi số hiệu phỏng đoán."/>
-            <div className="notice"><ShieldCheck size={16}/> Hiện tại ứng dụng chưa kết nối cơ sở dữ liệu pháp luật để xác minh hiệu lực. Không nhập căn cứ thì hệ thống sẽ để trống và cảnh báo, không tự tạo căn cứ.</div>
+            <div className="notice"><ShieldCheck size={16}/> Ứng dụng hiện chưa tự tra cứu hoặc xác minh hiệu lực pháp luật trực tuyến. Cần đối chiếu văn bản gốc, điều khoản áp dụng, văn bản sửa đổi/thay thế và thẩm quyền ký trước khi xác nhận.</div>
+            {(docType==='Kế hoạch'||docType==='Quyết định')&&<label className="legal-confirm"><input type="checkbox" checked={legalReviewConfirmed} onChange={e=>setLegalReviewConfirmed(e.target.checked)}/> Tôi xác nhận đã tự đối chiếu văn bản pháp lý gốc, hiệu lực, điều khoản áp dụng và thẩm quyền ban hành/ký.</label>}
             <div className="legal-sources">
               <b>Nguồn tra cứu pháp lý chính thống</b>
               <p>Nguồn tham khảo hiện được mở để đối chiếu. Hệ thống chưa tự động xác nhận hiệu lực hoặc thẩm quyền của văn bản.</p>
@@ -263,7 +265,7 @@ export default function App() {
             {/thư viện|thiết bị|văn hóa đọc/i.test(subject)&&<div className="legal-sources"><b>Căn cứ chuyên ngành được nhận diện theo yêu cầu</b><p>Danh mục định hướng tra cứu từ nguồn chính thức. Trợ lý chưa tự động xác nhận hiệu lực từng văn bản; cần đối chiếu văn bản sửa đổi và hướng dẫn địa phương.</p>{LIBRARY_REFERENCES.map(ref=><a key={ref.title} href={ref.url} target="_blank" rel="noreferrer"><span>{ref.title}<small>{ref.issuer} · {ref.relevance}</small></span><strong>Mở nguồn ↗</strong></a>)}</div>}
             <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (trích xuất chữ ngay trên thiết bị)</small><input type="file" accept=".pdf,.docx,.txt" multiple onChange={e=>void handleFiles(e.target.files)}/></label>
             {fileName&&<div className="file-chip"><FileText size={15}/>{fileName}<button onClick={()=>handleFile()}>×</button></div>}{fileStatus&&<div className="notice"><FileText size={16}/>{fileStatus}</div>}
-            <label>Ghi chú / thời hạn / yêu cầu riêng</label><input value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Ví dụ: hoàn thành trước ngày ..."/>
+            <label>Thông tin thực tế, phân công và yêu cầu riêng</label><textarea value={notes} onChange={e=>setNotes(e.target.value)} rows={5} placeholder="Nêu rõ nếu đã có: mục tiêu/kết quả cần đạt; số liệu hiện trạng; đối tượng và phạm vi; người/bộ phận chủ trì, phối hợp; thời hạn; kinh phí/nguồn lực; sản phẩm/minh chứng; người có thẩm quyền ký; phụ lục hoặc yêu cầu riêng. Không có thông tin nào thì để trống, hệ thống sẽ đánh dấu cần xác nhận."/>
             <button className="generate" onClick={generate} disabled={busy}><Sparkles size={18}/>{busy?'Đang xử lý...':'Tạo dự thảo văn bản'}</button>
             {notice&&<div className="notice"><AlertTriangle size={16}/>{notice}</div>}
           </section>
