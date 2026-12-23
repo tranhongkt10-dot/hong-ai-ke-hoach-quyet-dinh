@@ -76,7 +76,7 @@ const timelineText = () => [
   '| Thời gian | Nhiệm vụ cụ thể gắn với kế hoạch | Chủ trì và phối hợp | Sản phẩm/minh chứng |',
   '|---|---|---|---|',
   ...MONTHS.map((r,i) => {
-    const recurring = 'Duy trì trong tháng: thực hiện 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo thời khóa biểu được duyệt; tổ chức chuyên mục “Mỗi tuần một cuốn sách” theo lịch; phục vụ, luân chuyển sách tại 02 điểm trường; theo dõi mượn–trả và tình trạng thiết bị. '
+    const recurring = i <= 9 ? 'Trong thời gian học sinh học tập theo lịch năm học: thực hiện 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo thời khóa biểu được duyệt; tổ chức chuyên mục “Mỗi tuần một cuốn sách” theo lịch; phục vụ, luân chuyển sách tại 02 điểm trường; theo dõi mượn–trả và tình trạng thiết bị. ' : 'Trong thời gian nghỉ hè: tập trung thu hồi, kiểm kê, bàn giao, bảo quản tài nguyên và thiết bị; kiểm tra điều kiện kho/khu vực đọc; chuẩn bị lịch phục vụ và nhu cầu năm học mới. '
     return `| ${r[0]} | ${recurring}${r[1]} | ${MONTHLY_RESPONSIBILITIES[i]} | ${r[2]} |`
   })
 ].join('\\n')
