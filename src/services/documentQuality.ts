@@ -7,8 +7,14 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
   if(!documentText.trim()) return {ready:false,issues:['Chưa có nội dung văn bản để kiểm tra.']}
   if(!input.subject.trim()) issues.push('Chưa xác định tên nhiệm vụ/nội dung văn bản.')
 
-  const bracketFields = documentText.match(/\[[^\]\n]{1,100}\]/g) || []
-  const dottedFields = documentText.match(/(?:\.{4,}|…{2,}|…)/g) || []
+  // Số, ngày ban hành là trường nghiệp vụ được cấp khi văn bản phát hành;
+  // không coi dòng thể thức này là lỗi nội dung khiến Word bị khóa.
+  const contentForPlaceholderCheck = documentText
+    .split('\n')
+    .filter(line => !/^\s*Số:\s*/i.test(line) && !/ngày\s*\.{4,}\s*tháng\s*\.{4,}\s*năm\s*\.{4,}/i.test(line))
+    .join('\n')
+  const bracketFields = contentForPlaceholderCheck.match(/\[[^\]\n]{1,100}\]/g) || []
+  const dottedFields = contentForPlaceholderCheck.match(/(?:\.{4,}|…{2,}|…)/g) || []
   const unresolvedCount = bracketFields.length + dottedFields.length
   if(unresolvedCount) issues.push('Còn '+unresolvedCount+' trường dữ liệu chưa hoàn thiện (số văn bản, ngày tháng, danh sách, lịch, người ký hoặc thông tin cần xác nhận).')
 
