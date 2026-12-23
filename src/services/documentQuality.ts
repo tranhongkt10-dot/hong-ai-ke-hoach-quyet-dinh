@@ -18,10 +18,11 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
   const unresolvedCount = bracketFields.length + dottedFields.length
   if(unresolvedCount) issues.push('Còn '+unresolvedCount+' trường dữ liệu chưa hoàn thiện (số văn bản, ngày tháng, danh sách, lịch, người ký hoặc thông tin cần xác nhận).')
 
-  // Không coi tiêu đề "Căn cứ" hoặc câu hướng dẫn chung là căn cứ pháp lý cụ thể.
-  // Chỉ nhận diện trích dẫn có định danh văn bản; tình trạng hiệu lực vẫn phải được người soạn đối chiếu.
-  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(documentText)
-  if(!hasSpecificLegalCitation) issues.push('Chưa thấy trích dẫn văn bản pháp lý có số hiệu cụ thể. Cần bổ sung căn cứ trực tiếp, kiểm tra cơ quan ban hành, điều khoản áp dụng và hiệu lực tại thời điểm ký.')
+  // Chỉ bắt buộc căn cứ có số hiệu cụ thể đối với kế hoạch/quyết định;
+  // không khóa thông báo, biên bản hoặc báo cáo nội bộ khi loại việc không cần viện dẫn riêng.
+  const requiresLegalBasis = ['Kế hoạch','Quyết định'].includes(input.docType)
+  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(input.legalBases)
+  if(requiresLegalBasis && !hasSpecificLegalCitation) issues.push('Chưa có căn cứ pháp lý cụ thể trong ô “Căn cứ pháp lý đã có”. Hãy nhập số hiệu văn bản có nguồn kiểm chứng; không lấy số hiệu xuất hiện ngẫu nhiên trong tài liệu nguồn làm căn cứ của dự thảo.')
   if(!input.source.trim() && !['Biên bản','Thông báo'].includes(input.docType)) {
     issues.push('Chưa có văn bản nguồn hoặc dữ liệu hiện trạng để đối chiếu; cần bổ sung trước khi xác nhận nội dung thực tế.')
   }
