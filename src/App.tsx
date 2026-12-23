@@ -3,6 +3,7 @@ import { LEGAL_SOURCES } from './data/legalSources'
 import { DOCUMENT_PATTERNS, DOCUMENT_LEARNING_RULES } from './data/documentPatterns'
 import { extractDocumentText } from './services/documentParser'
 import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDrafts'
+import { buildStructuredDraft } from './services/structuredDrafts'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
@@ -56,6 +57,11 @@ export default function App() {
       setNotice('Đã tạo bản tham mưu chuyên sâu theo lĩnh vực thư viện – thiết bị, có căn cứ định hướng, nhiệm vụ, tiến độ tháng và phụ lục. Cần xác minh văn bản địa phương và số liệu thực tế trước khi trình ký.')
       return
     }
+    setBusy(true);setNotice('')
+    const structured = buildStructuredDraft(docType,subject.trim(),scope,source,notes)
+    setResult(structured);setBusy(false)
+    setNotice('Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
+    return
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     setBusy(true);setNotice('')
     const title = subject.trim()
