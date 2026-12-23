@@ -2,74 +2,106 @@ import { EXPERT_METHOD } from '../data/expertMethodology'
 
 export type ReadinessInput = { docType:string; subject:string; source:string; legalBases:string; scope:string }
 
+const normalize = (value:string) => value.normalize('NFC').toLocaleLowerCase('vi')
+const hasPlaceholder = (value:string) => /\[[^\]\n]{1,120}\]|(?:\.{4,}|…{2,}|…)/.test(value)
+
+function checkMonthlyPlan(documentText:string, issues:string[]) {
+  const lines=documentText.split(/\r?\n/)
+  const tableRows=lines.filter(line=>/^\s*\|\s*Tháng\s*(8|9|10|11|12|1|2|3|4|5|6|7)(?:\/20\d{2})?\s*\|/i.test(line))
+  const months=tableRows.map(line=>line.match(/^\s*\|\s*Tháng\s*(8|9|10|11|12|1|2|3|4|5|6|7)/i)?.[1]).filter(Boolean)
+  const expected=['8','9','10','11','12','1','2','3','4','5','6','7']
+  const unique=new Set(months)
+  if(expected.some(month=>!unique.has(month)) || unique.size!==12 || tableRows.length!==12) {
+    issues.push('Bảng tiến độ phải có đúng 12 dòng tháng riêng biệt từ tháng 8 đến tháng 7; không được thiếu, trùng hoặc gộp tháng 6–7.')
+  }
+  const hasHeader=/\|\s*Thời gian\s*\|/i.test(documentText) &&
+    /\|\s*Nhiệm vụ cụ thể/i.test(documentText) &&
+    /\|\s*Chủ trì/i.test(documentText) &&
+    /\|\s*Sản phẩm/i.test(documentText)
+  if(!hasHeader) issues.push('Bảng tháng phải có các cột thời gian, nhiệm vụ cụ thể, chủ trì/phối hợp và sản phẩm/minh chứng.')
+  const taskCells=tableRows.map(line=>line.split('|')[2]?.trim()||'')
+  if(taskCells.length===12 && new Set(taskCells).size<10) {
+    issues.push('Nhiệm vụ theo tháng đang lặp lại quá nhiều; cần cá thể hóa theo nội dung và giai đoạn thực hiện của kế hoạch.')
+  }
+  if(tableRows.some(line=>/\[CẦN XÁC NHẬN\]|\[phân công\]|\[ngày\]/i.test(line))) {
+    issues.push('Bảng tiến độ còn đầu việc, người phụ trách hoặc thời hạn ở dạng chờ xác nhận.')
+  }
+}
+
 export function inspectDocumentReadiness(documentText:string, input:ReadinessInput) {
   const issues:string[]=[]
-  if(!documentText.trim()) return {ready:false,issues:['Chưa có nội dung văn bản để kiểm tra.']}
+  if(!documentText.trim()) return {ready:false,issues:['Chưa có nội dung văn bản để kiểm tra.'],expertMethod:EXPERT_METHOD.name}
   if(!input.subject.trim()) issues.push('Chưa xác định tên nhiệm vụ/nội dung văn bản.')
+  if(!input.scope.trim()) issues.push('Chưa xác định cơ quan, phạm vi hoặc đối tượng thực hiện.')
 
-  // Số, ngày ban hành là trường nghiệp vụ được cấp khi văn bản phát hành;
-  // không coi dòng thể thức này là lỗi nội dung khiến Word bị khóa.
-  const contentForPlaceholderCheck = documentText
-    .split('\n')
-    .filter(line => !/^\s*Số:\s*/i.test(line) && !/ngày\s*\.{4,}\s*tháng\s*\.{4,}\s*năm\s*\.{4,}/i.test(line))
+  const isPlan=input.docType==='Kế hoạch'
+  const isDecision=input.docType==='Quyết định'
+  const requiresLegalReview=isPlan||isDecision
+
+  // Không tính số, ngày phát hành ở đầu văn bản là lỗi nội dung; các placeholder khác vẫn phải xử lý.
+  const contentForPlaceholderCheck=documentText.split(/\r?\n/)
+    .filter(line=>!/^\s*Số:\s*/i.test(line) && !/ngày\s*\.{4,}\s*tháng\s*\.{4,}\s*năm\s*\.{4,}/i.test(line))
     .join('\n')
-  const bracketFields = contentForPlaceholderCheck.match(/\[[^\]\n]{1,100}\]/g) || []
-  const dottedFields = contentForPlaceholderCheck.match(/(?:\.{4,}|…{2,}|…)/g) || []
-  const unresolvedCount = bracketFields.length + dottedFields.length
-  if(unresolvedCount) issues.push('Còn '+unresolvedCount+' trường dữ liệu chưa hoàn thiện (số văn bản, ngày tháng, danh sách, lịch, người ký hoặc thông tin cần xác nhận).')
+  const bracketFields=contentForPlaceholderCheck.match(/\[[^\]\n]{1,120}\]/g)||[]
+  const dottedFields=contentForPlaceholderCheck.match(/(?:\.{4,}|…{2,}|…)/g)||[]
+  const unresolvedCount=bracketFields.length+dottedFields.length
+  if(unresolvedCount) issues.push('Còn '+unresolvedCount+' trường thông tin chưa hoàn thiện; phải xử lý các nội dung trong ngoặc vuông/dấu chấm trước khi trình ký.')
 
-  // Chỉ bắt buộc căn cứ có số hiệu cụ thể đối với kế hoạch/quyết định;
-  // không khóa thông báo, biên bản hoặc báo cáo nội bộ khi loại việc không cần viện dẫn riêng.
-  const requiresLegalBasis = ['Kế hoạch','Quyết định'].includes(input.docType)
-  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(documentText.slice(0,2500))
-  if(requiresLegalBasis && !hasSpecificLegalCitation) issues.push('Chưa có căn cứ pháp lý cụ thể trong phần căn cứ ở đầu dự thảo. Hãy nhập số hiệu văn bản có nguồn kiểm chứng; không lấy số hiệu xuất hiện ngẫu nhiên ở phần tài liệu nguồn làm căn cứ của dự thảo.')
-  if(!input.source.trim() && !['Biên bản','Thông báo'].includes(input.docType)) {
-    issues.push('Chưa có văn bản nguồn hoặc dữ liệu hiện trạng để đối chiếu; cần bổ sung trước khi xác nhận nội dung thực tế.')
+  if(requiresLegalReview) {
+    if(!input.legalBases.trim()) issues.push('Chưa nhập căn cứ pháp lý cụ thể. Cần xác định văn bản trực tiếp điều chỉnh nhiệm vụ và điều khoản áp dụng.')
+    if(!input.source.trim()) issues.push('Chưa có văn bản chỉ đạo, hồ sơ đề xuất hoặc dữ liệu hiện trạng để đối chiếu.')
+    const hasSpecificLegalCitation=/(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(input.legalBases)
+    if(input.legalBases.trim()&&!hasSpecificLegalCitation) issues.push('Căn cứ đã nhập chưa nhận diện được số hiệu văn bản chuẩn; cần đối chiếu bản gốc, không dùng tên gọi chung thay cho căn cứ.')
+    issues.push('Ứng dụng chưa kết nối cơ sở dữ liệu pháp luật trực tiếp; người soạn phải tự xác minh hiệu lực, văn bản sửa đổi/thay thế, điều khoản áp dụng và thẩm quyền tại thời điểm ký.')
   }
 
-  const text=documentText.toLocaleLowerCase('vi')
+  const text=normalize(documentText)
   const has=(re:RegExp)=>re.test(text)
-  if(input.docType==='Kế hoạch') {
+
+  if(isPlan) {
     const required:[string,RegExp][]=[
       ['mục tiêu/kết quả cần đạt',/mục tiêu|kết quả cần đạt/],
       ['nội dung/giải pháp thực hiện',/nội dung.*thực hiện|giải pháp|biện pháp thực hiện/],
-      ['tiến độ/thời hạn',/tiến độ|thời hạn|tháng \d|quý \d/],
+      ['tiến độ/thời hạn',/tiến độ|thời hạn|tháng\s*\d|quý\s*\d/],
       ['phân công trách nhiệm',/phân công|trách nhiệm/],
       ['nguồn lực/kinh phí',/nguồn lực|kinh phí|điều kiện bảo đảm/],
-      ['kiểm tra/đánh giá',/kiểm tra|đánh giá|theo dõi/]
+      ['kiểm tra/đánh giá',/kiểm tra|đánh giá|theo dõi/],
+      ['sản phẩm/minh chứng',/sản phẩm|minh chứng|đầu ra/],
+      ['quản trị rủi ro',/rủi ro|phương án dự phòng|xử lý vướng mắc/]
     ]
     const absent=required.filter(([,re])=>!re.test(text)).map(([label])=>label)
     if(absent.length) issues.push('Kế hoạch còn thiếu thành phần cốt lõi: '+absent.join('; ')+'.')
-    if(!has(/sản phẩm|minh chứng|đầu ra/)) issues.push('Chưa xác định sản phẩm đầu ra/minh chứng để nghiệm thu kết quả.')
-    if(!has(/rủi ro|phương án dự phòng|xử lý vướng mắc/)) issues.push('Chưa thể hiện quản trị rủi ro hoặc phương án xử lý khi triển khai.')
-    if(!has(/số liệu nền|hiện trạng|khảo sát|kiểm kê/)) issues.push('Chưa thể hiện dữ liệu nền/hiện trạng làm cơ sở xác lập chỉ tiêu.')
-    const monthlyRows = (documentText.match(/^\|\s*Tháng\s*(?:8|9|10|11|12|1|2|3|4|5|6|7)(?:\/20\d{2})?\s*\|/gim) || []).length
-    const hasMonthlyTable = /\|\s*Thời gian\s*\|/i.test(documentText) && /\|\s*Nhiệm vụ cụ thể/i.test(documentText) && /\|\s*Chủ trì/i.test(documentText) && /\|\s*Sản phẩm/i.test(documentText)
-    if(!hasMonthlyTable || monthlyRows < 12) issues.push('Bảng tiến độ cuối kế hoạch chưa đạt yêu cầu: phải có đủ 12 dòng riêng biệt từ tháng 8 đến tháng 7 (không gộp tháng 6–7), nhiệm vụ cụ thể gắn với nội dung kế hoạch, chủ trì/phối hợp và sản phẩm/minh chứng.')
-    if(!/BẢNG MA TRẬN TỔ CHỨC THỰC HIỆN/i.test(documentText)) issues.push('Chưa có ma trận triển khai nhiệm vụ; cần thể hiện rõ nhóm việc, nội dung, đầu mối chủ trì, phối hợp và sản phẩm/tiêu chí hoàn thành.')
-    if(!/kiểm soát rủi ro|rủi ro/i.test(documentText) || !/phương án|xử lý/i.test(documentText)) issues.push('Chưa thể hiện đầy đủ cách nhận diện và xử lý rủi ro trong quá trình thực hiện.')
-
+    if(!/số liệu nền|hiện trạng|khảo sát|kiểm kê/.test(text)) issues.push('Chưa thể hiện dữ liệu nền/hiện trạng để chứng minh tính phù hợp của chỉ tiêu.')
+    if(!/bảng ma trận tổ chức thực hiện/i.test(text)) issues.push('Chưa có ma trận triển khai nhiệm vụ với đầu mối, phối hợp và sản phẩm/tiêu chí hoàn thành.')
+    checkMonthlyPlan(documentText,issues)
+    if(has(/100\s*%/)&&!/số liệu nền|danh sách đối tượng|tổng số|mẫu số|cách tính/.test(text)) {
+      issues.push('Có chỉ tiêu 100% nhưng chưa xác định mẫu số, nguồn dữ liệu hoặc cách tính; cần làm rõ trước khi cam kết.')
+    }
   }
-  if(input.docType==='Quyết định') {
+
+  if(isDecision) {
     const checks:[string,RegExp][]=[
-      ['căn cứ và thẩm quyền',/căn cứ|theo đề nghị/],
+      ['chủ thể và thẩm quyền ban hành',/thẩm quyền|chức danh người có thẩm quyền/],
+      ['căn cứ trực tiếp',/căn cứ/],
       ['phần QUYẾT ĐỊNH',/quyết định:/],
-      ['Điều 1',/điều 1/],
-      ['Điều 2',/điều 2/],
-      ['Điều 3 hoặc điều khoản thi hành',/điều 3|hiệu lực thi hành|trách nhiệm thi hành/],
+      ['Điều 1 xác định nội dung/đối tượng',/điều 1/],
+      ['Điều 2 xác định trách nhiệm',/điều 2/],
+      ['Điều 3 về hiệu lực và thi hành',/điều 3|hiệu lực thi hành/],
       ['nơi nhận và chức danh ký',/nơi nhận|hiệu trưởng|chủ tịch|giám đốc|người ký/]
     ]
     const absent=checks.filter(([,re])=>!re.test(text)).map(([label])=>label)
     if(absent.length) issues.push('Quyết định còn thiếu thành phần cần rà soát: '+absent.join('; ')+'.')
-    if(!has(/thẩm quyền|theo quy định|được giao/)) issues.push('Chưa thể hiện căn cứ xác định thẩm quyền ban hành; phải kiểm tra trước khi ký.')
+    if(/căn cứ chức năng, nhiệm vụ và quyền hạn/.test(text)&&!/ủy quyền|phân cấp|được giao thẩm quyền|quy định cụ thể về thẩm quyền/.test(text)) {
+      issues.push('Chỉ viện dẫn chức năng, nhiệm vụ chung chưa đủ chứng minh thẩm quyền ký; cần xác định điều khoản giao thẩm quyền cụ thể.')
+    }
+    if(!input.source.trim()) issues.push('Quyết định chưa có hồ sơ đề xuất/tờ trình hoặc dữ liệu chứng minh sự cần thiết và đối tượng áp dụng.')
   }
 
-  if(input.docType==='Báo cáo' && !has(/số liệu|kết quả|hạn chế|nguyên nhân/)) issues.push('Báo cáo cần có số liệu/kết quả, hạn chế và nguyên nhân để bảo đảm tính phân tích.')
-  if(input.docType==='Biên bản' && !has(/thời gian|địa điểm|thành phần|kết luận|chữ ký/)) issues.push('Biên bản cần đối chiếu thời gian, địa điểm, thành phần, kết luận và chữ ký thực tế.')
-
-  // Nhận diện rủi ro nội dung phổ biến: mục tiêu không có thước đo và nhiệm vụ không có đầu mối.
-  if(input.docType==='Kế hoạch' && has(/chỉ tiêu/) && !has(/tỷ lệ|số lượng|mức độ|đạt ít nhất|đạt tối thiểu|theo số liệu/)) {
+  if(input.docType==='Báo cáo'&&!/số liệu|kết quả|hạn chế|nguyên nhân/.test(text)) issues.push('Báo cáo cần có số liệu/kết quả, hạn chế và nguyên nhân để bảo đảm tính phân tích.')
+  if(input.docType==='Biên bản'&&!/thời gian|địa điểm|thành phần|kết luận|chữ ký/.test(text)) issues.push('Biên bản cần đối chiếu thời gian, địa điểm, thành phần, kết luận và chữ ký thực tế.')
+  if(isPlan&&has(/chỉ tiêu/)&&!has(/tỷ lệ|số lượng|mức độ|đạt ít nhất|đạt tối thiểu|theo số liệu|cách tính/)) {
     issues.push('Có nêu chỉ tiêu nhưng chưa thấy cách lượng hóa/đo lường; cần bổ sung cách tính và nguồn dữ liệu hoặc bỏ chỉ tiêu không có căn cứ.')
   }
+
   return {ready:issues.length===0,issues,expertMethod:EXPERT_METHOD.name}
 }
