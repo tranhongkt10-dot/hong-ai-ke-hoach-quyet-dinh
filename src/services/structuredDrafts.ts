@@ -100,7 +100,8 @@ function plan(title:string,scope:string,source:string,notes:string) {
  const separated=separateLegalBases(source)
  const sourceBlock=bullets(separated.source)
  const legalBasisBlock=legalBasisLines(separated.legalBases)
- const isSchoolYearPlan=/năm học|niên độ năm học|school year|20\d{2}\s*[-–/]\s*20\d{2}/i.test(title+' '+notes+' '+source)\n const monthlyTable=isSchoolYearPlan?monthlySchoolYearTable(title,specific,scope):phasedTimelineTable(scope)
+ const isSchoolYearPlan=/năm học|niên độ năm học|school year|20\d{2}\s*[-–/]\s*20\d{2}/i.test(title+' '+notes+' '+source)
+ const monthlyTable=isSchoolYearPlan?monthlySchoolYearTable(title,specific,scope):phasedTimelineTable(scope)
  return `KẾ HOẠCH
 Triển khai ${title}
 
