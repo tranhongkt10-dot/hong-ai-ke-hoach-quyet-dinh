@@ -20,7 +20,7 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
 
   // Không coi tiêu đề "Căn cứ" hoặc câu hướng dẫn chung là căn cứ pháp lý cụ thể.
   // Chỉ nhận diện trích dẫn có định danh văn bản; tình trạng hiệu lực vẫn phải được người soạn đối chiếu.
-  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\\s+(?:số\\s*)?\\d{1,4}\\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(documentText)
+  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(documentText)
   if(!hasSpecificLegalCitation) issues.push('Chưa thấy trích dẫn văn bản pháp lý có số hiệu cụ thể. Cần bổ sung căn cứ trực tiếp, kiểm tra cơ quan ban hành, điều khoản áp dụng và hiệu lực tại thời điểm ký.')
   if(!input.source.trim() && !['Biên bản','Thông báo'].includes(input.docType)) {
     issues.push('Chưa có văn bản nguồn hoặc dữ liệu hiện trạng để đối chiếu; cần bổ sung trước khi xác nhận nội dung thực tế.')
