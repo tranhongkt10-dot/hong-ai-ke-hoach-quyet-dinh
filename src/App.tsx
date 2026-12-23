@@ -84,7 +84,7 @@ export default function App() {
   const [showPatterns,setShowPatterns] = useState(false)
   const [notice,setNotice] = useState('')
   const wordCount = useMemo(()=>source.trim().split(/\s+/).filter(Boolean).length,[source])
-  const quality = useMemo(()=>inspectDocumentReadiness(result,{docType,subject,source,legalBases,scope,legalReviewConfirmed}),[result,docType,subject,source,legalBases,scope])
+  const quality = useMemo(()=>inspectDocumentReadiness(result,{docType,subject,source,legalBases,scope,legalReviewConfirmed}),[result,docType,subject,source,legalBases,scope,legalReviewConfirmed])
   async function handleFiles(files: FileList | null){
     if(!files?.length) return
     const selected=Array.from(files)
