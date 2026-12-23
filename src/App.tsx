@@ -98,7 +98,7 @@ export default function App() {
     const run=(text:string,bold=false,size=14)=>new TextRun({text,bold,font,size:size*2})
     const para=(text:string,opts:any={})=>new Paragraph({children:[run(text,!!opts.bold,opts.size||14)],alignment:opts.alignment||AlignmentType.JUSTIFIED,spacing:{line:360,before:0,after:0},indent:opts.indent===false?undefined:{firstLine:567},...opts.extra})
     const lines=result.replace(/^\\s+/, '').split('\\n').slice(4)
-    const bodyLines=lines.slice(2).filter((line,index,all)=>!(/^Trường Xuân, ngày|^\\[ĐỊA DANH\\], ngày/.test(line.trim()) && index===all.length-1))
+    const bodyLines=lines.slice(2).filter(line=>!(/^(Trường Xuân|\\[ĐỊA DANH\\]), ngày/i.test(line.trim())))
     const noBorder={top:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},bottom:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},left:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},right:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideHorizontal:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideVertical:{style:BorderStyle.NONE,size:0,color:'FFFFFF'}}
     const header=new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[4500,4500],borders:noBorder,rows:[new TableRow({children:[
       new TableCell({width:{size:4500,type:WidthType.DXA},children:[
