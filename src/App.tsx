@@ -59,14 +59,14 @@ export default function App() {
     const isLibraryPlan = docType === 'Kế hoạch' && librarySignal
     if(isLibraryPlan){
       setBusy(true);setNotice('')
-      const draft=buildLibraryPlanDraft(subject.trim(),scope,source,notes)
-      setResult(withOfficialHeader(draft));setBusy(false)
+      const draft=buildLibraryPlanDraft(subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý người soạn cung cấp để đối chiếu:\n'),notes)
+      setResult(withOfficialHeader(draft,docType));setBusy(false)
       setNotice('Đã tạo bản tham mưu chuyên sâu theo lĩnh vực thư viện – thiết bị, có căn cứ định hướng, nhiệm vụ, tiến độ tháng và phụ lục. Cần xác minh văn bản địa phương và số liệu thực tế trước khi trình ký.')
       return
     }
     setBusy(true);setNotice('')
     const structured = buildStructuredDraft(docType,subject.trim(),scope,source,notes)
-    setResult(withOfficialHeader(structured));setBusy(false)
+    setResult(withOfficialHeader(structured,docType));setBusy(false)
     setNotice('Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
     return
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
@@ -98,7 +98,7 @@ export default function App() {
     const run=(text:string,bold=false,size=14)=>new TextRun({text,bold,font,size:size*2})
     const para=(text:string,opts:any={})=>new Paragraph({children:[run(text,!!opts.bold,opts.size||14)],alignment:opts.alignment||AlignmentType.JUSTIFIED,spacing:{line:360,before:0,after:0},indent:opts.indent===false?undefined:{firstLine:567},...opts.extra})
     const lines=result.replace(/^\\s+/, '').split('\\n').slice(4)
-    const bodyLines=lines.slice(2)
+    const bodyLines=lines.slice(2).filter((line,index,all)=>!(/^Trường Xuân, ngày|^\\[ĐỊA DANH\\], ngày/.test(line.trim()) && index===all.length-1))
     const noBorder={top:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},bottom:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},left:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},right:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideHorizontal:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideVertical:{style:BorderStyle.NONE,size:0,color:'FFFFFF'}}
     const header=new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[4500,4500],borders:noBorder,rows:[new TableRow({children:[
       new TableCell({width:{size:4500,type:WidthType.DXA},children:[
