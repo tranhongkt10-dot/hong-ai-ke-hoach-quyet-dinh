@@ -243,76 +243,113 @@ Không phát hành nếu chưa xác định được thẩm quyền, nội dung 
 
 function actionPlan(title:string,scope:string,source:string,notes:string) {
  const all=(title+' '+scope+' '+source+' '+notes).normalize('NFC').toLocaleLowerCase('vi')
+ const isPccc=/pccc|phòng cháy|chữa cháy|cứu nạn,? cứu hộ/.test(all)
  const isEmergency=/pccc|phòng cháy|cháy|thoát nạn|cứu nạn|sự cố|khẩn cấp|thiên tai|dịch bệnh|ngộ độc|tai nạn/.test(all)
  const subjectFocus=isEmergency
-  ? 'Xử lý tình huống, bảo đảm an toàn con người, thông tin báo động, huy động lực lượng đúng thẩm quyền, sơ tán/kiểm đếm và phối hợp lực lượng chuyên trách.'
+  ? 'Bảo vệ tính mạng, báo động kịp thời, tổ chức thoát nạn an toàn, kiểm đếm, thông báo lực lượng chuyên trách và phối hợp theo đúng thẩm quyền.'
+  : 'Xử lý vấn đề được giao theo trình tự có đầu mối điều phối, bước thực hiện, điều kiện chuyển bước, nguồn lực, kiểm soát rủi ro và tiêu chí kết thúc.'
+ if(isPccc) return `PHƯƠNG ÁN CHỮA CHÁY, CỨU NẠN, CỨU HỘ CỦA CƠ SỞ
+${title}
+
+CẢNH BÁO VỀ LOẠI HỒ SƠ
+Đối với phương án chữa cháy, cứu nạn, cứu hộ của cơ sở thuộc phạm vi áp dụng, phải lập theo Mẫu số PC06 ban hành kèm Nghị định số 105/2025/NĐ-CP và đối chiếu các sửa đổi còn hiệu lực tại thời điểm lập. Bản khung này chỉ hỗ trợ thu thập, phân tích dữ liệu; không thay thế Mẫu PC06, khảo sát thực tế, hồ sơ chuyên ngành hoặc việc phê duyệt của người có thẩm quyền. Không sử dụng để trình ký khi các dữ liệu bắt buộc còn thiếu.
+
+I. THÔNG TIN VỀ CƠ SỞ
+- Tên cơ sở: ${scope}.
+- Địa chỉ đầy đủ, số điện thoại cơ sở: ${missing(notes,'địa chỉ, số điện thoại và thông tin liên hệ chính thức của cơ sở')}.
+- Người đứng đầu cơ sở: [CẦN XÁC NHẬN theo quyết định bổ nhiệm/phân công].
+- Loại hình, công năng, thời gian hoạt động, số người thường xuyên có mặt và số người tập trung đông nhất: [CẦN KHẢO SÁT, ĐỐI CHIẾU HỒ SƠ].
+- Các khu vực, hạng mục công trình, số tầng, diện tích, kết cấu và đặc điểm sử dụng: [CẦN HỒ SƠ/ĐO ĐẠC XÁC NHẬN].
+
+II. TÍNH CHẤT, ĐẶC ĐIỂM NGUY HIỂM VỀ CHÁY, NỔ, ĐỘC, TAI NẠN, SỰ CỐ
+- Khu vực có nguy cơ; loại chất cháy, vị trí lưu trữ/sử dụng, đặc điểm phát sinh khói/khí độc: [CẦN KIỂM TRA THỰC TẾ].
+- Đặc điểm kiến trúc, vật liệu, lối tiếp cận, khả năng thoát nạn, khu vực tập trung đông người và đối tượng cần hỗ trợ: [CẦN KHẢO SÁT].
+- Không suy đoán mức độ nguy hiểm, bậc chịu lửa, diện tích hoặc đặc tính vật liệu khi chưa có hồ sơ.
+
+III. LỰC LƯỢNG, PHƯƠNG TIỆN, HỆ THỐNG VÀ NGUỒN NƯỚC
+- Lực lượng PCCC và CNCH tại cơ sở: ghi theo quyết định thành lập đội hoặc văn bản phân công nhiệm vụ; kèm thông tin huấn luyện còn giá trị.
+- Phương tiện, thiết bị báo cháy, chữa cháy, cứu nạn, cứu hộ: lập bảng theo tên, số lượng, vị trí, tình trạng, ngày kiểm tra/bảo dưỡng và người quản lý; chỉ ghi theo kiểm kê thực tế.
+- Nguồn nước trong và ngoài cơ sở: vị trí, khả năng tiếp cận/lấy nước, khoảng cách và điều kiện sử dụng; cần xác minh với đơn vị/cơ quan có trách nhiệm.
+- Chất chữa cháy và giới hạn sử dụng: ghi theo nhãn, hồ sơ thiết bị và hướng dẫn chuyên môn; không tự chỉ định loại chất chữa cháy.
+
+IV. SƠ ĐỒ MẶT BẰNG VÀ BỐ TRÍ PCCC
+Phải có sơ đồ theo từng khu vực/hạng mục phù hợp yêu cầu của Mẫu PC06, thể hiện đường và lối thoát nạn; vị trí phương tiện, thiết bị báo cháy, chữa cháy, cứu nạn, cứu hộ; vị trí trụ, bể, điểm/bến lấy nước và đường tiếp cận của xe chữa cháy khi có liên quan.
+- Tài liệu sơ đồ đầu vào: [CẦN BẢN VẼ HIỆN TRẠNG/ẢNH ĐO ĐẠC].
+- Hướng Bắc, tỷ lệ, kích thước, vị trí cửa/cổng, vật cản, điểm tập kết: [CẦN XÁC MINH THỰC ĐỊA].
+- Không tự vẽ hoặc suy diễn lối thoát nạn, vị trí bình chữa cháy, nguồn nước hay điểm tập kết. Sơ đồ do AI dựng chỉ là bản nháp, phải được người có chuyên môn kiểm tra trước khi sử dụng.
+
+V. SỐ ĐIỆN THOẠI CẦN THÔNG BÁO
+Lập bảng tên cơ quan/lực lượng, chức năng, số điện thoại đã xác minh, người cập nhật và ngày xác minh. Không tự điền số điện thoại ngoài số khẩn cấp được công bố chính thức; phải kiểm tra đầu mối địa phương hiện hành.
+
+VI. GIẢ ĐỊNH TÌNH HUỐNG CHÁY, TAI NẠN, SỰ CỐ VÀ CÁCH TỔ CHỨC XỬ LÝ
+Xây dựng từng tình huống theo đúng khu vực/hạng mục có nguy cơ thực tế; xem xét tình huống trong và ngoài giờ làm việc, khu vực tập trung đông người và các điều kiện đặc thù của cơ sở. Mỗi tình huống phải mô tả:
+1. Vị trí, thời điểm giả định, nguyên nhân/dấu hiệu và điều kiện phát sinh dựa trên đánh giá nguy cơ.
+2. Quy mô giả định, người có thể bị ảnh hưởng, nguy cơ lan truyền, khói/khí độc và trở ngại thoát nạn.
+3. Thông tin báo động, gọi lực lượng chuyên trách, người chỉ huy tại cơ sở và phương thức bàn giao khi lực lượng chuyên trách đến.
+4. Tổ chức thoát nạn, kiểm đếm, hỗ trợ học sinh/người cần trợ giúp tại điểm an toàn đã khảo sát và xác nhận.
+5. Lực lượng, phương tiện tại chỗ dự kiến huy động; chỉ giao thao tác chữa cháy/cứu nạn cho người đã được huấn luyện, trong giới hạn an toàn và nhiệm vụ được phân công.
+6. Diễn biến theo từng giai đoạn, điều kiện chuyển cấp, yêu cầu phối hợp, tiêu chí kết thúc và hồ sơ ghi nhận.
+Tình huống 1: [CẦN XÂY DỰNG TỪ KHU VỰC NGUY CƠ ĐÃ KHẢO SÁT].
+Tình huống 2 (nếu có căn cứ): [CẦN XÂY DỰNG TỪ KỊCH BẢN BẤT LỢI/NGOÀI GIỜ].
+Không dùng kịch bản chung chung hoặc tự đặt thời gian, số người, vị trí phát cháy, hướng lan truyền, lực lượng và thiết bị.
+
+VII. TỔ CHỨC CHỈ HUY, PHỐI HỢP VÀ AN TOÀN
+- Người chỉ huy/điều phối tại cơ sở và người thay thế: [CẦN CĂN CỨ PHÂN CÔNG].
+- Trách nhiệm báo động, gọi lực lượng chuyên trách, hướng dẫn thoát nạn, kiểm đếm, đón và bàn giao lực lượng đến hỗ trợ: [CẦN PHÂN CÔNG].
+- Không tổ chức cho người không được huấn luyện tiếp cận đám cháy, khói độc, khu vực có nguy cơ sập đổ hoặc thực hiện cứu nạn vượt năng lực.
+- Mọi hoạt động chữa cháy, cứu nạn phải tuân theo chỉ huy của lực lượng có thẩm quyền khi họ đến hiện trường.
+
+VIII. KIỂM TRA, THỰC TẬP, CẬP NHẬT VÀ LƯU HỒ SƠ
+- Đối chiếu thành phần, nội dung, biểu mẫu và thẩm quyền theo văn bản hiện hành.
+- Tổ chức thực tập/diễn tập theo yêu cầu pháp luật và kế hoạch được phê duyệt; lưu biên bản, đánh giá, tồn tại và thời hạn khắc phục.
+- Cập nhật phương án khi thay đổi mặt bằng, công năng, nhân sự, phương tiện, nguồn nước hoặc sau sự cố/diễn tập.
+- Lưu hồ sơ, bản vẽ, danh sách, kết quả kiểm tra, huấn luyện và các tài liệu liên quan theo quy định.
+
+IX. DANH MỤC THÔNG TIN CÒN THIẾU – KHÔNG ĐƯỢC TỰ ĐIỀN
+1. Hồ sơ pháp lý và xác định cơ sở thuộc diện quản lý/đối tượng phải lập phương án.
+2. Thông tin cơ sở, người đứng đầu, địa chỉ, liên hệ, quy mô và công năng từng hạng mục.
+3. Bản vẽ hiện trạng, sơ đồ thoát nạn, vị trí thiết bị, nguồn nước, đường tiếp cận và điểm tập kết.
+4. Danh sách lực lượng, quyết định/văn bản phân công, kết quả huấn luyện.
+5. Danh mục phương tiện, thiết bị, chất chữa cháy, tình trạng kiểm tra/bảo dưỡng.
+6. Các tình huống giả định được xây dựng trên khảo sát nguy cơ thực tế.
+7. Số điện thoại cơ quan/lực lượng và đầu mối phối hợp đã xác minh.
+
+KẾT LUẬN RÀ SOÁT
+Đây là khung thu thập và hoàn thiện dữ liệu, chưa phải phương án PC06 hoàn chỉnh. Chỉ người đứng đầu cơ sở và người có trách nhiệm chuyên môn mới quyết định nội dung, tổ chức xây dựng và phê duyệt theo quy định. Hệ thống AI không chứng nhận tính pháp lý, không xác nhận hiện trường và không thay thế cơ quan chuyên môn.
+${closing}`
+ const subjectFocus=isEmergency
+  ? 'Bảo vệ tính mạng, báo động kịp thời, tổ chức thoát nạn an toàn, kiểm đếm, thông báo lực lượng chuyên trách và phối hợp theo đúng thẩm quyền.'
   : 'Xử lý vấn đề được giao theo trình tự có đầu mối điều phối, bước thực hiện, điều kiện chuyển bước, nguồn lực, kiểm soát rủi ro và tiêu chí kết thúc.'
  return `PHƯƠNG ÁN
 ${title}
 
 I. CĂN CỨ, SỰ CẦN THIẾT VÀ PHẠM VI
-1. Căn cứ, hồ sơ đầu vào:
 ${bullets(source)}
-2. Sự cần thiết: nêu vấn đề/tình huống cần xử lý, hậu quả nếu không xử lý, đối tượng và phạm vi tác động. Không khẳng định dữ kiện chưa được cung cấp.
-3. Phạm vi áp dụng: ${scope}.
-4. Mục tiêu xử lý: ${subjectFocus}
-
-II. ĐÁNH GIÁ TÌNH HÌNH VÀ CÁC KỊCH BẢN
-- Hiện trạng, điều kiện thực tế và dữ liệu đã xác minh: ${missing(notes,'hiện trạng, địa điểm, quy mô, lực lượng, điều kiện và các mốc thời gian thực tế')}.
-- Kịch bản 1 – Tình huống thông thường: mô tả dấu hiệu nhận biết, điều kiện kích hoạt, cách xử lý và tiêu chí kết thúc.
-- Kịch bản 2 – Tình huống bất lợi/tăng mức độ: nêu điều kiện chuyển cấp, người có quyền quyết định, lực lượng bổ sung và phương án dự phòng.
-- Kịch bản 3 – Tình huống khẩn cấp (nếu có căn cứ): ưu tiên an toàn, thông tin báo động, liên hệ lực lượng chuyên trách/cơ quan có thẩm quyền, sơ tán hoặc biện pháp bảo vệ phù hợp. Không tự đặt số điện thoại, vị trí hoặc thao tác chuyên môn chưa xác minh.
-
-III. NGUYÊN TẮC VÀ PHƯƠNG ÁN ĐƯỢC LỰA CHỌN
-1. Nguyên tắc: đúng thẩm quyền; bảo đảm an toàn; thông tin kịp thời; chỉ huy thống nhất; phối hợp rõ; ghi nhận và báo cáo trung thực.
-2. Phương án lựa chọn: nêu cách xử lý được đề xuất, căn cứ lựa chọn, điều kiện triển khai và giới hạn.
-3. Các lựa chọn khác và lý do không chọn: chỉ nêu khi đã có cơ sở so sánh; không dựng phương án thay thế giả định như dữ kiện.
-
-IV. TỔ CHỨC CHỈ HUY, ĐIỀU PHỐI VÀ PHỐI HỢP
-- Người có thẩm quyền quyết định/kích hoạt: [cần xác nhận chức danh và căn cứ thẩm quyền].
-- Đầu mối chỉ huy/điều phối: [cần xác nhận].
-- Các bộ phận/tổ thực hiện: xác định nhiệm vụ, phạm vi, người thay thế và tuyến báo cáo theo cơ cấu thực tế.
-- Đơn vị phối hợp bên ngoài: chỉ ghi cơ quan/lực lượng có chức năng và đầu mối đã được xác nhận.
-- Kênh thông tin, cách bàn giao và chế độ cập nhật: [cần xác nhận theo điều kiện thực tế].
-
-V. TRÌNH TỰ TỔ CHỨC THỰC HIỆN
-| Bước | Điều kiện/đầu vào | Công việc và cách xử lý | Chủ trì/phối hợp | Thời hạn/điều kiện chuyển bước | Sản phẩm/minh chứng |
-|---|---|---|---|---|---|
-| 1. Tiếp nhận/phát hiện | Có thông tin hoặc dấu hiệu | Ghi nhận, xác minh ban đầu trong phạm vi được giao; báo đầu mối | [xác nhận] | [xác nhận] | Nhật ký/phiếu tiếp nhận |
-| 2. Đánh giá/kích hoạt | Đã có thông tin ban đầu | Đánh giá mức độ; người có thẩm quyền quyết định kích hoạt và cấp độ xử lý | [xác nhận] | [xác nhận] | Phiếu đánh giá/quyết định kích hoạt |
-| 3. Triển khai | Phương án được kích hoạt | Thực hiện nhiệm vụ theo vai trò; bảo đảm an toàn và ghi nhận diễn biến | [xác nhận] | [xác nhận] | Nhật ký, biên bản, sản phẩm |
-| 4. Phối hợp/điều chỉnh | Vượt khả năng hoặc phát sinh tình huống | Báo cáo, đề nghị hỗ trợ; điều chỉnh theo quyết định của người có thẩm quyền | [xác nhận] | [xác nhận] | Thông tin bàn giao/biên bản |
-| 5. Kết thúc/khắc phục | Đủ điều kiện kết thúc được xác nhận | Kiểm tra an toàn, kiểm đếm/đối chiếu, khắc phục và thông báo kết thúc | [xác nhận] | [xác nhận] | Biên bản kết thúc, danh mục tồn tại |
-| 6. Báo cáo/rút kinh nghiệm | Sau khi kết thúc | Tổng hợp kết quả, thiệt hại/tác động nếu có căn cứ, nguyên nhân và kiến nghị | [xác nhận] | [xác nhận] | Báo cáo, hồ sơ lưu |
-
-VI. NGUỒN LỰC VÀ ĐIỀU KIỆN BẢO ĐẢM
-- Nhân lực: số lượng, năng lực, ca/kíp, người thay thế; chỉ ghi theo danh sách được xác nhận.
-- Phương tiện, thiết bị, vật tư, địa điểm: kiểm kê hiện trạng, khả năng sử dụng và người quản lý.
-- Kinh phí: nguồn đã được bố trí/dự toán cần phê duyệt; không tự tạo số tiền hoặc cam kết nguồn chưa có.
-- Điều kiện thông tin, hậu cần, bảo vệ dữ liệu và hỗ trợ đối tượng yếu thế (nếu có).
-
-VII. RỦI RO VÀ PHƯƠNG ÁN DỰ PHÒNG
-| Rủi ro | Dấu hiệu/điều kiện kích hoạt | Biện pháp phòng ngừa | Cách xử lý dự phòng | Người/đầu mối |
+II. MỤC TIÊU VÀ PHẠM VI XỬ LÝ
+- Phạm vi: ${scope}.
+- Mục tiêu: ${subjectFocus}
+- Căn cứ, dữ liệu và giới hạn: ${missing(notes,'dữ liệu thực tế, phạm vi, thẩm quyền và điều kiện thực hiện')}.
+III. KỊCH BẢN, ĐIỀU KIỆN KÍCH HOẠT VÀ LỰA CHỌN XỬ LÝ
+- Kịch bản và điều kiện kích hoạt phải dựa trên tình hình đã xác minh; không tạo kịch bản không liên quan.
+- Nêu phương án được chọn, lý do, điều kiện triển khai và giới hạn.
+IV. CHỈ HUY, ĐIỀU PHỐI VÀ PHỐI HỢP
+- Người có thẩm quyền: [CẦN XÁC NHẬN].
+- Đầu mối điều phối/người thay thế: [CẦN XÁC NHẬN].
+- Các vai trò, nhiệm vụ, tuyến báo cáo và cơ quan phối hợp: [CẦN CĂN CỨ PHÂN CÔNG].
+V. TRÌNH TỰ THỰC HIỆN
+| Bước | Điều kiện/đầu vào | Hành động trong phạm vi được phép | Chủ trì/phối hợp | Đầu ra/điều kiện chuyển bước |
 |---|---|---|---|---|
-| Thiếu nhân lực | [xác nhận] | Phân công người thay thế, cập nhật liên hệ | Điều chỉnh lực lượng theo thẩm quyền | [xác nhận] |
-| Thiếu thiết bị/điều kiện | [xác nhận] | Kiểm tra trước, bảo dưỡng, chuẩn bị phương án thay thế | Huy động nguồn lực được phép/đề nghị hỗ trợ | [xác nhận] |
-| Thông tin chậm/sai | [xác nhận] | Quy định đầu mối, kênh xác nhận | Xác minh lại, thông báo đính chính | [xác nhận] |
-| Tình huống vượt khả năng | [xác nhận] | Xác định ngưỡng chuyển cấp | Báo cơ quan/lực lượng chuyên trách, không tự xử lý vượt năng lực | [xác nhận] |
-
-VIII. KIỂM TRA, KẾT THÚC VÀ LƯU HỒ SƠ
-- Tiêu chí kích hoạt, tạm dừng và kết thúc phải được người có thẩm quyền xác nhận.
-- Kiểm tra mức độ hoàn thành theo mục tiêu, thời gian, an toàn, phối hợp và sản phẩm.
-- Lập hồ sơ diễn biến, quyết định, thông tin liên lạc, biên bản, hình ảnh và báo cáo theo quy định; bảo vệ dữ liệu cá nhân.
-- Tổ chức rút kinh nghiệm, cập nhật phương án sau diễn tập/sự cố/thay đổi điều kiện.
-
-IX. DANH MỤC DỮ LIỆU PHẢI XÁC MINH TRƯỚC KHI PHÊ DUYỆT
-- Căn cứ pháp lý, thẩm quyền kích hoạt/chỉ huy và phạm vi trách nhiệm.
-- Địa điểm, sơ đồ/mặt bằng, lối đi, điểm tập kết, thiết bị và nguồn lực thực tế (nếu có).
-- Danh sách nhân sự, chức năng, số liên hệ, đơn vị phối hợp và người thay thế.
-- Kịch bản, ngưỡng chuyển cấp, nguồn lực, kinh phí, tiêu chí kết thúc và hồ sơ lưu.
-
-LƯU Ý AN TOÀN VÀ TRẠNG THÁI
-Đây là khung dự thảo dự phòng khi chưa kết nối mô hình AI; không phải phương án đã khảo sát hoặc được phê duyệt. Với PCCC, cứu nạn, y tế và tình huống nguy hiểm, phải tuân thủ quy trình chuyên môn, gọi lực lượng chuyên trách và không giao người chưa được huấn luyện thực hiện thao tác nguy hiểm. Chỉ sử dụng sơ đồ mặt bằng sau khi có dữ liệu khảo sát và được người có chuyên môn kiểm tra.
+| Phát hiện/tiếp nhận | Có thông tin/dấu hiệu | Ghi nhận và báo đầu mối; không tự xử lý vượt năng lực | [xác nhận] | Thông tin được chuyển đúng đầu mối |
+| Đánh giá/kích hoạt | Có thông tin ban đầu | Người có thẩm quyền đánh giá và quyết định theo quy trình | [xác nhận] | Quyết định/kích hoạt được ghi nhận |
+| Tổ chức xử lý | Phương án được kích hoạt | Thực hiện nhiệm vụ theo vai trò và giới hạn an toàn | [xác nhận] | Sản phẩm/nhật ký/bàn giao |
+| Phối hợp/chuyển cấp | Vượt khả năng hoặc phát sinh nguy cơ | Gọi lực lượng chuyên trách/cơ quan có thẩm quyền; bàn giao thông tin | [xác nhận] | Lực lượng tiếp nhận, chỉ huy thống nhất |
+| Kết thúc/khắc phục | Được người có thẩm quyền xác nhận | Kiểm đếm, kiểm tra an toàn, ghi nhận tồn tại | [xác nhận] | Biên bản và danh mục khắc phục |
+VI. NGUỒN LỰC, RỦI RO VÀ DỰ PHÒNG
+- Nguồn lực, nhân lực, phương tiện, kinh phí: chỉ ghi theo kiểm kê và phê duyệt.
+- Rủi ro, dấu hiệu kích hoạt, phòng ngừa, dự phòng và người xử lý: [CẦN KHẢO SÁT/XÁC NHẬN].
+VII. KIỂM TRA, KẾT THÚC VÀ LƯU HỒ SƠ
+- Tiêu chí kết thúc, thẩm quyền xác nhận, đánh giá sau thực hiện và danh mục hồ sơ: [CẦN XÁC NHẬN].
+- Với PCCC/cứu nạn/y tế: ưu tiên báo động, gọi lực lượng chuyên trách, sơ tán an toàn và không giao thao tác nguy hiểm cho người chưa được huấn luyện.
 ${closing}`
 }
 
