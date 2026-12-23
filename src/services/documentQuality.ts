@@ -102,5 +102,62 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     issues.push('Có nêu chỉ tiêu nhưng chưa thấy cách lượng hóa/đo lường; cần bổ sung cách tính và nguồn dữ liệu hoặc bỏ chỉ tiêu không có căn cứ.')
   }
 
+
+  if(input.docType==='Thông báo') {
+    const checks:[string,RegExp][]=[
+      ['đối tượng nhận thông báo',/kính gửi|gửi đến|đối tượng nhận|các ông bà|toàn thể/],
+      ['nội dung thông báo cụ thể',/thông báo|nội dung/],
+      ['thời gian hoặc thời hạn thực hiện khi có yêu cầu',/thời gian|thời hạn|ngày|giờ|trước ngày/],
+      ['đầu mối hoặc trách nhiệm thực hiện khi có yêu cầu',/liên hệ|đầu mối|thực hiện|phối hợp|trách nhiệm/]
+    ]
+    const absent=checks.filter(([,re])=>!re.test(text)).map(([label])=>label)
+    if(absent.length) issues.push('Thông báo cần rà soát các thành phần: '+absent.join('; ')+'.')
+    if(/quyết định xử phạt|buộc phải|chịu trách nhiệm pháp lý|cấm/.test(text)&&!/quyết định số|theo quy định tại|căn cứ/.test(text)) {
+      issues.push('Thông báo có nội dung mang tính áp đặt nghĩa vụ/hậu quả; cần đối chiếu quyết định hoặc căn cứ có thẩm quyền.')
+    }
+  }
+
+  if(input.docType==='Phân công nhiệm vụ') {
+    const hasTable=/\|/.test(documentText)
+    if(!hasTable) issues.push('Bảng phân công nên trình bày bằng bảng có cột đầu việc, chủ trì, phối hợp, thời hạn, sản phẩm và tiêu chí hoàn thành.')
+    const required:[string,RegExp][]=[
+      ['nội dung đầu việc',/nhiệm vụ|công việc|nội dung/],
+      ['đầu mối chủ trì',/chủ trì|phụ trách|chịu trách nhiệm/],
+      ['đơn vị phối hợp',/phối hợp/],
+      ['thời hạn',/thời hạn|hoàn thành trước|ngày|tháng|quý/],
+      ['sản phẩm hoặc minh chứng',/sản phẩm|minh chứng|kết quả|đầu ra/]
+    ]
+    const absent=required.filter(([,re])=>!re.test(text)).map(([label])=>label)
+    if(absent.length) issues.push('Phân công nhiệm vụ còn thiếu: '+absent.join('; ')+'.')
+    if(/\[tên|\[họ tên|\[cá nhân/i.test(documentText)) issues.push('Còn tên cá nhân ở dạng chờ xác nhận; cần căn cứ quyết định/phân công thực tế.')
+  }
+
+  if(input.docType==='Báo cáo') {
+    if(!/kỳ báo cáo|thời gian báo cáo|từ ngày|từ tháng|năm học|năm \d{4}/.test(text)) issues.push('Báo cáo cần xác định rõ kỳ báo cáo và phạm vi thời gian.')
+    if(!/nguồn số liệu|theo sổ|theo danh sách|theo hồ sơ|số liệu được tổng hợp|minh chứng/.test(text)) issues.push('Cần nêu nguồn số liệu hoặc hồ sơ minh chứng cho các kết quả quan trọng.')
+    if(/100\s*%/.test(text)&&!/tổng số|mẫu số|danh sách đối tượng|cách tính/.test(text)) issues.push('Báo cáo có tỷ lệ 100% nhưng chưa nêu mẫu số/nguồn tính; cần xác minh.')
+  }
+
+  if(input.docType==='Biên bản') {
+    const required:[string,RegExp][]=[
+      ['thời gian bắt đầu và kết thúc',/bắt đầu|khai mạc/],
+      ['địa điểm',/địa điểm|tại phòng|tại trường|tại hội trường/],
+      ['thành phần tham dự',/thành phần|tham dự|có mặt|vắng mặt/],
+      ['nội dung diễn biến/ý kiến thực tế',/ý kiến|nội dung|diễn biến/],
+      ['kết luận hoặc nội dung thống nhất',/kết luận|thống nhất|biểu quyết/],
+      ['chữ ký xác nhận',/ký tên|chủ trì|thư ký/]
+    ]
+    const absent=required.filter(([,re])=>!re.test(text)).map(([label])=>label)
+    if(absent.length) issues.push('Biên bản cần xác nhận: '+absent.join('; ')+'.')
+    if(/đã thống nhất|100% nhất trí|biểu quyết thông qua/.test(text)&&!/số người|phiếu|tán thành|không tán thành|ý kiến/.test(text)) {
+      issues.push('Kết luận biểu quyết cần có số liệu hoặc ghi nhận thực tế làm căn cứ.')
+    }
+  }
+
+  const normalizedLines=documentText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+  const duplicateLines=normalizedLines.filter((line,index)=>line.length>35&&normalizedLines.indexOf(line)!==index)
+  if(duplicateLines.length) issues.push('Phát hiện '+duplicateLines.length+' dòng nội dung dài bị lặp nguyên văn; cần kiểm tra trùng lặp trước khi xuất.')
+  if(/\bundefined\b|\bNaN\b|\[object Object\]/i.test(documentText)) issues.push('Phát hiện giá trị kỹ thuật bất thường (undefined/NaN/[object Object]); cần sửa trước khi xuất Word.')
+
   return {ready:issues.length===0,issues,expertMethod:EXPERT_METHOD.name}
 }
