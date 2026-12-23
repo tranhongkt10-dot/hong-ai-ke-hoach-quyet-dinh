@@ -57,6 +57,15 @@ export default function App() {
   }
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
+    const normalizedSubject=subject.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/[–—-]/g,' ').replace(/\\s+/g,' ').replace(/[.!:;]+$/,'')
+    const isOverlyBroadSchoolPlan=docType==='Kế hoạch' &&
+      /^(triển khai\\s+)?(kế hoạch\\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
+      !source.trim()
+    if(isOverlyBroadSchoolPlan){
+      setResult('')
+      setNotice('Chưa thể lập kế hoạch triển khai chỉ từ tên “kế hoạch nhà trường”. Vui lòng tải lên hoặc dán toàn văn Kế hoạch giáo dục/Kế hoạch năm học của nhà trường. Trợ lý sẽ đọc mục tiêu, nhiệm vụ, chỉ tiêu, tiến độ và phân công trong văn bản gốc, sau đó xây dựng kế hoạch triển khai có đầu việc, người phụ trách, thời hạn, sản phẩm và minh chứng. Không tạo bản kế hoạch chung chung khi chưa có tài liệu nền.')
+      return
+    }
     // Nhận diện nghiệp vụ sau khi chuẩn hóa dấu câu/khoảng trắng để tránh rơi về mẫu dự phòng.
     const libraryInput = [subject, scope, source, notes].join(' ').normalize('NFC').replace(/[–—-]/g, ' ').replace(/\s+/g, ' ')
     const collaboratorSignal = libraryInput.includes('cộng tác viên thư viện') || libraryInput.includes('đội cộng tác viên') || libraryInput.includes('cộng tác viên thư viện')
