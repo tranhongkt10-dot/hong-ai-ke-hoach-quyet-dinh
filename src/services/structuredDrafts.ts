@@ -146,7 +146,7 @@ BẢNG MA TRẬN TỔ CHỨC THỰC HIỆN
 | 5. Bàn giao và cải tiến | Hoàn thiện, lưu trữ hồ sơ; bàn giao tài sản/công việc; đề xuất cải tiến cho chu kỳ sau. | Bộ phận được giao | Văn thư, tài sản và các bên liên quan | Biên bản bàn giao; hồ sơ lưu; đề xuất chu kỳ tiếp theo. |
 
 VI. TIẾN ĐỘ THỰC HIỆN
-Kế hoạch được cụ thể hóa theo chu kỳ năm học từ tháng 8 đến tháng 7. Bảng tiến độ chi tiết theo từng tháng, gắn trực tiếp với các nhiệm vụ tại Mục V, được đặt tại phụ lục cuối kế hoạch. Các mốc bắt buộc trong văn bản chỉ đạo và lịch thực tế của đơn vị được ưu tiên.
+${isSchoolYearPlan?'Kế hoạch được cụ thể hóa theo chu kỳ năm học từ tháng 8 đến tháng 7. Bảng tiến độ từng tháng gắn trực tiếp với nhiệm vụ tại Mục V được đặt tại phụ lục cuối kế hoạch.':'Kế hoạch được triển khai theo các giai đoạn từ chuẩn bị, hoàn thiện phương án, tổ chức thực hiện, kiểm tra đến nghiệm thu. Thời hạn cụ thể phải căn cứ văn bản giao nhiệm vụ và phê duyệt của người có thẩm quyền.'}
 Mốc thời gian/điều kiện riêng do người soạn cung cấp: ${missing(notes,'thời hạn hoặc mốc đặc thù; nếu không có thì xác nhận không phát sinh')}
 
 VII. PHÂN CÔNG TỔ CHỨC THỰC HIỆN
