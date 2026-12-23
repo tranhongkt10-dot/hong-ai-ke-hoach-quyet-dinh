@@ -103,7 +103,7 @@ IV. MỤC TIÊU VÀ KẾT QUẢ CẦN ĐẠT
 - Chỉ tiêu định lượng: chốt sau khảo sát số liệu nền và phê duyệt; không tự tạo số.
 
 V. NỘI DUNG, GIẢI PHÁP CHUYÊN MÔN
-${specific.map((x,i)=>`${i+1}. ${x}`).join('\\n')}
+${specific.map((x,i)=>`${i+1}. ${x}`).join('\n')}
 5. Quản lý hồ sơ và dữ liệu: lập danh mục hồ sơ, biểu mẫu, nguồn dữ liệu, người cập nhật và thời hạn lưu; bảo đảm chính xác, bảo mật và truy xuất được.
 6. Phối hợp: thống nhất đầu mối, quy trình trao đổi, thời hạn phản hồi và cách xử lý nội dung phát sinh.
 
