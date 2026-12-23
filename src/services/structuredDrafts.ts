@@ -3,6 +3,12 @@ type Kind = 'Kế hoạch' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | '
 const clean = (s:string) => s.trim()
 const missing = (s:string, label:string) => s.trim() || `[CẦN XÁC NHẬN: ${label}]`
 const bullets = (s:string) => s.trim() ? s.trim() : '[Chưa có tài liệu nguồn; cần đối chiếu nhiệm vụ được giao trước khi chốt nội dung.]'
+function separateLegalBases(input:string) {
+ const marker=/(?:\n\s*)Căn cứ pháp lý(?:\s+do)?\s+người soạn cung cấp để đối chiếu:\s*/i
+ const parts=input.split(marker)
+ return {source:(parts[0]||'').trim(),legalBases:parts.slice(1).join('\n').trim()}
+}
+const legalBasisLines=(input:string)=>input.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
 const closing = `\n\nNơi nhận:\n- [Cơ quan/bộ phận nhận văn bản theo thực tế];\n- Lưu: VT, [hồ sơ chuyên môn].\n\nTrường Xuân, ngày ...... tháng ...... năm ......\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN]\n(Ký, ghi rõ họ tên)`
 
 function plan(title:string,scope:string,source:string,notes:string) {
@@ -63,12 +69,15 @@ function plan(title:string,scope:string,source:string,notes:string) {
  'Thiết kế nhóm hoạt động theo trình tự chuẩn bị – triển khai – theo dõi – đánh giá; mỗi hoạt động có đầu mối, phối hợp, thời hạn và minh chứng.',
  'Tổ chức kiểm tra tiến độ, xử lý vướng mắc, đánh giá kết quả và đề xuất điều chỉnh.'
  ]
- const sourceBlock=bullets(source)
+ const separated=separateLegalBases(source)
+ const sourceBlock=bullets(separated.source)
+ const legalBasisBlock=legalBasisLines(separated.legalBases)
  return `KẾ HOẠCH
 Triển khai ${title}
 
-I. CĂN CỨ VÀ BỐI CẢNH
-Kế hoạch thuộc lĩnh vực ${domain}, áp dụng trong phạm vi ${scope}. Căn cứ xây dựng gồm chức năng, nhiệm vụ của đơn vị; kế hoạch năm học/kế hoạch công tác; văn bản chỉ đạo và quy định chuyên ngành có liên quan. Chỉ ghi số hiệu, ngày ban hành và điều khoản sau khi đối chiếu bản chính, hiệu lực và thẩm quyền.
+I. CĂN CỨ PHÁP LÝ VÀ BỐI CẢNH
+${legalBasisBlock.length?legalBasisBlock.map(x=>'- '+x).join('\\n'):'[Chưa cung cấp căn cứ pháp lý cụ thể; cần bổ sung văn bản trực tiếp điều chỉnh nhiệm vụ trước khi trình ký.]'}
+Các căn cứ do người soạn cung cấp phải được đối chiếu bản chính, cơ quan ban hành, ngày hiệu lực, văn bản sửa đổi/bổ sung và điều khoản áp dụng. Kế hoạch thuộc lĩnh vực ${domain}, áp dụng trong phạm vi ${scope}. Cơ sở thực tiễn gồm chức năng, nhiệm vụ của đơn vị, kế hoạch năm học/kế hoạch công tác và dữ liệu hiện trạng đã kiểm chứng.
 
 II. MỤC ĐÍCH, YÊU CẦU
 1. Mục đích
@@ -135,6 +144,9 @@ THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
 ${closing}`
 }
 function decision(title:string,scope:string,source:string,notes:string) {
+ const separated=separateLegalBases(source)
+ const legalBasisBlock=legalBasisLines(separated.legalBases)
+ const sourceBlock=bullets(separated.source)
  const normalized=title.normalize('NFC').toLocaleLowerCase('vi')
  const isEstablish=/thành lập|kiện toàn/.test(normalized)
  const isConsolidate=/kiện toàn/.test(normalized)
@@ -166,7 +178,7 @@ Về việc ${title}
 [CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]
 
 Căn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};
-Căn cứ văn bản quy định/chỉ đạo có liên quan (chỉ viện dẫn sau khi xác minh số, ngày, cơ quan ban hành, hiệu lực và điều khoản áp dụng);
+${legalBasisBlock.length?legalBasisBlock.map(x=>'Căn cứ '+x.replace(/^Căn cứ\\s*/i,'')+';').join('\\n'):'Căn cứ văn bản quy định/chỉ đạo trực tiếp có liên quan (chưa được người soạn cung cấp số hiệu; phải bổ sung và xác minh trước khi ký);'}
 Căn cứ hồ sơ, tờ trình hoặc đề xuất của bộ phận tham mưu;
 Theo đề nghị của [đơn vị/cá nhân tham mưu],
 
