@@ -135,7 +135,57 @@ THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
 ${closing}`
 }
 function decision(title:string,scope:string,source:string,notes:string) {
- return `QUYẾT ĐỊNH\nVề việc ${title}\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]\n\nCăn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};\nCăn cứ văn bản quy định/ chỉ đạo có liên quan (ghi đúng số, ngày, cơ quan ban hành sau khi xác minh);\nCăn cứ yêu cầu thực tế và hồ sơ tham mưu;\nTheo đề nghị của [đơn vị/cá nhân tham mưu],\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Nội dung quyết định\nQuyết định ${title.toLowerCase()}. Đối tượng, phạm vi, thành phần hoặc nội dung cụ thể được xác định theo hồ sơ kèm theo và thẩm quyền của người ký: ${missing(notes,'đối tượng/thành phần/phạm vi và thời điểm áp dụng')}.\n\nĐiều 2. Nhiệm vụ và trách nhiệm\nCác tổ chức, cá nhân có tên hoặc được giao nhiệm vụ tại Điều 1 có trách nhiệm thực hiện đúng chức năng, nhiệm vụ; phối hợp với bộ phận liên quan; quản lý hồ sơ và báo cáo kết quả theo yêu cầu.\n\nĐiều 3. Hiệu lực và tổ chức thi hành\nQuyết định này có hiệu lực kể từ ngày [xác định theo thẩm quyền và ý chí ban hành]. [Các bộ phận/cá nhân liên quan] chịu trách nhiệm thi hành Quyết định này.\n\nHỒ SƠ THAM MƯU/NGUỒN ĐẦU VÀO\n${bullets(source)}\n\nKiểm tra bắt buộc: thẩm quyền ký; căn cứ pháp lý; danh sách/phụ lục; kinh phí; thời hạn hoạt động; điều khoản hiệu lực. Không phát hành nếu chưa xác định được thẩm quyền hoặc nội dung quyết định.${closing}`
+ const normalized=title.normalize('NFC').toLocaleLowerCase('vi')
+ const isEstablish=/thành lập|kiện toàn|thành lập mới/.test(normalized)
+ const isAssign=/phân công|giao nhiệm vụ|giao phụ trách/.test(normalized)
+ const isApprove=/phê duyệt|ban hành|thông qua/.test(normalized)
+ const isRecognize=/công nhận|công nhận kết quả/.test(normalized)
+ const articleOne=isEstablish
+  ? `Thành lập/kiện toàn ${title}. Danh sách thành viên, chức vụ, nhiệm vụ và thời hạn hoạt động (nếu có) được thể hiện tại phụ lục kèm theo sau khi được người có thẩm quyền xác nhận.`
+  : isAssign
+  ? `Phân công nhiệm vụ ${title}. Cá nhân/bộ phận được giao, nội dung công việc, phạm vi trách nhiệm và thời hạn thực hiện phải được ghi cụ thể tại phụ lục kèm theo.`
+  : isApprove
+  ? `Phê duyệt ${title}. Hồ sơ, nội dung, phạm vi, đối tượng và điều kiện thực hiện được xác định theo tài liệu trình duyệt đã được kiểm tra, xác nhận và đính kèm (nếu có).`
+  : isRecognize
+  ? `Công nhận ${title}. Đối tượng, phạm vi, kết quả và thời điểm công nhận phải căn cứ hồ sơ kiểm chứng và danh sách/phụ lục được xác nhận.`
+  : `Quyết định ${title}. Đối tượng, phạm vi, nội dung và thời điểm áp dụng phải được xác định cụ thể theo hồ sơ tham mưu và thẩm quyền của người ký.`
+ const articleTwo=isEstablish
+  ? 'Tổ chức/cá nhân được nêu tại Điều 1 thực hiện nhiệm vụ đúng chức năng, phạm vi được giao; người phụ trách chịu trách nhiệm điều phối, báo cáo và không tự ý mở rộng thẩm quyền.'
+  : isAssign
+  ? 'Cá nhân/bộ phận được phân công chịu trách nhiệm về tiến độ, chất lượng, hồ sơ và kết quả đầu ra; đơn vị phối hợp thực hiện đúng phần việc, báo cáo vướng mắc theo đầu mối.'
+  : 'Các tổ chức, cá nhân liên quan chịu trách nhiệm tổ chức thực hiện đúng nội dung được phê duyệt/giao; bảo đảm hồ sơ, nguồn lực và báo cáo theo quy định.'
+ return `QUYẾT ĐỊNH
+Về việc ${title}
+
+[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]
+
+Căn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};
+Căn cứ văn bản quy định/chỉ đạo có liên quan (chỉ viện dẫn sau khi xác minh số, ngày, cơ quan ban hành, hiệu lực và điều khoản áp dụng);
+Căn cứ hồ sơ, tờ trình hoặc đề xuất của bộ phận tham mưu;
+Theo đề nghị của [đơn vị/cá nhân tham mưu],
+
+QUYẾT ĐỊNH:
+
+Điều 1. ${isEstablish?'Thành lập/kiện toàn tổ chức':isAssign?'Phân công nhiệm vụ':isApprove?'Phê duyệt nội dung':isRecognize?'Công nhận đối tượng/kết quả':'Nội dung quyết định'}
+${articleOne}
+
+Điều 2. Trách nhiệm tổ chức thực hiện
+${articleTwo}
+
+Điều 3. Hiệu lực thi hành
+Quyết định này có hiệu lực kể từ ngày [ngày có hiệu lực được người có thẩm quyền xác định]. [Chức danh, bộ phận và cá nhân liên quan] chịu trách nhiệm thi hành Quyết định này.
+
+HỒ SƠ THAM MƯU/NGUỒN ĐẦU VÀO
+${bullets(source)}
+
+THÔNG TIN PHẢI ĐỐI CHIẾU TRƯỚC KHI TRÌNH KÝ
+- Thẩm quyền ban hành, căn cứ trực tiếp và hiệu lực tại ngày ký.
+- Tên tổ chức/cá nhân, chức vụ, danh sách, nhiệm vụ và phụ lục (nếu có).
+- Phạm vi, thời hạn, kinh phí/nguồn lực và điều kiện thực hiện.
+- Ngày có hiệu lực, trách nhiệm thi hành, nơi nhận và chức danh người ký.
+- Hồ sơ đề xuất, biên bản/hồ sơ lựa chọn hoặc căn cứ chuyên môn (nếu loại quyết định yêu cầu).
+
+Không phát hành nếu chưa xác định được thẩm quyền, nội dung quyết định hoặc dữ liệu bắt buộc. ${missing(notes,'nội dung cụ thể, đối tượng/phạm vi, thời điểm áp dụng và thông tin phụ lục')}${closing}`
 }
 
 function notice(title:string,scope:string,source:string,notes:string) {
