@@ -20,9 +20,9 @@ const types: {name:DocType;desc:string}[] = [
 const initialText = ''
 function withOfficialHeader(draft:string,kind:DocType):string {
   const symbols:Record<DocType,string>={'Kế hoạch':'KH','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
-  return `UBND XÃ TRƯỜNG XUÂN\\tCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH\\tĐộc lập - Tự do - Hạnh phúc
-Số: ……/${symbols[kind]}-THLĐC\\tTrường Xuân, ngày ...... tháng ...... năm ......
+  return `UBND XÃ TRƯỜNG XUÂN\tCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH\tĐộc lập - Tự do - Hạnh phúc
+Số: ……/${symbols[kind]}-THLĐC\tTrường Xuân, ngày ...... tháng ...... năm ......
 
 ${draft}`
 }
@@ -65,7 +65,7 @@ export default function App() {
       setNotice('Đã tạo kế hoạch chuyên sâu cho Đội cộng tác viên thư viện: có tiêu chuẩn, nhiệm vụ học sinh, người giám sát, tiến độ tháng, phụ lục phân công và phiếu theo dõi. Cần cập nhật danh sách, lịch và căn cứ thực tế trước khi trình ký.')
       return
     }
-    const librarySignal = /thư\\s*viện|thiết\\s*bị|văn\\s*hóa\\s*đọc|hoạt\\s*động\\s*đọc/i.test(libraryInput)
+    const librarySignal = /thư\s*viện|thiết\s*bị|văn\s*hóa\s*đọc|hoạt\s*động\s*đọc/i.test(libraryInput)
     const isLibraryPlan = docType === 'Kế hoạch' && librarySignal
     if(isLibraryPlan){
       setBusy(true);setNotice('')
@@ -79,29 +79,7 @@ export default function App() {
     setResult(withOfficialHeader(structured,docType));setBusy(false)
     setNotice('Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
     return
-    if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
-    setBusy(true);setNotice('')
-    const title = subject.trim()
-    const bases = legalBases.trim()
-      ? legalBases.trim().split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'Căn cứ '+x).join('\n')
-      : '[CHƯA CÓ CĂN CỨ PHÁP LÝ – KHÔNG TỰ BỔ SUNG]'
-    const common = `\n\nCăn cứ văn bản chỉ đạo / nội dung nguồn do người soạn cung cấp:\n${source.trim() || '[CHƯA CUNG CẤP NỘI DUNG NGUỒN]'}`
-    let body = ''
-    if(docType==='Kế hoạch'){
-      body = `KẾ HOẠCH\nTriển khai ${title}\n\nI. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\nNêu rõ mục tiêu, kết quả cần đạt và ý nghĩa của nhiệm vụ. [CẦN CỤ THỂ HÓA THEO CHỈ ĐẠO]\n2. Yêu cầu\nXác định yêu cầu về tiến độ, chất lượng, phối hợp và trách nhiệm thực hiện.\n\nII. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN\n${source.trim() || '[BỔ SUNG CÁC NỘI DUNG, CHỈ TIÊU VÀ BIỆN PHÁP CỤ THỂ]'}\n\nIII. TIẾN ĐỘ THỰC HIỆN\n${notes.trim() || '[BỔ SUNG MỐC THỜI GIAN, SẢN PHẨM VÀ HẠN HOÀN THÀNH]'}\n\nIV. TỔ CHỨC THỰC HIỆN\n1. Người đứng đầu ${scope.toLowerCase()}: [XÁC ĐỊNH TRÁCH NHIỆM CHỈ ĐẠO].\n2. Bộ phận/cá nhân chủ trì: [GHI RÕ HỌ TÊN, NHIỆM VỤ].\n3. Bộ phận phối hợp: [GHI RÕ ĐƠN VỊ VÀ CƠ CHẾ PHỐI HỢP].\n4. Chế độ thông tin, báo cáo: [BỔ SUNG].`
-    } else if(docType==='Quyết định'){
-      body = `QUYẾT ĐỊNH\nVề việc ${title}\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN]\n\nCăn cứ:\n${bases}\n\nTheo đề nghị của [CHỨC DANH/ĐƠN VỊ THAM MƯU],\n\nQUYẾT ĐỊNH:\n\nĐiều 1. [NỘI DUNG QUYẾT ĐỊNH; ĐỐI TƯỢNG, PHẠM VI, THÀNH PHẦN CỤ THỂ].\n\nĐiều 2. [NHIỆM VỤ, QUYỀN HẠN, THỜI HẠN HOẠT ĐỘNG; KINH PHÍ NẾU CÓ].\n\nĐiều 3. [TRÁCH NHIỆM THI HÀNH; THỜI ĐIỂM CÓ HIỆU LỰC].\n\n[CHỨC DANH NGƯỜI KÝ]\n(Ký, ghi rõ họ tên)`
-    } else if(docType==='Thông báo'){
-      body = `THÔNG BÁO\nVề ${title}\n\nKính gửi: [ĐỐI TƯỢNG NHẬN THÔNG BÁO]\n\n[ĐƠN VỊ BAN HÀNH] thông báo ${title.toLowerCase()} với các nội dung sau:\n1. Nội dung thông báo: ${source.trim() || '[BỔ SUNG NỘI DUNG CỤ THỂ]' }\n2. Thời gian, địa điểm: ${notes.trim() || '[BỔ SUNG]' }\n3. Tổ chức thực hiện: [ĐẦU MỐI LIÊN HỆ, TRÁCH NHIỆM VÀ YÊU CẦU PHỐI HỢP].\n\nĐề nghị [ĐỐI TƯỢNG] biết và thực hiện./.`
-    } else if(docType==='Báo cáo'){
-      body = `BÁO CÁO\nKết quả ${title}\n\nI. ĐẶC ĐIỂM TÌNH HÌNH\n[THỜI GIAN, PHẠM VI, ĐIỀU KIỆN TRIỂN KHAI].\n\nII. KẾT QUẢ THỰC HIỆN\n${source.trim() || '[BỔ SUNG SỐ LIỆU, MINH CHỨNG, KẾT QUẢ THEO TỪNG NỘI DUNG]'}\n\nIII. ĐÁNH GIÁ\n1. Ưu điểm: [BỔ SUNG MINH CHỨNG].\n2. Tồn tại, hạn chế và nguyên nhân: [BỔ SUNG].\n\nIV. PHƯƠNG HƯỚNG, NHIỆM VỤ\n${notes.trim() || '[BỔ SUNG NHIỆM VỤ VÀ THỜI HẠN TIẾP THEO]'}\n\nV. KIẾN NGHỊ, ĐỀ XUẤT\n[NÊU RÕ CƠ QUAN/ĐƠN VỊ VÀ NỘI DUNG ĐỀ NGHỊ].`
-    } else if(docType==='Biên bản'){
-      body = `BIÊN BẢN\nVề việc ${title}\n\nThời gian: [GIỜ, PHÚT, NGÀY, THÁNG, NĂM]\nĐịa điểm: [ĐỊA ĐIỂM]\nThành phần tham dự: [HỌ TÊN, CHỨC VỤ; NGƯỜI CHỦ TRÌ; THƯ KÝ].\n\nI. NỘI DUNG CUỘC HỌP\n${source.trim() || '[GHI DIỄN BIẾN, Ý KIẾN PHÁT BIỂU VÀ TÀI LIỆU LIÊN QUAN TRUNG THỰC, ĐẦY ĐỦ]'}\n\nII. KẾT LUẬN / NỘI DUNG THỐNG NHẤT\n${notes.trim() || '[GHI RÕ KẾT LUẬN, Ý KIẾN KHÁC NHAU NẾU CÓ, NGƯỜI THỰC HIỆN VÀ THỜI HẠN]'}\n\nBiên bản kết thúc vào [GIỜ] cùng ngày; đã được đọc lại cho những người tham dự cùng nghe và xác nhận nội dung.\n\nCHỦ TRÌ                                      THƯ KÝ\n(Ký, ghi rõ họ tên)                 (Ký, ghi rõ họ tên)`
-    } else {
-      body = `PHÂN CÔNG NHIỆM VỤ\nThực hiện ${title}\n\nCăn cứ chỉ đạo/nhiệm vụ:\n${source.trim() || '[BỔ SUNG NỘI DUNG CHỈ ĐẠO]'}\n\n1. Nhiệm vụ được giao: [MÔ TẢ ĐẦU VIỆC VÀ SẢN PHẨM].\n2. Cá nhân/bộ phận chủ trì: [HỌ TÊN, CHỨC VỤ].\n3. Cá nhân/bộ phận phối hợp: [GHI RÕ].\n4. Thời hạn hoàn thành: ${notes.trim() || '[BỔ SUNG NGÀY/THÁNG/NĂM]'}\n5. Chế độ báo cáo, nghiệm thu: [ĐẦU MỐI, HÌNH THỨC, THỜI ĐIỂM].`
-    }
-    const text = `\n\n${body}\n\nNơi nhận: [BỔ SUNG THEO THỰC TẾ].\nLưu: VT.\n\n[ĐỊA DANH], ngày ...... tháng ...... năm ......\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN]\n(Ký, ghi rõ họ tên)\n\n================ KIỂM TRA TRƯỚC KHI BAN HÀNH ================\n- Căn cứ pháp lý người soạn nhập (chưa được hệ thống xác minh):\n${bases}\n- Thể thức tham chiếu: Nghị định 30/2020/NĐ-CP đối với văn bản hành chính; cần kiểm tra đúng loại văn bản và quy định chuyên ngành nếu có.\n- Kiểm tra thẩm quyền ban hành/ký, trình tự, đối tượng áp dụng, số liệu, thời hạn, nơi nhận và phụ lục.\n- Mọi nội dung trong [ngoặc vuông] là thông tin còn thiếu hoặc cần người có trách nhiệm xác nhận.\n- Bản dự thảo này không phải xác nhận tính hợp pháp và không thay thế việc thẩm định, phê duyệt của người có thẩm quyền.`
-    setResult(text);setBusy(false);setNotice('Đã tạo dự thảo theo cấu trúc riêng của loại văn bản. Các phần trong [ngoặc vuông] cần được bổ sung và kiểm tra.')
+
   }
   async function downloadWord(){
     const font='Times New Roman'
