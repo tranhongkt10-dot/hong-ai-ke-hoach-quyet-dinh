@@ -72,7 +72,7 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     if(absent.length) issues.push('Kế hoạch còn thiếu thành phần cốt lõi: '+absent.join('; ')+'.')
     if(!/số liệu nền|hiện trạng|khảo sát|kiểm kê/.test(text)) issues.push('Chưa thể hiện dữ liệu nền/hiện trạng để chứng minh tính phù hợp của chỉ tiêu.')
     if(!/bảng ma trận tổ chức thực hiện/i.test(text)) issues.push('Chưa có ma trận triển khai nhiệm vụ với đầu mối, phối hợp và sản phẩm/tiêu chí hoàn thành.')
-    checkMonthlyPlan(documentText,issues)
+    if(/năm học|năm\\s*20\\d{2}\\s*[-–/]\\s*20\\d{2}|niên độ năm học/i.test(input.subject+' '+documentText)) checkMonthlyPlan(documentText,issues)
     if(has(/100\s*%/)&&!/số liệu nền|danh sách đối tượng|tổng số|mẫu số|cách tính/.test(text)) {
       issues.push('Có chỉ tiêu 100% nhưng chưa xác định mẫu số, nguồn dữ liệu hoặc cách tính; cần làm rõ trước khi cam kết.')
     }
