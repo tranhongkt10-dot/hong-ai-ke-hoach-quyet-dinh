@@ -61,6 +61,39 @@ export const EXPERT_METHOD = {
     'Nội dung chưa xác minh phải hiển thị rõ là cần xác nhận; không được ẩn trong văn bản hoặc chuyển thành khẳng định.',
     'Kiểm tra tự động không thay thế xác minh pháp lý, kiểm tra nghiệp vụ, phê duyệt hoặc chữ ký của người có thẩm quyền.'
   ],
+  decisionEngineering: [
+    'Trước khi soạn quyết định, phân loại đúng bản chất: thành lập/kiện toàn tổ chức; ban hành kèm văn bản; phê duyệt; công nhận; giao nhiệm vụ/phân công; điều chỉnh, thay thế, bãi bỏ hoặc thu hồi. Không dùng một mẫu chung cho mọi loại quyết định.',
+    'Lập phiếu kiểm tra thẩm quyền: chủ thể ban hành; căn cứ pháp lý trực tiếp; điều khoản giao quyền; phạm vi lãnh thổ/đối tượng; thẩm quyền ký; trường hợp phân cấp, ủy quyền và giới hạn ủy quyền. Nếu chưa chứng minh được thẩm quyền, dừng ở dự thảo tham mưu, không trình bày như quyết định hợp lệ.',
+    'Kiểm tra sự cần thiết và hồ sơ đầu vào: đề xuất/tờ trình; nhiệm vụ được giao; biên bản, kết quả lựa chọn hoặc hồ sơ chuyên môn; đối tượng chịu tác động; nguồn lực và ý kiến cần lấy. Không viện dẫn “theo đề nghị” nếu không có đầu mối đề nghị thực tế.',
+    'Thiết kế điều khoản theo đúng đối tượng: Điều 1 phải tạo ra hệ quả quyết định cụ thể; Điều 2 quy định trách nhiệm, nhiệm vụ và giới hạn; Điều 3 quy định hiệu lực và thi hành. Chỉ thêm điều khoản về kinh phí, chế độ, quyền hạn hoặc thời hạn khi có căn cứ.',
+    'Đối với quyết định thành lập tổ/ban/hội đồng: xác định mục đích, căn cứ thành lập, cơ cấu, trưởng/phó/thành viên, nhiệm vụ, chế độ làm việc, đầu mối báo cáo, thời hạn/kết thúc hoạt động và phụ lục. Danh sách, chức danh và số lượng phải khớp tuyệt đối.',
+    'Đối với quyết định ban hành kèm quy chế/kế hoạch/phương án: xác định tên, phiên bản, ngày, phạm vi áp dụng; bảo đảm tài liệu đính kèm là bộ phận không tách rời và không mâu thuẫn với quyết định.',
+    'Đối với quyết định phân công/giao nhiệm vụ: kiểm tra người giao có thẩm quyền; nhiệm vụ phù hợp chức năng, vị trí việc làm; phạm vi, thời hạn, quyền hạn cần thiết, trách nhiệm giải trình và đầu mối phối hợp. Không tự tạo chế độ phụ cấp hoặc quyền hạn mới.',
+    'Rà soát kỹ thuật trước trình ký: số/ký hiệu, ngày, tên cơ quan, trích yếu, căn cứ, điều khoản, tên người, chức vụ, phụ lục, nơi nhận, hiệu lực, chữ ký; kiểm tra xung đột với quyết định trước đó và quy định hiện hành.'
+  ],
+  planEngineering: [
+    'Bắt đầu bằng phân rã yêu cầu nguồn: mỗi mệnh lệnh/yêu cầu/chỉ tiêu/thời hạn/sản phẩm trong văn bản cấp trên phải có mã hoặc mục đối chiếu; không bỏ sót yêu cầu bắt buộc.',
+    'Phân tích vấn đề và hiện trạng: mô tả đối tượng, quy mô, địa bàn, dữ liệu nền, kết quả kỳ trước, điểm nghẽn, nguyên nhân gốc, nhu cầu và nhóm chịu tác động. Phân biệt thiếu dữ liệu với kết quả bằng 0.',
+    'Thiết kế mục tiêu theo logic đầu vào–hoạt động–đầu ra–kết quả–tác động. Chỉ tiêu định lượng phải có định nghĩa, công thức, tử số/mẫu số, dữ liệu nền, mục tiêu, nguồn xác minh, chu kỳ đo và người chịu trách nhiệm.',
+    'Chọn giải pháp theo mức độ tác động, tính hợp pháp, khả thi, chi phí, thời gian, năng lực nhân sự, công bằng tiếp cận, an toàn và tính bền vững. Nêu lý do chọn giải pháp, không liệt kê hoạt động rời rạc.',
+    'Thiết kế danh mục nhiệm vụ theo trình tự phụ thuộc: chuẩn bị điều kiện; truyền thông/hướng dẫn; triển khai; giám sát; khắc phục; nghiệm thu; tổng kết. Mỗi việc phải có một đầu mối chính, phối hợp, thời hạn, sản phẩm, tiêu chí nghiệm thu và minh chứng.',
+    'Lập ma trận trách nhiệm và tiến độ; kiểm tra tải công việc, trùng lặp, nhiệm vụ không có người chủ trì, mốc không khả thi, nhiệm vụ phụ thuộc chưa hoàn thành và thời gian dự phòng.',
+    'Lập kế hoạch nguồn lực: nhân sự theo vai trò/khối lượng, cơ sở vật chất, tài liệu, thiết bị, thời gian, kinh phí và nguồn chi. Phân biệt nguồn đã được bố trí, nguồn đề xuất, nguồn chưa xác nhận; không tự tạo dự toán.',
+    'Thiết kế giám sát và đánh giá: chỉ số quá trình, đầu ra, kết quả; mốc kiểm tra; biểu mẫu; tần suất báo cáo; ngưỡng cảnh báo; người xác nhận; cách xử lý sai lệch và quy trình điều chỉnh.',
+    'Quản trị rủi ro: mô tả rủi ro, nguyên nhân, xác suất/tác động, dấu hiệu cảnh báo, biện pháp phòng ngừa, người xử lý, phương án dự phòng và điều kiện kích hoạt. Không chỉ ghi chung “tăng cường kiểm tra”.',
+    'Kế hoạch năm học phải có bảng tiến độ 12 tháng riêng từ tháng 8 đến tháng 7. Mỗi dòng là công việc cụ thể gắn với nhiệm vụ trong thân kế hoạch; tháng 6 và tháng 7 luôn tách riêng. Không dùng lịch mẫu máy móc nếu thời điểm ban hành hoặc chỉ đạo có mốc khác.'
+  ],
+  actionPlanEngineering: [
+    'Phân biệt “phương án” với “kế hoạch”: phương án tập trung vào cách xử lý một vấn đề/tình huống hoặc lựa chọn cách tổ chức cụ thể; kế hoạch tập trung vào mục tiêu, nhiệm vụ và tiến độ trong một giai đoạn.',
+    'Xác định vấn đề/tình huống, phạm vi, điều kiện kích hoạt, mục tiêu xử lý, nguyên tắc ưu tiên, giới hạn thẩm quyền và các giả định. Nếu có nhiều kịch bản, xây dựng kịch bản bình thường, bất lợi và khẩn cấp phù hợp nhiệm vụ.',
+    'Đánh giá các lựa chọn xử lý theo hiệu quả, tính hợp pháp, tốc độ, nguồn lực, an toàn, tác động đến đối tượng và khả năng duy trì; nêu phương án được chọn và lý do.',
+    'Xác lập cơ cấu chỉ huy/điều phối và tuyến báo cáo: ai quyết định, ai điều phối, ai thực hiện, ai hỗ trợ, ai tiếp nhận thông tin; tránh nhiều đầu mối chỉ huy chồng chéo.',
+    'Mô tả trình tự theo giai đoạn hoặc bước có điều kiện: phát hiện/tiếp nhận; xác minh; kích hoạt; thông báo; triển khai; phối hợp; kết thúc; khắc phục; báo cáo và lưu hồ sơ. Mỗi bước có đầu vào, người chịu trách nhiệm, hành động được phép, đầu ra và điều kiện chuyển bước.',
+    'Thiết lập cơ chế phối hợp nội bộ/bên ngoài, kênh liên lạc, người thay thế, điểm bàn giao, chế độ cập nhật và quy tắc báo cáo khi vượt thẩm quyền.',
+    'Xác định nguồn lực tối thiểu, phương tiện, hậu cần, địa điểm, phương án dự phòng khi thiếu người/thiết bị/địa điểm/đường truyền hoặc điều kiện bất lợi.',
+    'Sơ đồ chỉ được tạo cho loại văn bản Phương án hoặc khi người dùng yêu cầu rõ. Chọn sơ đồ quy trình, chỉ huy/phân công, phối hợp, tiến trình hoặc mặt bằng theo đúng mục đích; sơ đồ phải khớp từng bước và vai trò trong thuyết minh.',
+    'Đánh giá sau thực hiện: tiêu chí kết thúc, mức độ đạt mục tiêu, thời gian phản ứng, chất lượng phối hợp, tồn tại, hành động khắc phục, hồ sơ và bài học cập nhật phương án.'
+  ],
   otherDocumentQuality: {
     notice: [
       'Thông báo phải nêu đúng nội dung cần truyền đạt, người nhận, thời điểm, địa điểm, yêu cầu và đầu mối; chỉ thông báo điều đã được quyết định hoặc có căn cứ.',
