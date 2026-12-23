@@ -108,10 +108,10 @@ II. MỤC ĐÍCH, YÊU CẦU
 - Chỉ tiêu phải có số liệu nền hoặc căn cứ; không tự đặt số lượng, tỷ lệ, kinh phí.
 
 III. ĐÁNH GIÁ HIỆN TRẠNG VÀ ĐIỀU KIỆN
-1. Hiện trạng: ${missing(sourceBlock,'số liệu/hiện trạng cụ thể từ hồ sơ hoặc khảo sát')}.
-2. Đối tượng, phạm vi: ${scope}; cần xác định quy mô, nhóm thụ hưởng và địa bàn thực hiện.
-3. Nguồn lực: rà soát nhân sự, thời gian, cơ sở vật chất, trang thiết bị, kinh phí và khả năng phối hợp.
-4. Rủi ro: xác định nguy cơ chậm tiến độ, thiếu nguồn lực, an toàn, dữ liệu và thay đổi văn bản; có biện pháp ứng phó tương ứng.
+1. Văn bản chỉ đạo/hồ sơ nguồn: ${sourceBlock}. Nội dung nguồn được dùng để xác định yêu cầu, nhiệm vụ và mốc bắt buộc; không mặc nhiên coi là số liệu hiện trạng.
+2. Dữ liệu hiện trạng: [CẦN XÁC NHẬN: kết quả khảo sát/kiểm kê, số liệu nền, thời điểm chốt và hồ sơ chứng minh]. Chỉ tiêu phải được xây dựng từ dữ liệu này.
+3. Đối tượng, phạm vi: ${scope}; cần xác định quy mô, nhóm thụ hưởng và địa bàn thực hiện theo hồ sơ thực tế.
+4. Nguồn lực và rủi ro: rà soát nhân sự, thời gian, cơ sở vật chất, trang thiết bị, kinh phí, khả năng phối hợp và nguy cơ phát sinh; ghi rõ biện pháp ứng phó.
 
 IV. MỤC TIÊU VÀ KẾT QUẢ CẦN ĐẠT
 - Kết quả 1: hoàn thành các yêu cầu bắt buộc của văn bản chỉ đạo trong thời hạn đã xác nhận.
@@ -218,7 +218,7 @@ ${articleTwo}
 Quyết định này có hiệu lực kể từ ngày [ngày có hiệu lực được người có thẩm quyền xác định]. [Chức danh, bộ phận và cá nhân liên quan] chịu trách nhiệm thi hành Quyết định này.
 
 HỒ SƠ THAM MƯU/NGUỒN ĐẦU VÀO
-${bullets(source)}
+${bullets(separated.source)}
 
 THÔNG TIN PHẢI ĐỐI CHIẾU TRƯỚC KHI TRÌNH KÝ
 - Thẩm quyền ban hành, căn cứ trực tiếp và hiệu lực tại ngày ký.
