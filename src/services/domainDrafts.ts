@@ -75,8 +75,11 @@ const MONTHLY_RESPONSIBILITIES = [
 const timelineText = () => [
   '| Thời gian | Nhiệm vụ cụ thể gắn với kế hoạch | Chủ trì và phối hợp | Sản phẩm/minh chứng |',
   '|---|---|---|---|',
-  ...MONTHS.map((r,i) => `| ${r[0]} | ${r[1]} | ${MONTHLY_RESPONSIBILITIES[i]} | ${r[2]} |`)
-].join('\n')
+  ...MONTHS.map((r,i) => {
+    const recurring = 'Duy trì trong tháng: thực hiện 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2 theo thời khóa biểu được duyệt; tổ chức chuyên mục “Mỗi tuần một cuốn sách” theo lịch; phục vụ, luân chuyển sách tại 02 điểm trường; theo dõi mượn–trả và tình trạng thiết bị. '
+    return `| ${r[0]} | ${recurring}${r[1]} | ${MONTHLY_RESPONSIBILITIES[i]} | ${r[2]} |`
+  })
+].join('\\n')
 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
@@ -187,6 +190,15 @@ VI. TIẾN ĐỘ THỰC HIỆN
 
 Tiến độ chi tiết theo từng tháng, gắn nhiệm vụ, đầu mối thực hiện và sản phẩm/minh chứng được trình bày tại Bảng tiến độ thực hiện cụ thể theo từng tháng ở cuối kế hoạch. Các mốc phải điều chỉnh theo thời điểm ban hành, lịch năm học và văn bản chỉ đạo của cấp có thẩm quyền.
 
+BẢNG MA TRẬN TỔ CHỨC THỰC HIỆN
+| Nhóm công việc | Việc phải làm | Chủ trì | Phối hợp | Sản phẩm/tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 1. Rà soát, chuẩn bị | Kiểm kê tài nguyên, thiết bị; khảo sát nhu cầu, điều kiện 02 điểm trường; rà soát văn bản, lịch phục vụ và dữ liệu nền. | Nhân viên thư viện – thiết bị | Hiệu trưởng, tổ trưởng chuyên môn, giáo viên | Biên bản kiểm kê; phiếu khảo sát; lịch phục vụ; danh mục tồn tại. |
+| 2. Phục vụ và phát triển văn hóa đọc | Duy trì phục vụ bạn đọc; 04 tiết/tuần Giáo dục văn hóa đọc lớp 1, 2; “Mỗi tuần một cuốn sách”; luân chuyển sách. | Nhân viên thư viện – thiết bị | Giáo viên chủ nhiệm, tổ chuyên môn, Tổng phụ trách Đội | Sổ phục vụ; kế hoạch/nhật ký tiết đọc; tin/bài giới thiệu sách; sản phẩm học sinh. |
+| 3. Quản lý thiết bị | Kiểm tra trước khi sử dụng; theo dõi mượn trả, tình trạng, sửa chữa và bảo quản. | Nhân viên phụ trách thiết bị theo phân công | Giáo viên, tổ chuyên môn, bộ phận quản lý tài sản | Sổ mượn trả; phiếu kiểm tra; danh mục thiết bị cần sửa chữa. |
+| 4. Theo dõi, tự đánh giá | Đối chiếu chỉ tiêu, hồ sơ, minh chứng; tự đánh giá thư viện và báo cáo theo quy định hiện hành. | Nhân viên thư viện – thiết bị | Hiệu trưởng, tổ chuyên môn | Báo cáo tự đánh giá; bảng đối chiếu tiêu chí; báo cáo sơ kết/tổng kết. |
+| 5. Bàn giao, cải tiến | Thu hồi, kiểm kê, bàn giao; bảo quản hè; đề xuất bổ sung và nhiệm vụ năm học sau. | Nhân viên thư viện – thiết bị | Giáo viên, bộ phận quản lý tài sản, Hiệu trưởng | Biên bản bàn giao; danh mục đề xuất; kế hoạch cải tiến. |
+
 VII. PHÂN CÔNG TRÁCH NHIỆM
 
 1. Hiệu trưởng
@@ -222,6 +234,13 @@ VIII. KINH PHÍ THỰC HIỆN
 - Sử dụng kinh phí được giao và nguồn hợp pháp khác; lập dự toán, trình duyệt và thanh quyết toán đúng thẩm quyền.
 - Ưu tiên tài liệu thiết yếu, sửa chữa thiết bị ảnh hưởng trực tiếp đến dạy học, vật tư bảo quản, hoạt động văn hóa đọc và phục vụ học sinh tại các điểm trường.
 - Vận động, tiếp nhận tài trợ/hiến tặng (nếu có) phải tự nguyện, công khai, minh bạch, đúng quy định; không đặt khoản thu bắt buộc.
+
+Kiểm soát rủi ro và phương án xử lý:
+- Thiếu kinh phí hoặc tài liệu: ưu tiên nhu cầu thiết yếu, điều chỉnh thứ tự triển khai và báo cáo Hiệu trưởng xem xét nguồn lực hợp pháp; không tự ý huy động đóng góp.
+- Không đủ thời gian/nhân lực tại 02 điểm trường: điều chỉnh lịch luân chuyển, phối hợp giáo viên và báo cáo để thống nhất lịch khả thi; không ghi nhận hoạt động chưa thực hiện.
+- Sách, thiết bị hư hỏng hoặc mất an toàn: tạm dừng khai thác khi cần, lập biên bản, bảo quản riêng và báo cáo người có thẩm quyền xử lý.
+- Thiếu minh chứng hoặc số liệu không thống nhất: đối chiếu sổ theo dõi, hồ sơ gốc và xác nhận của bộ phận liên quan trước khi tổng hợp báo cáo.
+- Thay đổi văn bản hoặc hướng dẫn: rà soát hiệu lực, cập nhật căn cứ và tham mưu điều chỉnh kế hoạch trước khi tiếp tục thực hiện nội dung có liên quan.
 
 IX. TỔ CHỨC THỰC HIỆN
 Các bộ phận, cá nhân căn cứ nhiệm vụ được giao triển khai thực hiện. Khi có khó khăn, vướng mắc hoặc văn bản chỉ đạo mới, kịp thời báo cáo Hiệu trưởng để xem xét điều chỉnh, bổ sung kế hoạch.
