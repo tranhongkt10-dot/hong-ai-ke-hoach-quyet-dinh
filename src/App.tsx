@@ -40,7 +40,7 @@ export default function App() {
   const [mobile,setMobile] = useState(false)
   const [showPatterns,setShowPatterns] = useState(false)
   const [notice,setNotice] = useState('')
-  const wordCount = useMemo(()=>source.trim().split(/\\s+/).filter(Boolean).length,[source])
+  const wordCount = useMemo(()=>source.trim().split(/\s+/).filter(Boolean).length,[source])
   async function handleFile(file?: File){
     if(!file){setFileName('');setFileStatus('');return}
     setFileName(file.name);setFileStatus('Đang đọc nội dung tệp ngay trên trình duyệt...')
@@ -56,11 +56,11 @@ export default function App() {
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     // Nhận diện nghiệp vụ sau khi chuẩn hóa dấu câu/khoảng trắng để tránh rơi về mẫu dự phòng.
-    const libraryInput = [subject, scope, source, notes].join(' ').normalize('NFC').replace(/[–—-]/g, ' ').replace(/\\s+/g, ' ')
+    const libraryInput = [subject, scope, source, notes].join(' ').normalize('NFC').replace(/[–—-]/g, ' ').replace(/\s+/g, ' ')
     const collaboratorSignal = libraryInput.includes('cộng tác viên thư viện') || libraryInput.includes('đội cộng tác viên') || libraryInput.includes('cộng tác viên thư viện')
     if(docType === 'Kế hoạch' && collaboratorSignal){
       setBusy(true);setNotice('')
-      const draft=buildLibraryCollaboratorPlan(subject.trim(),scope,[source,legalBases].filter(Boolean).join('\\n\\nCăn cứ pháp lý người soạn cung cấp để đối chiếu:\\n'),notes)
+      const draft=buildLibraryCollaboratorPlan(subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý người soạn cung cấp để đối chiếu:\n'),notes)
       setResult(withOfficialHeader(draft,docType));setBusy(false)
       setNotice('Đã tạo kế hoạch chuyên sâu cho Đội cộng tác viên thư viện: có tiêu chuẩn, nhiệm vụ học sinh, người giám sát, tiến độ tháng, phụ lục phân công và phiếu theo dõi. Cần cập nhật danh sách, lịch và căn cứ thực tế trước khi trình ký.')
       return
@@ -107,8 +107,8 @@ export default function App() {
     const font='Times New Roman'
     const run=(text:string,bold=false,size=14)=>new TextRun({text,bold,font,size:size*2})
     const para=(text:string,opts:any={})=>new Paragraph({children:[run(text,!!opts.bold,opts.size||14)],alignment:opts.alignment||AlignmentType.JUSTIFIED,spacing:{line:360,before:0,after:0},indent:opts.indent===false?undefined:{firstLine:567},...opts.extra})
-    const lines=result.replace(/^\\s+/, '').split('\\n').slice(4)
-    const bodyLines=lines.slice(2).filter(line=>!(/^(Trường Xuân|\\[ĐỊA DANH\\]), ngày/i.test(line.trim())))
+    const lines=result.replace(/^\s+/, '').split('\n').slice(4)
+    const bodyLines=lines.slice(2).filter(line=>!(/^(Trường Xuân|\[ĐỊA DANH\]), ngày/i.test(line.trim())))
     const noBorder={top:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},bottom:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},left:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},right:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideHorizontal:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideVertical:{style:BorderStyle.NONE,size:0,color:'FFFFFF'}}
     const header=new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[4500,4500],borders:noBorder,rows:[new TableRow({children:[
       new TableCell({width:{size:4500,type:WidthType.DXA},children:[
@@ -128,10 +128,10 @@ export default function App() {
     for(const line of bodyLines){
       const t=line.trim()
       if(!t){children.push(new Paragraph({text:'',spacing:{line:360,before:0,after:0}}));continue}
-      const isSection=/^(I{1,3}V?\\.|V?I{0,3}\\.|PHỤ LỤC|DANH MỤC NGUỒN|GHI CHÚ KIỂM SOÁT|HỒ SƠ CẦN XÁC NHẬN)/i.test(t)
-      const isDate=/^(Trường Xuân|\\[ĐỊA DANH\\]), ngày/i.test(t)
-      const isSign=/^(HIỆU TRƯỞNG|GIÁM ĐỐC|CHỦ TỊCH|KT\\.|TL\\.|TM\\.)/i.test(t)
-      children.push(para(t,{bold:isSection||isSign,size:14,alignment:isDate||isSign?AlignmentType.RIGHT:AlignmentType.JUSTIFIED,indent:!isSection&&!isSign&&!t.startsWith('-')&&!/^\\d+\\./.test(t)}))
+      const isSection=/^(I{1,3}V?\.|V?I{0,3}\.|PHỤ LỤC|DANH MỤC NGUỒN|GHI CHÚ KIỂM SOÁT|HỒ SƠ CẦN XÁC NHẬN)/i.test(t)
+      const isDate=/^(Trường Xuân|\[ĐỊA DANH\]), ngày/i.test(t)
+      const isSign=/^(HIỆU TRƯỞNG|GIÁM ĐỐC|CHỦ TỊCH|KT\.|TL\.|TM\.)/i.test(t)
+      children.push(para(t,{bold:isSection||isSign,size:14,alignment:isDate||isSign?AlignmentType.RIGHT:AlignmentType.JUSTIFIED,indent:!isSection&&!isSign&&!t.startsWith('-')&&!/^-?\d+\./.test(t)}))
     }
     const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850,header:567,footer:567}}},children}],styles:{default:{document:{run:{font:'Times New Roman',size:28},paragraph:{spacing:{line:360,before:0,after:0}}}}}})
     const blob=await Packer.toBlob(doc)
