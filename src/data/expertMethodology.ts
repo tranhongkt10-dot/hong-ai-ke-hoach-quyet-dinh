@@ -83,6 +83,16 @@ export const EXPERT_METHOD = {
     'Quản trị rủi ro: mô tả rủi ro, nguyên nhân, xác suất/tác động, dấu hiệu cảnh báo, biện pháp phòng ngừa, người xử lý, phương án dự phòng và điều kiện kích hoạt. Không chỉ ghi chung “tăng cường kiểm tra”.',
     'Kế hoạch năm học phải có bảng tiến độ 12 tháng riêng từ tháng 8 đến tháng 7. Mỗi dòng là công việc cụ thể gắn với nhiệm vụ trong thân kế hoạch; tháng 6 và tháng 7 luôn tách riêng. Không dùng lịch mẫu máy móc nếu thời điểm ban hành hoặc chỉ đạo có mốc khác.'
   ],
+  pcccEngineering: [
+    'Phân biệt phương án chữa cháy, cứu nạn, cứu hộ của cơ sở theo Mẫu PC06 với kế hoạch tuyên truyền/huấn luyện/kiểm tra PCCC và phương án ứng phó nội bộ khác.',
+    'Đối chiếu Luật PCCC và CNCH 2024, Nghị định 105/2025/NĐ-CP, Điều 15 và Mẫu PC06, cùng văn bản sửa đổi hiện hành tại ngày lập; lưu ý Nghị định 347/2026/NĐ-CP có hiệu lực từ 15/09/2026.',
+    'Thu thập thông tin cơ sở, người đứng đầu, địa chỉ, liên hệ, công năng, quy mô, số người theo thời điểm; đặc điểm nguy hiểm; lực lượng, phương tiện, hệ thống, nguồn nước, chất chữa cháy và số điện thoại cơ quan cần thông báo.',
+    'Sơ đồ phải thể hiện lối thoát nạn, vị trí phương tiện/thiết bị, nguồn nước và đường tiếp cận phù hợp từng khu vực; chỉ dựng từ bản vẽ/đo đạc/khảo sát được xác nhận.',
+    'Xây dựng tình huống cụ thể theo khu vực nguy cơ, bao gồm thời gian trong/ngoài giờ làm việc và nơi tập trung đông người; dự kiến lực lượng, phương tiện tại chỗ, thoát nạn và phối hợp chuyên trách.',
+    'Với trường học, rà soát số học sinh/giáo viên/nhân viên theo ca và khu vực, điểm danh lớp, học sinh cần trợ giúp, khu vực có nguy cơ thực tế; không giả định cơ sở vật chất chưa được xác nhận.',
+    'Không tự đặt số liệu, vị trí, thiết bị, điện thoại địa phương, lực lượng, tình huống, chiến thuật chữa cháy hoặc sơ đồ hiện trường. Thiếu dữ liệu trọng yếu thì chỉ xuất phiếu khảo sát/bản nháp, không xuất hồ sơ PC06 hoàn chỉnh.',
+    'Ưu tiên báo động, gọi 114, sơ tán theo tuyến đã khảo sát, kiểm đếm và bàn giao chỉ huy cho lực lượng chuyên trách; không giao thao tác nguy hiểm cho người chưa được huấn luyện.'
+  ],
   actionPlanEngineering: [
     'Phân biệt “phương án” với “kế hoạch”: phương án tập trung vào cách xử lý một vấn đề/tình huống hoặc lựa chọn cách tổ chức cụ thể; kế hoạch tập trung vào mục tiêu, nhiệm vụ và tiến độ trong một giai đoạn.',
     'Xác định vấn đề/tình huống, phạm vi, điều kiện kích hoạt, mục tiêu xử lý, nguyên tắc ưu tiên, giới hạn thẩm quyền và các giả định. Nếu có nhiều kịch bản, xây dựng kịch bản bình thường, bất lợi và khẩn cấp phù hợp nhiệm vụ.',
