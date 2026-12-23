@@ -79,6 +79,29 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     }
   }
 
+  if(isPlan) {
+    const genericMarkers = [
+      /tổ chức giai đoạn [1-4]/i,
+      /phân tích văn bản giao nhiệm vụ và bối cảnh/i,
+      /khảo sát hiện trạng, dữ liệu nền, nhân lực, cơ sở vật chất, kinh phí, rủi ro/i,
+      /thiết kế nhóm hoạt động theo trình tự chuẩn bị/i,
+      /bộ phận tham mưu chủ trì/i,
+      /đầu mối chuyên môn được giao chủ trì/i
+    ]
+    const genericHits = genericMarkers.filter(re=>re.test(documentText)).length
+    if(genericHits>=2) issues.push('Kế hoạch có dấu hiệu dùng quy trình xây dựng kế hoạch làm nhiệm vụ triển khai hoặc dùng lịch mẫu chung; phải thay bằng hoạt động chuyên môn thực chất.')
+    const hasSpecificActivity = /tổ chức\s+(?:sinh hoạt|hội thi|chuyên đề|tập huấn|kiểm tra|khảo sát|truyền thông|phục vụ|hướng dẫn|bồi dưỡng|thực hành|trưng bày|luân chuyển|đánh giá)|xây dựng\s+(?:học liệu|tài liệu|quy trình|sản phẩm|chuyên đề)|thực hiện\s+(?:kiểm kê|đọc sách|mượn|trả|dự giờ|kiểm tra|tư vấn|hỗ trợ)/i.test(documentText)
+    if(!hasSpecificActivity && /năm học|năm\s*20\d{2}\s*[-–/]\s*20\d{2}/i.test(input.subject+' '+documentText)) {
+      issues.push('Chưa nhận diện được hoạt động chuyên môn đặc thù; cần xác định nhiệm vụ cụ thể trước khi coi đây là kế hoạch triển khai.')
+    }
+    if(/hồ sơ đầu vào đã được sử dụng|thông tin cần xác nhận trước khi ban hành|ghi chú:\s*bảng tiến độ/i.test(documentText)) {
+      issues.push('Phát hiện phần hướng dẫn nội bộ/báo cáo rà soát bị đưa vào thân văn bản; phải tách thành phiếu rà soát riêng.')
+    }
+    if(/\[chưa cung cấp căn cứ pháp lý|\[cần xác nhận:/i.test(documentText)) {
+      issues.push('Văn bản còn thông báo thiếu dữ liệu hoặc căn cứ; không được coi là bản sạch để trình ký.')
+    }
+  }
+
   if(isDecision) {
     const checks:[string,RegExp][]=[
       ['chủ thể và thẩm quyền ban hành',/thẩm quyền|chức danh người có thẩm quyền/],
