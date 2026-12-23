@@ -79,7 +79,8 @@ export default function App() {
   const [notes,setNotes] = useState('')
   const [fileName,setFileName] = useState('')
   const [fileStatus,setFileStatus] = useState('')
-  const [result,setResult] = useState('')\n  const [diagrams,setDiagrams] = useState<AIDiagram[]>([])
+  const [result,setResult] = useState('')
+  const [diagrams,setDiagrams] = useState<AIDiagram[]>([])
   const [busy,setBusy] = useState(false)
   const [mobile,setMobile] = useState(false)
   const [showPatterns,setShowPatterns] = useState(false)
@@ -127,7 +128,10 @@ export default function App() {
           endpoint:aiEndpoint,docType,issuer:issuerType,scope,subject:subject.trim(),
           source,legalBases,notes,extractedFiles:''
         })
-        const validDiagrams=(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0)\n        setDiagrams(validDiagrams)\n        const diagramAppendix=validDiagrams.length?'\\n\\nPHỤ LỤC: SƠ ĐỒ MINH HỌA\\n'+validDiagrams.map(d=>'\\n'+d.title+'\\n'+d.nodes.map((n,i)=>n.label+(i<d.nodes.length-1?'  →  ':'')).join('')+(d.warning?'\\nLưu ý: '+d.warning:'')).join('\\n') : ''\n        setResult(withOfficialHeader(ai.document+diagramAppendix,docType,issuerType))
+        const validDiagrams=(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0)
+        setDiagrams(validDiagrams)
+        const diagramAppendix=validDiagrams.length?'\n\nPHỤ LỤC: SƠ ĐỒ MINH HỌA\n'+validDiagrams.map(d=>'\n'+d.title+'\n'+d.nodes.map((n,i)=>n.label+(i<d.nodes.length-1?'  →  ':'')).join('')+(d.warning?'\nLưu ý: '+d.warning:'')).join('\n') : ''
+        setResult(withOfficialHeader(ai.document+diagramAppendix,docType,issuerType))
         const alerts=[
           ai.analysis?('Phân tích: '+ai.analysis):'',
           ...(ai.missing_information||[]).map(x=>'Cần bổ sung: '+x),
@@ -137,7 +141,7 @@ export default function App() {
         setNotice('Đã nhận dự thảo từ mô hình AI. Đây chưa phải xác nhận pháp lý hoặc phê duyệt ban hành. '+alerts.join(' • '))
       }catch(error){
         setNotice('Không gọi được AI: '+(error instanceof Error?error.message:'Lỗi không xác định')+'. Hệ thống chuyển sang mẫu nghiệp vụ dự phòng; bản này không phải kết quả do AI tạo.')
-        setDiagrams([])\n        const structured=buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\\n\\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\\n'),notes)
+        setDiagrams([])\n        const structured=buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\n'),notes)
         setResult(withOfficialHeader(structured,docType,issuerType))
       }finally{setBusy(false)}
       return
