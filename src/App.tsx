@@ -56,8 +56,8 @@ export default function App() {
       const usable=extracted.filter(item=>item.text?.trim())
       const failed=extracted.filter(item=>!item.text?.trim()).map(item=>item.name)
       if(usable.length){
-        const combined=usable.map(item=>'===== TÀI LIỆU NGUỒN: '+item.name+' =====\\n'+item.text).join('\\n\\n')
-        setSource(prev=>[prev.trim(),combined].filter(Boolean).join('\\n\\n'))
+        const combined=usable.map(item=>'===== TÀI LIỆU NGUỒN: '+item.name+' =====\n'+item.text).join('\n\n')
+        setSource(prev=>[prev.trim(),combined].filter(Boolean).join('\n\n'))
         setFileName(prev=>[prev,usable.map(item=>item.name).join(', ')].filter(Boolean).join(', '))
       }
       setFileStatus((usable.length?'Đã đọc '+usable.length+' tệp và ghép nội dung vào hồ sơ đầu vào. ':'')+(failed.length?'Không trích xuất được: '+failed.join(', ')+'. Có thể là bản scan/ảnh; cần bản PDF có lớp chữ hoặc OCR.':'Hãy kiểm tra lại số hiệu, ngày tháng, bảng biểu và chữ ký trong từng văn bản gốc.'))
