@@ -57,9 +57,9 @@ export default function App() {
   }
   function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
-    const normalizedSubject=subject.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/[–—-]/g,' ').replace(/\\s+/g,' ').replace(/[.!:;]+$/,'')
+    const normalizedSubject=subject.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/[–—-]/g,' ').replace(/\s+/g,' ').replace(/[.!:;]+$/,'')
     const isOverlyBroadSchoolPlan=docType==='Kế hoạch' &&
-      /^(triển khai\\s+)?(kế hoạch\\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
+      /^(triển khai\s+)?(kế hoạch\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
       !source.trim()
     if(isOverlyBroadSchoolPlan){
       setResult('')
