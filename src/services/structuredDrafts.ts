@@ -76,7 +76,7 @@ function plan(title:string,scope:string,source:string,notes:string) {
 Triển khai ${title}
 
 I. CĂN CỨ PHÁP LÝ VÀ BỐI CẢNH
-${legalBasisBlock.length?legalBasisBlock.map(x=>'- '+x).join('\\n'):'[Chưa cung cấp căn cứ pháp lý cụ thể; cần bổ sung văn bản trực tiếp điều chỉnh nhiệm vụ trước khi trình ký.]'}
+${legalBasisBlock.length?legalBasisBlock.map(x=>'- '+x).join('\n'):'[Chưa cung cấp căn cứ pháp lý cụ thể; cần bổ sung văn bản trực tiếp điều chỉnh nhiệm vụ trước khi trình ký.]'}
 Các căn cứ do người soạn cung cấp phải được đối chiếu bản chính, cơ quan ban hành, ngày hiệu lực, văn bản sửa đổi/bổ sung và điều khoản áp dụng. Kế hoạch thuộc lĩnh vực ${domain}, áp dụng trong phạm vi ${scope}. Cơ sở thực tiễn gồm chức năng, nhiệm vụ của đơn vị, kế hoạch năm học/kế hoạch công tác và dữ liệu hiện trạng đã kiểm chứng.
 
 II. MỤC ĐÍCH, YÊU CẦU
@@ -178,7 +178,7 @@ Về việc ${title}
 [CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]
 
 Căn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};
-${legalBasisBlock.length?legalBasisBlock.map(x=>'Căn cứ '+x.replace(/^Căn cứ\\s*/i,'')+';').join('\\n'):'Căn cứ văn bản quy định/chỉ đạo trực tiếp có liên quan (chưa được người soạn cung cấp số hiệu; phải bổ sung và xác minh trước khi ký);'}
+${legalBasisBlock.length?legalBasisBlock.map(x=>'Căn cứ '+x.replace(/^Căn cứ\s*/i,'')+';').join('\n'):'Căn cứ văn bản quy định/chỉ đạo trực tiếp có liên quan (chưa được người soạn cung cấp số hiệu; phải bổ sung và xác minh trước khi ký);'}
 Căn cứ hồ sơ, tờ trình hoặc đề xuất của bộ phận tham mưu;
 Theo đề nghị của [đơn vị/cá nhân tham mưu],
 
