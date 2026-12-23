@@ -23,3 +23,6 @@
 .preview-table{width:max-content;min-width:900px;max-width:none;border-collapse:collapse;table-layout:auto;font-family:"Times New Roman",serif;font-size:12px;line-height:1.4}
 .preview-table th,.preview-table td{border:1px solid #64748b;padding:8px 10px;vertical-align:top;text-align:left;min-width:125px;max-width:320px;overflow-wrap:break-word;word-break:normal;white-space:normal}
 .preview-table th{background:#e9eef5;font-weight:700;text-align:center}
+
+.legal-confirm{display:flex!important;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid #e7d7b8;border-radius:7px;background:#fffaf0;color:#745a2e!important;line-height:1.6;cursor:pointer}
+.panel .legal-confirm input[type=checkbox]{width:15px;height:15px;flex:none;margin:1px 0 0;accent-color:#8a6a35}
