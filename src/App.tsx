@@ -21,14 +21,14 @@ const types: {name:DocType;desc:string}[] = [
 const initialText = ''
 
 function splitMarkdownTableRow(line:string):string[] {
-  return line.trim().replace(/^\\|/,'').replace(/\\|$/,'').split('|').map(cell=>cell.trim())
+  return line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(cell=>cell.trim())
 }
 function isMarkdownTableSeparator(line:string):boolean {
   const cells=splitMarkdownTableRow(line)
   return cells.length>=2 && cells.every(cell=>/^:?-{3,}:?$/.test(cell))
 }
 function renderDocumentPreview(text:string) {
-  const lines=text.replace(/^\\s+/, '').split('\\n')
+  const lines=text.replace(/^\s+/, '').split('\n')
   const output:any[]=[]
   for(let i=0;i<lines.length;){
     const line=lines[i]
@@ -49,8 +49,8 @@ function renderDocumentPreview(text:string) {
     }
     const trimmed=line.trim()
     if(!trimmed){output.push(<div className="preview-spacer" key={`space-${i}`}/>);i++;continue}
-    if(/^\\s*---+\\s*$/.test(trimmed)){output.push(<hr key={`hr-${i}`}/>);i++;continue}
-    const heading=/^(I{1,3}V?\\.|V?I{0,3}\\.|PHỤ LỤC|BẢNG MA TRẬN|NƠI NHẬN)/i.test(trimmed)
+    if(/^\s*---+\s*$/.test(trimmed)){output.push(<hr key={`hr-${i}`}/>);i++;continue}
+    const heading=/^(I{1,3}V?\.|V?I{0,3}\.|PHỤ LỤC|BẢNG MA TRẬN|NƠI NHẬN)/i.test(trimmed)
     output.push(heading?<h3 key={i}>{trimmed}</h3>:<p key={i}>{trimmed}</p>)
     i++
   }
@@ -119,7 +119,7 @@ export default function App() {
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     const normalizedSubject=subject.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/[–—-]/g,' ').replace(/\s+/g,' ').replace(/[.!:;]+$/,'')
     const isOverlyBroadSchoolPlan=docType==='Kế hoạch' &&
-      /^(triển khai\\s+)?(kế hoạch\\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
+      /^(triển khai\s+)?(kế hoạch\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
       !source.trim()
     // Không chặn người dùng chỉ vì mới có tên nhiệm vụ. Tạo bản tham mưu sơ bộ,
     // giữ rõ giả định và các dữ liệu phải xác nhận; tuyệt đối không tự điền số liệu/căn cứ.
@@ -188,7 +188,7 @@ export default function App() {
         const rows:string[][]=[]
         while(i<bodyLines.length&&bodyLines[i].includes('|')){
           const rawRow=bodyLines[i].trim()
-          const row=rawRow.replace(/^\\|/,'').replace(/\\|$/,'').split('|').map(x=>x.trim())
+          const row=rawRow.replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim())
           const isSeparator=row.every(cell=>/^:?-{3,}:?$/.test(cell))
           if(row.length>=2&&!isSeparator) rows.push(row)
           i++
