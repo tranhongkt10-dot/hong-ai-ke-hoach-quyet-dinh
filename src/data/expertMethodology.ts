@@ -24,6 +24,7 @@ export const EXPERT_METHOD = {
     'Chỉ tiêu có định nghĩa, số liệu nền, mục tiêu, nguồn kiểm chứng và thời điểm đo; nếu thiếu dữ liệu thì đánh dấu cần khảo sát.',
     'Hoạt động có logic đầu vào – thực hiện – đầu ra – kết quả; tránh hoạt động hình thức không tạo giá trị.',
     'Tiến độ phù hợp thời điểm ban hành; việc đã qua phải được đối chiếu minh chứng, không viết như nhiệm vụ tương lai.',
+    'Mọi kế hoạch năm học phải kết thúc bằng một bảng tiến độ riêng gồm đủ từng tháng từ tháng 8 đến tháng 7; mỗi tháng gắn với nhiệm vụ cụ thể trong phần giải pháp, đầu mối chủ trì/phối hợp và sản phẩm/minh chứng. Không gộp tháng 6 và tháng 7 thành một dòng.',
     'Phân công một đầu mối chịu trách nhiệm chính cho mỗi đầu việc; nhiệm vụ không vượt chức năng hoặc thẩm quyền.',
     'Kinh phí và nguồn lực có căn cứ, dự toán và phê duyệt; có phương án không phát sinh chi phí khi phù hợp.',
     'Có chỉ số theo dõi, tiêu chí nghiệm thu, rủi ro, phương án xử lý và chế độ báo cáo.'
