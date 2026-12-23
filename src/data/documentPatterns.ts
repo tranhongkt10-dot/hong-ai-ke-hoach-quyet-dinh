@@ -106,6 +106,17 @@ export const DOCUMENT_PATTERNS: DocumentPattern[] = [
   }
 ]
 
+  {
+    id: 'phuong-an-pccc-cnch-pc06',
+    name: 'Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở (Mẫu PC06)',
+    category: 'Phương án chuyên ngành PCCC và CNCH',
+    purpose: 'Lập mới hoặc rà soát, cập nhật phương án chữa cháy, cứu nạn, cứu hộ của cơ sở theo đúng mẫu bắt buộc và hiện trạng đã xác minh.',
+    structure: ['Giữ nguyên cấu trúc và các trường của Mẫu PC06 hiện hành', 'Thông tin cơ sở và người đứng đầu', 'Tính chất, đặc điểm nguy hiểm về cháy, nổ, độc, tai nạn, sự cố', 'Lực lượng, phương tiện, hệ thống, nguồn nước và chất chữa cháy', 'Sơ đồ hiện trạng theo khu vực/hạng mục, lối thoát nạn và đường tiếp cận', 'Số điện thoại cơ quan, đơn vị cần thông báo', 'Tình huống giả định theo yêu cầu biểu mẫu, gồm thời gian trong và ngoài giờ làm việc khi áp dụng', 'Dự kiến lực lượng, phương tiện, tổ chức thoát nạn, chữa cháy, cứu nạn, cứu hộ', 'Lưu ý an toàn đặc thù, kiểm tra và phê duyệt theo thẩm quyền'],
+    requiredChecks: ['Đối chiếu Điều 15 và đúng Mẫu PC06 kèm Nghị định 105/2025/NĐ-CP cùng văn bản sửa đổi hiện hành.', 'Không dùng bản cũ làm mẫu chuẩn; lập bảng đối chiếu và cập nhật toàn bộ nội dung thay đổi.', 'Không nhầm PC06 với kế hoạch tuyên truyền, huấn luyện, kiểm tra hoặc phương án nội bộ khác.', 'Không tự tạo sơ đồ, số liệu, nguồn nước, lối thoát, thiết bị, nhân lực hoặc số điện thoại; phải xác minh thực địa.', 'Không xuất trạng thái hoàn chỉnh/trình ký khi còn trường bắt buộc hoặc dữ liệu an toàn chưa xác nhận.'],
+    sampleBasis: 'Mẫu số PC06 ban hành kèm Nghị định 105/2025/NĐ-CP; kiểm tra tình trạng hiệu lực và văn bản sửa đổi tại ngày lập. Nghị định 347/2026/NĐ-CP thay thế PC01, PC11, PC12 và bổ sung PC24, không thay thế PC06.'
+  },
+]
+
 export const DOCUMENT_LEARNING_RULES = [
   'Mẫu do người dùng cung cấp là ví dụ về bố cục và cách trình bày, không mặc nhiên là căn cứ pháp lý đúng hoặc còn hiệu lực.',
   'Học cấu trúc và cách tổ chức nội dung; không sao chép số hiệu, ngày tháng, nhân sự, chữ ký, số liệu, địa điểm hoặc dữ kiện của mẫu sang văn bản mới.',
