@@ -118,12 +118,12 @@ export default function App() {
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     const normalizedSubject=subject.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/[–—-]/g,' ').replace(/\s+/g,' ').replace(/[.!:;]+$/,'')
     const isOverlyBroadSchoolPlan=docType==='Kế hoạch' &&
-      /^(triển khai\s+)?(kế hoạch\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
+      /^(triển khai\\s+)?(kế hoạch\\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
       !source.trim()
+    // Không chặn người dùng chỉ vì mới có tên nhiệm vụ. Tạo bản tham mưu sơ bộ,
+    // giữ rõ giả định và các dữ liệu phải xác nhận; tuyệt đối không tự điền số liệu/căn cứ.
     if(isOverlyBroadSchoolPlan){
-      setResult('')
-      setNotice('Chưa thể lập kế hoạch triển khai chỉ từ tên gọi chung. Vui lòng tải lên hoặc dán văn bản chỉ đạo, kế hoạch cấp trên hoặc cung cấp nội dung nhiệm vụ cụ thể. Trợ lý cần căn cứ vào mục tiêu, yêu cầu, chỉ tiêu, tiến độ và thẩm quyền để xây dựng đầu việc, người phụ trách, thời hạn, sản phẩm và minh chứng; không tạo kế hoạch chung chung khi chưa có dữ liệu nền.')
-      return
+      setNotice('Đang tạo khung tham mưu sơ bộ từ tên nhiệm vụ. Các mục tiêu, chỉ tiêu, căn cứ, thời hạn và phân công chưa có dữ liệu sẽ được đánh dấu để xác nhận; bạn có thể bổ sung văn bản chỉ đạo để hoàn thiện bản trình ký.')
     }
     // Nhận diện nghiệp vụ sau khi chuẩn hóa dấu câu/khoảng trắng để tránh rơi về mẫu dự phòng.
     const libraryInput = [subject, scope, source, notes].join(' ').normalize('NFC').replace(/[–—-]/g, ' ').replace(/\s+/g, ' ')
@@ -147,7 +147,9 @@ export default function App() {
     setBusy(true);setNotice('')
     const structured = buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\n'),notes)
     setResult(withOfficialHeader(structured,docType,issuerType));setBusy(false)
-    setNotice('Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
+    setNotice(isOverlyBroadSchoolPlan
+      ? 'Đã tạo khung kế hoạch tham mưu sơ bộ từ tên nhiệm vụ. Hãy bổ sung văn bản chỉ đạo, mục tiêu/chỉ tiêu, mốc thời gian và dữ liệu thực tế để hoàn thiện. Hệ thống không tự bịa căn cứ pháp lý, số liệu, người phụ trách hoặc thẩm quyền.'
+      : 'Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
     return
 
   }
