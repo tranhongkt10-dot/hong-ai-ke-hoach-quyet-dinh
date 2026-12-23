@@ -6,9 +6,134 @@ const bullets = (s:string) => s.trim() ? s.trim() : '[Chưa có tài liệu ngu�
 const closing = `\n\nNơi nhận:\n- [Cơ quan/bộ phận nhận văn bản theo thực tế];\n- Lưu: VT, [hồ sơ chuyên môn].\n\nTrường Xuân, ngày ...... tháng ...... năm ......\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN]\n(Ký, ghi rõ họ tên)`
 
 function plan(title:string,scope:string,source:string,notes:string) {
- return `KẾ HOẠCH\nTriển khai ${title}\n\nI. CĂN CỨ VÀ BỐI CẢNH\nKế hoạch được xây dựng trên cơ sở nhiệm vụ năm học, kế hoạch giáo dục nhà trường, văn bản chỉ đạo có liên quan và điều kiện thực tế của ${scope.toLowerCase()}. Văn bản nguồn được cung cấp cần được đối chiếu bản chính trước khi ban hành.\n\nII. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\n- Cụ thể hóa nhiệm vụ thành các hoạt động có mục tiêu, tiến độ, sản phẩm và trách nhiệm rõ ràng.\n- Bảo đảm việc triển khai thống nhất, thiết thực, phù hợp điều kiện thực tế và đối tượng thụ hưởng.\n- Tạo căn cứ theo dõi, kiểm tra, đánh giá kết quả và điều chỉnh khi cần thiết.\n2. Yêu cầu\n- Bám sát nội dung chỉ đạo; không mở rộng nhiệm vụ vượt thẩm quyền hoặc nguồn lực được giao.\n- Phân công rõ đầu mối chủ trì, phối hợp, thời hạn và minh chứng.\n- Số liệu, chỉ tiêu và kết quả phải có nguồn kiểm chứng; nội dung chưa có dữ liệu phải được xác nhận trước khi ký.\n\nIII. MỤC TIÊU, KẾT QUẢ CẦN ĐẠT\n- Hoàn thành các nhiệm vụ được giao theo đúng phạm vi và thời hạn đã được phê duyệt.\n- Mỗi nhiệm vụ có sản phẩm đầu ra, hồ sơ/minh chứng và người chịu trách nhiệm.\n- Kết quả định lượng được xác lập sau khi rà soát số liệu nền và được người có thẩm quyền phê duyệt; không tự đặt tỷ lệ hoặc số lượng.\n\nIV. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN\n1. Rà soát yêu cầu, đối tượng và điều kiện triển khai\n- Phân tích văn bản chỉ đạo, xác định yêu cầu bắt buộc, thời hạn, đối tượng và sản phẩm phải nộp.\n- Rà soát nhân lực, cơ sở vật chất, kinh phí, hồ sơ và các điều kiện liên quan.\n2. Tổ chức thực hiện nhiệm vụ\n- Cụ thể hóa từng yêu cầu thành đầu việc; lựa chọn cách thực hiện phù hợp với điều kiện của đơn vị.\n- Phối hợp các bộ phận liên quan; hướng dẫn thống nhất biểu mẫu, quy trình và cách lưu minh chứng.\n3. Theo dõi, kiểm tra và điều chỉnh\n- Kiểm tra tiến độ theo mốc; ghi nhận kết quả, khó khăn và nguyên nhân.\n- Báo cáo người đứng đầu để xử lý nội dung vượt thẩm quyền; điều chỉnh kế hoạch khi có chỉ đạo mới.\n\nV. TIẾN ĐỘ VÀ SẢN PHẨM\n1. Giai đoạn chuẩn bị: rà soát căn cứ, nguồn lực, đối tượng và phân công; sản phẩm: danh mục yêu cầu, lịch triển khai và phân công được duyệt.\n2. Giai đoạn thực hiện: triển khai các đầu việc theo văn bản nguồn và lịch được phê duyệt; sản phẩm: hồ sơ, kết quả và minh chứng tương ứng.\n3. Giai đoạn kiểm tra, tổng hợp: đối chiếu kết quả với mục tiêu; sản phẩm: biên bản/phiếu kiểm tra, báo cáo và đề xuất xử lý.\n4. Thời hạn cụ thể: ${missing(notes,'mốc thời gian hoặc hạn hoàn thành')}.\n\nVI. TỔ CHỨC THỰC HIỆN\n1. Người đứng đầu đơn vị: chỉ đạo, phê duyệt, bố trí điều kiện và kiểm tra việc thực hiện.\n2. Bộ phận/cá nhân chủ trì: tham mưu kế hoạch chi tiết, tổ chức đầu việc, theo dõi tiến độ và tổng hợp minh chứng.\n3. Bộ phận phối hợp: thực hiện phần việc được giao, cung cấp thông tin và phản hồi đúng hạn.\n4. Chế độ báo cáo: báo cáo theo mốc được người đứng đầu phê duyệt; vấn đề vượt thẩm quyền phải báo cáo kịp thời.\n\nVII. NGUỒN LỰC VÀ KINH PHÍ\nSử dụng nhân lực, cơ sở vật chất và kinh phí được giao; khoản chi phát sinh phải lập dự toán, được phê duyệt và thanh quyết toán đúng quy định. Không mặc nhiên xác lập khoản thu hoặc huy động đóng góp bắt buộc.\n\nVIII. TÀI LIỆU NGUỒN TÍCH HỢP\n${bullets(source)}\n\nYÊU CẦU XÁC NHẬN TRƯỚC KHI BAN HÀNH\n- Số, ngày và cơ quan ban hành văn bản chỉ đạo; thời hạn chính thức.\n- Người/bộ phận chủ trì, phối hợp và người ký.\n- Số liệu nền, chỉ tiêu, kinh phí và điều kiện thực hiện nếu văn bản có yêu cầu.\n- Căn cứ pháp lý chuyên ngành và tình trạng hiệu lực tại ngày ký.${closing}`
-}
+ const all = (title+' '+scope+' '+source+' '+notes).normalize('NFC').toLocaleLowerCase('vi')
+ const has=(re:RegExp)=>re.test(all)
+ const domain = has(/y tế|sức khỏe|phòng chống dịch|vệ sinh|tai nạn|sơ cứu/) ? 'y tế học đường và an toàn sức khỏe'
+  : has(/chuyên môn|dạy học|giáo dục|kiểm tra đánh giá|chất lượng giáo dục|sinh hoạt tổ/) ? 'chuyên môn và chất lượng giáo dục'
+  : has(/tập huấn|bồi dưỡng|chuyên đề|hội thảo/) ? 'tập huấn, bồi dưỡng và phát triển năng lực'
+  : has(/cơ sở vật chất|sửa chữa|xây dựng|phòng học|thiết bị/) ? 'cơ sở vật chất và thiết bị'
+  : has(/thi đua|khen thưởng|phong trào/) ? 'thi đua và phong trào'
+  : has(/đội thiếu niên|sao nhi đồng|hoạt động đội|ngoại khóa|trải nghiệm/) ? 'hoạt động Đội và trải nghiệm'
+  : has(/tuyển sinh|phổ cập/) ? 'tuyển sinh và phổ cập giáo dục'
+  : has(/thư viện|văn hóa đọc|giới thiệu sách|mượn.*trả/) ? 'thư viện và phát triển văn hóa đọc'
+  : 'nhiệm vụ/hoạt động được giao'
+ const specific = has(/y tế|sức khỏe|phòng chống dịch|vệ sinh|tai nạn|sơ cứu/) ? [
+ 'Rà soát nguy cơ và điều kiện thực tế: đối tượng, địa điểm, thời điểm, nhân lực, trang thiết bị, vật tư và đầu mối phối hợp; xác định tình huống cần báo cáo hoặc chuyển tuyến.',
+ 'Xây dựng quy trình truyền thông, phòng ngừa, tiếp nhận thông tin và xử lý tình huống; không thực hiện thao tác chuyên môn vượt năng lực hoặc thẩm quyền.',
+ 'Tổ chức truyền thông/hướng dẫn phù hợp lứa tuổi; theo dõi sự tham gia và phản hồi; bảo đảm bảo mật thông tin cá nhân.',
+ 'Kiểm tra điều kiện an toàn, vật tư và hồ sơ theo dõi; ghi nhận sự cố và báo cáo đúng quy trình.'
+ ] : has(/chuyên môn|dạy học|giáo dục|kiểm tra đánh giá|chất lượng giáo dục|sinh hoạt tổ/) ? [
+ 'Phân tích mục tiêu giáo dục, đối tượng học sinh, yêu cầu cần đạt và kế hoạch giáo dục hiện hành; rà soát dữ liệu chất lượng ban đầu.',
+ 'Lựa chọn nội dung, phương pháp, học liệu và hình thức tổ chức phù hợp từng khối/lớp; bảo đảm phân hóa và hỗ trợ học sinh cần giúp đỡ.',
+ 'Tổ chức sinh hoạt chuyên môn/dự giờ/nghiên cứu bài học hoặc kiểm tra đánh giá theo kế hoạch được duyệt; sử dụng tiêu chí và công cụ thống nhất.',
+ 'Phân tích kết quả, phản hồi chuyên môn, xác định biện pháp cải tiến và theo dõi tác động.'
+ ] : has(/tập huấn|bồi dưỡng|chuyên đề|hội thảo/) ? [
+ 'Khảo sát nhu cầu và năng lực đầu vào; xác định đối tượng, chuẩn đầu ra, nội dung ưu tiên và hình thức bồi dưỡng.',
+ 'Lựa chọn báo cáo viên có năng lực phù hợp; chuẩn bị tài liệu, thiết bị, địa điểm, kinh phí và phương án dự phòng.',
+ 'Tổ chức theo chương trình; quản lý danh sách, thời lượng, tương tác, thực hành và sản phẩm sau tập huấn.',
+ 'Đánh giá mức độ đạt mục tiêu qua bài thực hành/sản phẩm/phản hồi; theo dõi việc vận dụng sau bồi dưỡng.'
+ ] : has(/cơ sở vật chất|sửa chữa|xây dựng|phòng học|thiết bị/) ? [
+ 'Khảo sát hiện trạng từng hạng mục/thiết bị; xác định vị trí, mức độ hư hỏng, nguy cơ mất an toàn và nhu cầu sử dụng.',
+ 'Phân loại việc bảo trì thường xuyên, sửa chữa, mua sắm hoặc đầu tư; lập hồ sơ kỹ thuật, dự toán và đề xuất theo thẩm quyền.',
+ 'Tổ chức thực hiện sau khi được phê duyệt; giám sát chất lượng, an toàn, tiến độ và nghiệm thu theo quy định.',
+ 'Cập nhật hồ sơ tài sản, bàn giao sử dụng, kế hoạch bảo trì và xử lý tồn tại.'
+ ] : has(/thi đua|khen thưởng|phong trào/) ? [
+ 'Xác định mục tiêu, đối tượng, tiêu chí và phạm vi phong trào; bảo đảm tiêu chí rõ ràng, công khai, đo lường được và phù hợp quy định.',
+ 'Phổ biến nội dung, cách thức đăng ký, minh chứng, thời hạn và đầu mối tiếp nhận.',
+ 'Theo dõi tiến độ, hỗ trợ đơn vị/cá nhân tham gia; kiểm tra tính xác thực và tránh thành tích hình thức.',
+ 'Tổng hợp kết quả, tổ chức đánh giá/xét chọn đúng quy trình, công khai và lưu hồ sơ.'
+ ] : has(/đội thiếu niên|sao nhi đồng|hoạt động đội|ngoại khóa|trải nghiệm/) ? [
+ 'Xác định mục tiêu giáo dục, độ tuổi, số lượng tham gia, địa điểm, thời lượng và yêu cầu an toàn.',
+ 'Thiết kế hoạt động trải nghiệm phù hợp; chuẩn bị nhân sự giám sát, phương tiện, vật tư, phương án thời tiết và tình huống khẩn cấp.',
+ 'Thông tin đến cha mẹ học sinh và các bên liên quan theo quy định; thực hiện yêu cầu đồng thuận/cho phép khi cần.',
+ 'Tổ chức, điểm danh, giám sát, đánh giá sản phẩm và rút kinh nghiệm; lưu hồ sơ, hình ảnh phù hợp quy định bảo vệ trẻ em.'
+ ] : has(/tuyển sinh|phổ cập/) ? [
+ 'Rà soát chỉ tiêu, địa bàn, độ tuổi, dữ liệu dân cư/học sinh và văn bản hướng dẫn tuyển sinh/phổ cập hiện hành.',
+ 'Công khai điều kiện, hồ sơ, thời gian, địa điểm, quy trình tiếp nhận và đầu mối hỗ trợ.',
+ 'Tiếp nhận, kiểm tra, đối chiếu hồ sơ; bảo đảm công bằng, minh bạch, bảo mật dữ liệu cá nhân và xử lý trường hợp đặc thù đúng quy định.',
+ 'Tổng hợp số liệu, đối chiếu dữ liệu, báo cáo kết quả và lưu hồ sơ.'
+ ] : has(/thư viện|văn hóa đọc|giới thiệu sách|mượn.*trả/) ? [
+ 'Khảo sát tài nguyên thông tin, nhu cầu bạn đọc, không gian, nhân lực và lịch phục vụ; kiểm kê và đối chiếu hồ sơ.',
+ 'Tổ chức nghiệp vụ tài nguyên, phục vụ bạn đọc, luân chuyển tài liệu, hoạt động đọc và truyền thông theo điều kiện thực tế.',
+ 'Theo dõi lượt phục vụ, mượn–trả, hoạt động, sản phẩm và phản hồi; bảo quản tài liệu và cập nhật minh chứng.',
+ 'Tự đánh giá, xác định điểm cần cải tiến và đề xuất nguồn lực theo tiêu chuẩn hiện hành.'
+ ] : [
+ 'Phân tích văn bản giao nhiệm vụ và bối cảnh; xác định đối tượng, phạm vi, yêu cầu bắt buộc, thời hạn và sản phẩm đầu ra.',
+ 'Khảo sát hiện trạng, dữ liệu nền, nhân lực, cơ sở vật chất, kinh phí, rủi ro và các bên liên quan.',
+ 'Thiết kế nhóm hoạt động theo trình tự chuẩn bị – triển khai – theo dõi – đánh giá; mỗi hoạt động có đầu mối, phối hợp, thời hạn và minh chứng.',
+ 'Tổ chức kiểm tra tiến độ, xử lý vướng mắc, đánh giá kết quả và đề xuất điều chỉnh.'
+ ]
+ const sourceBlock=bullets(source)
+ return \`KẾ HOẠCH
+Triển khai \${title}
 
+I. CĂN CỨ VÀ BỐI CẢNH
+Kế hoạch thuộc lĩnh vực \${domain}, áp dụng trong phạm vi \${scope}. Căn cứ xây dựng gồm chức năng, nhiệm vụ của đơn vị; kế hoạch năm học/kế hoạch công tác; văn bản chỉ đạo và quy định chuyên ngành có liên quan. Chỉ ghi số hiệu, ngày ban hành và điều khoản sau khi đối chiếu bản chính, hiệu lực và thẩm quyền.
+
+II. MỤC ĐÍCH, YÊU CẦU
+1. Mục đích
+- Cụ thể hóa \${title} thành các hoạt động có mục tiêu, sản phẩm, thời hạn và trách nhiệm rõ ràng.
+- Bảo đảm nhiệm vụ phù hợp đối tượng, điều kiện thực tế và yêu cầu chuyên môn của lĩnh vực \${domain}.
+- Tạo căn cứ theo dõi, kiểm tra, đánh giá và cải tiến.
+2. Yêu cầu
+- Bám sát văn bản chỉ đạo; không tự mở rộng nhiệm vụ hoặc vượt thẩm quyền.
+- Mỗi đầu việc xác định người/bộ phận chủ trì, phối hợp, thời hạn, nguồn lực, sản phẩm và minh chứng.
+- Chỉ tiêu phải có số liệu nền hoặc căn cứ; không tự đặt số lượng, tỷ lệ, kinh phí.
+
+III. ĐÁNH GIÁ HIỆN TRẠNG VÀ ĐIỀU KIỆN
+1. Hiện trạng: \${missing(sourceBlock,'số liệu/hiện trạng cụ thể từ hồ sơ hoặc khảo sát')}.
+2. Đối tượng, phạm vi: \${scope}; cần xác định quy mô, nhóm thụ hưởng và địa bàn thực hiện.
+3. Nguồn lực: rà soát nhân sự, thời gian, cơ sở vật chất, trang thiết bị, kinh phí và khả năng phối hợp.
+4. Rủi ro: xác định nguy cơ chậm tiến độ, thiếu nguồn lực, an toàn, dữ liệu và thay đổi văn bản; có biện pháp ứng phó tương ứng.
+
+IV. MỤC TIÊU VÀ KẾT QUẢ CẦN ĐẠT
+- Kết quả 1: hoàn thành các yêu cầu bắt buộc của văn bản chỉ đạo trong thời hạn đã xác nhận.
+- Kết quả 2: mỗi hoạt động có sản phẩm đầu ra và hồ sơ minh chứng kiểm tra được.
+- Kết quả 3: bảo đảm đối tượng thụ hưởng được tiếp cận/được phục vụ theo phạm vi kế hoạch.
+- Kết quả 4: có báo cáo đánh giá, nêu rõ mức độ hoàn thành, hạn chế, nguyên nhân và giải pháp.
+- Chỉ tiêu định lượng: chốt sau khảo sát số liệu nền và phê duyệt; không tự tạo số.
+
+V. NỘI DUNG, GIẢI PHÁP CHUYÊN MÔN
+\${specific.map((x,i)=>\`\${i+1}. \${x}\`).join('\\n')}
+5. Quản lý hồ sơ và dữ liệu: lập danh mục hồ sơ, biểu mẫu, nguồn dữ liệu, người cập nhật và thời hạn lưu; bảo đảm chính xác, bảo mật và truy xuất được.
+6. Phối hợp: thống nhất đầu mối, quy trình trao đổi, thời hạn phản hồi và cách xử lý nội dung phát sinh.
+
+VI. TIẾN ĐỘ VÀ SẢN PHẨM
+1. Chuẩn bị: rà soát căn cứ, khảo sát hiện trạng, xác định đối tượng, nguồn lực và phân công. Sản phẩm: báo cáo rà soát, danh mục yêu cầu, lịch và phân công.
+2. Triển khai: thực hiện các hoạt động chuyên môn nêu tại Mục V. Sản phẩm: hồ sơ triển khai, kết quả, dữ liệu và minh chứng.
+3. Kiểm tra giữa kỳ: đối chiếu tiến độ, chất lượng, nguồn lực và rủi ro. Sản phẩm: phiếu kiểm tra, biên bản và phương án điều chỉnh.
+4. Tổng kết: đánh giá kết quả theo mục tiêu, xác định tồn tại và kiến nghị. Sản phẩm: báo cáo tổng kết và hồ sơ lưu.
+5. Mốc thời gian cụ thể: \${missing(notes,'thời hạn/giai đoạn triển khai; cần xác nhận nếu chưa có')}
+
+VII. PHÂN CÔNG TỔ CHỨC THỰC HIỆN
+1. Người đứng đầu đơn vị: chỉ đạo, phê duyệt, bố trí điều kiện, kiểm tra và quyết định vấn đề vượt thẩm quyền bộ phận tham mưu.
+2. Bộ phận/cá nhân chủ trì: xây dựng lịch chi tiết, tổ chức nhiệm vụ, theo dõi tiến độ, quản lý hồ sơ và báo cáo.
+3. Bộ phận phối hợp: thực hiện phần việc được giao, cung cấp dữ liệu và minh chứng đúng hạn.
+4. Đầu mối theo dõi: tổng hợp tiến độ, cảnh báo chậm hạn, đề xuất điều chỉnh; tên người cụ thể bổ sung theo quyết định phân công.
+
+VIII. NGUỒN LỰC, KINH PHÍ VÀ KIỂM SOÁT RỦI RO
+Sử dụng nguồn lực được giao; khoản chi phát sinh phải có căn cứ, dự toán và phê duyệt. Không tự đặt kinh phí hoặc huy động đóng góp bắt buộc. Rủi ro về tiến độ, nhân lực, an toàn, dữ liệu và thay đổi chính sách phải được ghi nhận, báo cáo người có thẩm quyền và xử lý theo quy trình.
+
+IX. KIỂM TRA, ĐÁNH GIÁ VÀ BÁO CÁO
+- Theo dõi tiến độ theo mốc; đối chiếu sản phẩm với mục tiêu và tiêu chí đã duyệt.
+- Số liệu phải ghi nguồn, đơn vị tính, thời điểm chốt và người tổng hợp.
+- Báo cáo định kỳ/đột xuất theo yêu cầu; nội dung chưa hoàn thành phải nêu nguyên nhân, biện pháp và hạn khắc phục.
+- Lưu hồ sơ theo danh mục minh chứng; bảo đảm khả năng kiểm tra, truy xuất.
+
+X. TỔ CHỨC THỰC HIỆN
+Các bộ phận, cá nhân thực hiện theo phân công được phê duyệt. Khi có thay đổi về văn bản chỉ đạo, đối tượng, nguồn lực hoặc tiến độ, đầu mối tham mưu báo cáo người đứng đầu xem xét điều chỉnh. Kế hoạch triển khai sau khi được người có thẩm quyền phê duyệt.
+
+TÀI LIỆU NGUỒN TÍCH HỢP
+\${sourceBlock}
+
+THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
+- Văn bản chỉ đạo/căn cứ chuyên ngành: số, ngày, cơ quan ban hành, điều khoản áp dụng và tình trạng hiệu lực.
+- Hiện trạng, số liệu nền, đối tượng, phạm vi và chỉ tiêu được duyệt.
+- Người chủ trì, phối hợp, người ký, thời hạn và chế độ báo cáo.
+- Kinh phí, nguồn lực và thẩm quyền phê duyệt.
+- Phụ lục tiến độ/phân công/biểu mẫu theo yêu cầu riêng của nhiệm vụ.
+\${closing}\`
+}
 function decision(title:string,scope:string,source:string,notes:string) {
  return `QUYẾT ĐỊNH\nVề việc ${title}\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN BAN HÀNH]\n\nCăn cứ chức năng, nhiệm vụ và quyền hạn của ${scope.toLowerCase()};\nCăn cứ văn bản quy định/ chỉ đạo có liên quan (ghi đúng số, ngày, cơ quan ban hành sau khi xác minh);\nCăn cứ yêu cầu thực tế và hồ sơ tham mưu;\nTheo đề nghị của [đơn vị/cá nhân tham mưu],\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Nội dung quyết định\nQuyết định ${title.toLowerCase()}. Đối tượng, phạm vi, thành phần hoặc nội dung cụ thể được xác định theo hồ sơ kèm theo và thẩm quyền của người ký: ${missing(notes,'đối tượng/thành phần/phạm vi và thời điểm áp dụng')}.\n\nĐiều 2. Nhiệm vụ và trách nhiệm\nCác tổ chức, cá nhân có tên hoặc được giao nhiệm vụ tại Điều 1 có trách nhiệm thực hiện đúng chức năng, nhiệm vụ; phối hợp với bộ phận liên quan; quản lý hồ sơ và báo cáo kết quả theo yêu cầu.\n\nĐiều 3. Hiệu lực và tổ chức thi hành\nQuyết định này có hiệu lực kể từ ngày [xác định theo thẩm quyền và ý chí ban hành]. [Các bộ phận/cá nhân liên quan] chịu trách nhiệm thi hành Quyết định này.\n\nHỒ SƠ THAM MƯU/NGUỒN ĐẦU VÀO\n${bullets(source)}\n\nKiểm tra bắt buộc: thẩm quyền ký; căn cứ pháp lý; danh sách/phụ lục; kinh phí; thời hạn hoạt động; điều khoản hiệu lực. Không phát hành nếu chưa xác định được thẩm quyền hoặc nội dung quyết định.${closing}`
 }
