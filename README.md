@@ -25,6 +25,16 @@ Vào **Settings → Pages**, chọn **GitHub Actions** làm nguồn triển khai
 - Thay đổi bất kỳ dữ liệu đầu vào nào đều hủy xác nhận rà soát pháp lý trước đó.
 - Chỉ được xác nhận đã rà soát sau khi người soạn tự đối chiếu văn bản gốc, hiệu lực, sửa đổi/thay thế, điều khoản và thẩm quyền. Ô xác nhận không phải chứng nhận pháp lý của hệ thống.
 
+## Huấn luyện chuyên sâu theo loại văn bản
+
+HỒNG AI có quy trình nghiệp vụ tách riêng cho ba sản phẩm trọng tâm:
+
+- **Quyết định:** phân loại quyết định (thành lập/kiện toàn, ban hành kèm văn bản, phê duyệt, công nhận, giao nhiệm vụ, điều chỉnh/thay thế/bãi bỏ); kiểm tra chủ thể và điều khoản trao thẩm quyền; hồ sơ đề xuất; nội dung từng điều; phụ lục, hiệu lực và trách nhiệm thi hành.
+- **Kế hoạch:** phân tích yêu cầu nguồn và hiện trạng; thiết kế mục tiêu/chỉ tiêu có công thức, dữ liệu nền, nguồn xác minh; lựa chọn giải pháp; ma trận chủ trì/phối hợp, tiến độ, nguồn lực, sản phẩm, tiêu chí nghiệm thu, minh chứng, giám sát và quản trị rủi ro. Kế hoạch năm học có bảng 12 tháng riêng từ tháng 8 đến tháng 7.
+- **Phương án:** phân tích vấn đề/tình huống, kịch bản và điều kiện kích hoạt; cơ cấu chỉ huy/điều phối; trình tự theo bước; phối hợp; nguồn lực; rủi ro và phương án dự phòng; tiêu chí kết thúc, đánh giá và lưu hồ sơ. Sơ đồ chỉ được tạo chủ động cho phương án hoặc khi người dùng yêu cầu rõ.
+
+Khi không kết nối được mô hình AI, ứng dụng dùng khung dự phòng có sẵn. Sơ đồ phương án dự phòng là sơ đồ quy trình khái niệm, phải hiệu chỉnh theo tình huống và dữ liệu thực tế; không phải sơ đồ khảo sát hiện trường. Bộ kiểm tra chất lượng tự động cảnh báo các thành phần còn thiếu nhưng không thể thay người có chuyên môn xác minh dữ liệu, pháp lý và thẩm quyền.
+
 ## Kết nối mô hình AI (tùy chọn)
 
 Giao diện GitHub Pages không lưu khóa API. Dịch vụ trung gian nằm trong thư mục `worker/` và tương thích API dạng OpenAI Chat Completions.
