@@ -81,7 +81,7 @@ function renderDocumentPreview(text:string) {
   return <>{output}</>
 }
 function withOfficialHeader(draft:string,kind:DocType,issuerType:'UBND cấp xã'|'Nhà trường'):string {
-  const symbols:Record<DocType,string>={'Kế hoạch':'KH','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
+  const symbols:Record<DocType,string>={'Kế hoạch':'KH','Phương án':'PA','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
   const isSchool=issuerType==='Nhà trường'
   const issuerLine=isSchool?'TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH':''
   const code=isSchool?'THLĐC':'UBND'
