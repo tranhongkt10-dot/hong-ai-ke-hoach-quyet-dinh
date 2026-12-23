@@ -19,16 +19,20 @@ const types: {name:DocType;desc:string}[] = [
   {name:'Phân công nhiệm vụ',desc:'Giao việc, người phụ trách và thời hạn'},
 ]
 const initialText = ''
-function withOfficialHeader(draft:string,kind:DocType):string {
+function withOfficialHeader(draft:string,kind:DocType,issuerType:'UBND cấp xã'|'Nhà trường'):string {
   const symbols:Record<DocType,string>={'Kế hoạch':'KH','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
-  return `UBND XÃ TRƯỜNG XUÂN\tCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH\tĐộc lập - Tự do - Hạnh phúc
-Số: ……/${symbols[kind]}-THLĐC\tTrường Xuân, ngày ...... tháng ...... năm ......
+  const isSchool=issuerType==='Nhà trường'
+  const issuerLine=isSchool?'TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH':''
+  const code=isSchool?'THLĐC':'UBND'
+  return `${isSchool?'UBND XÃ TRƯỜNG XUÂN':'ỦY BAN NHÂN DÂN XÃ TRƯỜNG XUÂN'}\tCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+${issuerLine}\tĐộc lập - Tự do - Hạnh phúc
+Số: ……/${symbols[kind]}-${code}\tTrường Xuân, ngày ...... tháng ...... năm ......
 
 ${draft}`
 }
 export default function App() {
   const [docType,setDocType] = useState<DocType>('Kế hoạch')
+  const [issuerType,setIssuerType] = useState<'UBND cấp xã'|'Nhà trường'>('Nhà trường')
   const [scope,setScope] = useState('Nhà trường')
   const [subject,setSubject] = useState('')
   const [source,setSource] = useState(initialText)
@@ -63,7 +67,7 @@ export default function App() {
       !source.trim()
     if(isOverlyBroadSchoolPlan){
       setResult('')
-      setNotice('Chưa thể lập kế hoạch triển khai chỉ từ tên “kế hoạch nhà trường”. Vui lòng tải lên hoặc dán toàn văn Kế hoạch giáo dục/Kế hoạch năm học của nhà trường. Trợ lý sẽ đọc mục tiêu, nhiệm vụ, chỉ tiêu, tiến độ và phân công trong văn bản gốc, sau đó xây dựng kế hoạch triển khai có đầu việc, người phụ trách, thời hạn, sản phẩm và minh chứng. Không tạo bản kế hoạch chung chung khi chưa có tài liệu nền.')
+      setNotice('Chưa thể lập kế hoạch triển khai chỉ từ tên gọi chung. Vui lòng tải lên hoặc dán văn bản chỉ đạo, kế hoạch cấp trên hoặc cung cấp nội dung nhiệm vụ cụ thể. Trợ lý cần căn cứ vào mục tiêu, yêu cầu, chỉ tiêu, tiến độ và thẩm quyền để xây dựng đầu việc, người phụ trách, thời hạn, sản phẩm và minh chứng; không tạo kế hoạch chung chung khi chưa có dữ liệu nền.')
       return
     }
     // Nhận diện nghiệp vụ sau khi chuẩn hóa dấu câu/khoảng trắng để tránh rơi về mẫu dự phòng.
@@ -72,7 +76,7 @@ export default function App() {
     if(docType === 'Kế hoạch' && collaboratorSignal){
       setBusy(true);setNotice('')
       const draft=buildLibraryCollaboratorPlan(subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý người soạn cung cấp để đối chiếu:\n'),notes)
-      setResult(withOfficialHeader(draft,docType));setBusy(false)
+      setResult(withOfficialHeader(draft,docType,issuerType));setBusy(false)
       setNotice('Đã tạo kế hoạch chuyên sâu cho Đội cộng tác viên thư viện: có tiêu chuẩn, nhiệm vụ học sinh, người giám sát, tiến độ tháng, phụ lục phân công và phiếu theo dõi. Cần cập nhật danh sách, lịch và căn cứ thực tế trước khi trình ký.')
       return
     }
@@ -81,13 +85,13 @@ export default function App() {
     if(isLibraryPlan){
       setBusy(true);setNotice('')
       const draft=buildLibraryPlanDraft(subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý người soạn cung cấp để đối chiếu:\n'),notes)
-      setResult(withOfficialHeader(draft,docType));setBusy(false)
+      setResult(withOfficialHeader(draft,docType,issuerType));setBusy(false)
       setNotice('Đã tạo bản tham mưu chuyên sâu theo lĩnh vực thư viện – thiết bị, có căn cứ định hướng, nhiệm vụ, tiến độ tháng và phụ lục. Cần xác minh văn bản địa phương và số liệu thực tế trước khi trình ký.')
       return
     }
     setBusy(true);setNotice('')
     const structured = buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\n'),notes)
-    setResult(withOfficialHeader(structured,docType));setBusy(false)
+    setResult(withOfficialHeader(structured,docType,issuerType));setBusy(false)
     setNotice('Đã tạo dự thảo theo cấu trúc nghiệp vụ riêng của loại văn bản. Các dữ kiện thực tế, thẩm quyền, căn cứ và thông tin trong ngoặc vuông phải được xác nhận trước khi ban hành.')
     return
 
@@ -103,10 +107,11 @@ export default function App() {
     const lines=result.replace(/^\s+/, '').split('\n').slice(4)
     const bodyLines=lines.slice(2).filter(line=>!(/^(Trường Xuân|\[ĐỊA DANH\]), ngày/i.test(line.trim())))
     const noBorder={top:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},bottom:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},left:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},right:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideHorizontal:{style:BorderStyle.NONE,size:0,color:'FFFFFF'},insideVertical:{style:BorderStyle.NONE,size:0,color:'FFFFFF'}}
+    const issuerLines=issuerType==='Nhà trường'?['UBND XÃ TRƯỜNG XUÂN','TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH']:['ỦY BAN NHÂN DÂN','XÃ TRƯỜNG XUÂN']
     const header=new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[4500,4500],borders:noBorder,rows:[new TableRow({children:[
       new TableCell({width:{size:4500,type:WidthType.DXA},children:[
-        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('UBND XÃ TRƯỜNG XUÂN',true,12)]}),
-        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH',true,12)]}),
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run(issuerLines[0],true,12)]}),
+        new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run(issuerLines[1],true,12)]}),
         new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,after:0},children:[run('____________',false,11)]})
       ]}),
       new TableCell({width:{size:4500,type:WidthType.DXA},children:[
@@ -166,7 +171,7 @@ export default function App() {
     <main className="main">
       <header className="topbar"><button className="icon-btn hamburger" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Trang chủ <span>/</span> <b>Soạn thảo văn bản</b></div><div className="top-tag"><span/> BẢN DÙNG THỬ</div></header>
       <div className="content">
-        <section className="welcome"><div><div className="eyebrow">TRỢ LÝ HÀNH CHÍNH GIÁO DỤC</div><h1>Biến văn bản chỉ đạo<br/><em>thành kế hoạch hành động.</em></h1><p>Tạo dự thảo kế hoạch, quyết định và văn bản nhà trường theo cấu trúc rõ ràng, có kiểm soát căn cứ và thông tin.</p></div><div className="welcome-art"><div className="art-ring"><FileText size={52}/><Sparkles className="spark" size={23}/></div><span>CHÍNH XÁC · MẠCH LẠC · DỄ KIỂM TRA</span></div></section>
+        <section className="welcome"><div><div className="eyebrow">TRỢ LÝ HÀNH CHÍNH GIÁO DỤC</div><h1>Biến văn bản chỉ đạo<br/><em>thành kế hoạch hành động.</em></h1><p>Hỗ trợ tham mưu, lập kế hoạch và soạn thảo văn bản cho UBND cấp xã và nhà trường; kiểm soát căn cứ, thẩm quyền, tiến độ và trách nhiệm thực hiện.</p></div><div className="welcome-art"><div className="art-ring"><FileText size={52}/><Sparkles className="spark" size={23}/></div><span>CHÍNH XÁC · MẠCH LẠC · DỄ KIỂM TRA</span></div></section>
         {showPatterns&&<section className="panel" style={{marginBottom:24}}>
           <div className="panel-title"><div><span className="step">MẪU</span><h2>Kho cấu trúc văn bản đã nạp</h2></div><span className="draft-state"><span/> {DOCUMENT_PATTERNS.length} cấu trúc</span></div>
           <p>Trợ lý sử dụng các mẫu này để nhận diện bố cục và tiêu chí chất lượng. Đây là kho tri thức cấu trúc, không phải dữ liệu huấn luyện mô hình AI.</p>
@@ -181,7 +186,8 @@ export default function App() {
         <div className="type-grid">{types.map(t=><button key={t.name} onClick={()=>setDocType(t.name)} className={'type-card '+(docType===t.name?'selected':'')}><div className="type-icon"><FileText size={19}/></div><div><b>{t.name}</b><small>{t.desc}</small></div>{docType===t.name&&<CheckCircle2 className="selected-check" size={18}/>}</button>)}</div>
         <div className="workspace">
           <section className="panel input-panel"><div className="panel-title"><div><span className="step">02</span><h2>Thông tin đầu vào</h2></div><span className="required">* Bắt buộc</span></div>
-            <label>Phạm vi áp dụng</label><div className="select-wrap"><select value={scope} onChange={e=>setScope(e.target.value)}><option>Nhà trường</option><option>Cá nhân</option><option>Tổ chuyên môn</option><option>Thư viện – thiết bị</option><option>Công tác y tế trường học</option></select><ChevronDown size={16}/></div>
+            <label>Cơ quan ban hành / môi trường công tác</label><div className="select-wrap"><select value={issuerType} onChange={e=>{setIssuerType(e.target.value as 'UBND cấp xã'|'Nhà trường');setResult('')}}><option value="Nhà trường">Trường Tiểu học Lê Đình Chinh</option><option value="UBND cấp xã">UBND xã Trường Xuân</option></select><ChevronDown size={16}/></div>
+            <label>Phạm vi / bộ phận thực hiện</label><div className="select-wrap"><select value={scope} onChange={e=>setScope(e.target.value)}><option>Nhà trường</option><option>Toàn xã</option><option>Các thôn</option><option>Các bộ phận chuyên môn UBND xã</option><option>Cá nhân</option><option>Tổ chuyên môn</option><option>Thư viện – thiết bị</option><option>Công tác y tế trường học</option></select><ChevronDown size={16}/></div>
             <label>Tên nội dung / nhiệm vụ <i>*</i></label><input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Ví dụ: Tổ chức các hoạt động hưởng ứng Ngày Sách..." />
             <div className="label-row"><label>Văn bản chỉ đạo / nội dung nguồn</label><small>{wordCount} từ</small></div>
             <textarea value={source} onChange={e=>setSource(e.target.value)} rows={8} placeholder="Dán nội dung công văn, kế hoạch hoặc hướng dẫn của cấp trên vào đây..."/>
@@ -204,7 +210,7 @@ export default function App() {
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
             {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!quality.ready} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Hoàn thiện các trường còn thiếu trước khi xuất Word'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Word đang khóa – cần hoàn thiện'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
-            <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành: UBND XÃ TRƯỜNG XUÂN / TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5.</div>
+            <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành thay đổi theo lựa chọn UBND cấp xã hoặc nhà trường; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5. Số, ký hiệu và thẩm quyền ký vẫn phải được kiểm tra theo loại văn bản.</div>
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra.</p></div></div>
           </section>
         </div>
