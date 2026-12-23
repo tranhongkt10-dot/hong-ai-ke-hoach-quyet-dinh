@@ -17,10 +17,11 @@ const types: {name:DocType;desc:string}[] = [
   {name:'Phân công nhiệm vụ',desc:'Giao việc, người phụ trách và thời hạn'},
 ]
 const initialText = ''
-function withOfficialHeader(draft:string):string {
+function withOfficialHeader(draft:string,kind:DocType):string {
+  const symbols:Record<DocType,string>={'Kế hoạch':'KH','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
   return `UBND XÃ TRƯỜNG XUÂN\\tCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
 TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH\\tĐộc lập - Tự do - Hạnh phúc
-Số: ....../KH-THLĐC\\tTrường Xuân, ngày ...... tháng ...... năm ......
+Số: ……/${symbols[kind]}-THLĐC\\tTrường Xuân, ngày ...... tháng ...... năm ......
 
 ${draft}`
 }
