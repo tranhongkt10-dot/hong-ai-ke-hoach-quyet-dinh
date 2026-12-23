@@ -152,10 +152,10 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
       ['xác định đúng loại hồ sơ và Mẫu PC06',/mẫu\s*(?:số\s*)?pc06/i],
       ['thông tin nhận diện cơ sở, người đứng đầu và liên hệ',/tên cơ sở|người đứng đầu cơ sở|địa chỉ|số điện thoại/i],
       ['đặc điểm nguy hiểm về cháy, nổ, độc và công năng',/nguy hiểm.*cháy|cháy, nổ, độc|chất cháy|công năng/i],
-      ['thống kê lực lượng, phương tiện và hệ thống tại chỗ',/lực lượng.*tại chỗ|phương tiện.*chữa cháy|thiết bị báo cháy/i],
+      ['thống kê lực lượng, phương tiện và hệ thống tại chỗ',/lực lượng.*(?:tại chỗ|tại cơ sở)|phương tiện.*chữa cháy|thiết bị báo cháy/i],
       ['nguồn nước chữa cháy trong và ngoài cơ sở',/nguồn nước/i],
       ['sơ đồ thoát nạn và bố trí phương tiện theo khu vực',/sơ đồ.*thoát nạn|lối thoát nạn/i],
-      ['số điện thoại cơ quan cần thông báo',/số điện thoại.*(?:cơ quan|lực lượng)|điện thoại cần thông báo/i],
+      ['số điện thoại cơ quan cần thông báo',/số điện thoại cần thông báo|số điện thoại.*cơ quan|cơ quan.*số điện thoại/i],
       ['tình huống giả định trong và ngoài giờ làm việc',/ngoài giờ làm việc|trong giờ làm việc/i],
       ['dự kiến lực lượng, phương tiện và tổ chức thoát nạn',/tổ chức thoát nạn|kiểm đếm|lực lượng.*phương tiện/i],
       ['lưu ý an toàn và giới hạn thao tác',/an toàn.*(?:chữa cháy|cứu nạn)|người chưa được huấn luyện/i]
