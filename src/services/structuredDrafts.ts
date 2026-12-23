@@ -36,7 +36,7 @@ function phasedTimelineTable(scope:string) {
   ['Giai đoạn 4 – Kiểm tra, khắc phục','Kiểm tra tiến độ, chất lượng, mức độ đạt mục tiêu và sử dụng nguồn lực; lập danh mục tồn tại, người xử lý và hạn khắc phục.','Đầu mối kiểm tra/tổng hợp chủ trì; người thực hiện giải trình và khắc phục.','Biên bản/phiếu kiểm tra; bảng tồn tại và hạn khắc phục; sản phẩm bổ sung.'],
   ['Giai đoạn 5 – Nghiệm thu, báo cáo','Đối chiếu kết quả với mục tiêu và tiêu chí; xác nhận sản phẩm, tổng hợp chi phí, đánh giá hiệu quả và lưu trữ hồ sơ.','Bộ phận tham mưu tổng hợp; đầu mối nhiệm vụ xác nhận; người có thẩm quyền xem xét.','Báo cáo kết quả; bảng đối chiếu mục tiêu; danh mục minh chứng; hồ sơ lưu trữ.']
  ];
- return ['| Giai đoạn/mốc | Nhiệm vụ cụ thể | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...rows.map(r=>'| '+r.join(' | ')+' |')].join('\\n')+'\\n\\nThời hạn cụ thể của từng giai đoạn phải được xác định theo văn bản giao nhiệm vụ và quyết định phê duyệt tiến độ của '+scope+'. Không tự đặt ngày hoàn thành hoặc ghi nhận kết quả chưa có minh chứng.';
+ return ['| Giai đoạn/mốc | Nhiệm vụ cụ thể | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...rows.map(r=>'| '+r.join(' | ')+' |')].join('\n')+'\n\nThời hạn cụ thể của từng giai đoạn phải được xác định theo văn bản giao nhiệm vụ và quyết định phê duyệt tiến độ của '+scope+'. Không tự đặt ngày hoàn thành hoặc ghi nhận kết quả chưa có minh chứng.';
 }
 
 function plan(title:string,scope:string,source:string,notes:string) {
@@ -100,7 +100,7 @@ function plan(title:string,scope:string,source:string,notes:string) {
  const separated=separateLegalBases(source)
  const sourceBlock=bullets(separated.source)
  const legalBasisBlock=legalBasisLines(separated.legalBases)
- const isSchoolYearPlan=/năm học|niên độ năm học|school year|20\\d{2}\\s*[-–/]\\s*20\\d{2}/i.test(title+' '+notes+' '+source)\n const monthlyTable=isSchoolYearPlan?monthlySchoolYearTable(title,specific,scope):phasedTimelineTable(scope)
+ const isSchoolYearPlan=/năm học|niên độ năm học|school year|20\d{2}\s*[-–/]\s*20\d{2}/i.test(title+' '+notes+' '+source)\n const monthlyTable=isSchoolYearPlan?monthlySchoolYearTable(title,specific,scope):phasedTimelineTable(scope)
  return `KẾ HOẠCH
 Triển khai ${title}
 
@@ -194,7 +194,7 @@ function decision(title:string,scope:string,source:string,notes:string) {
   : isAssign
   ? `Phân công nhiệm vụ ${title}. Cá nhân/bộ phận được giao, nội dung công việc, phạm vi trách nhiệm, sản phẩm và thời hạn thực hiện được xác định cụ thể tại phụ lục kèm theo.`
   : isPromulgate
-  ? `Ban hành kèm theo Quyết định này ${title.replace(/^ban hành\\s*/i,'')}. Văn bản kèm theo là bộ phận không tách rời của Quyết định; nội dung, phiên bản và phạm vi áp dụng phải được rà soát thống nhất trước khi ký.`
+  ? `Ban hành kèm theo Quyết định này ${title.replace(/^ban hành\s*/i,'')}. Văn bản kèm theo là bộ phận không tách rời của Quyết định; nội dung, phiên bản và phạm vi áp dụng phải được rà soát thống nhất trước khi ký.`
   : isApprove
   ? `Phê duyệt ${title}. Hồ sơ, nội dung, phạm vi, đối tượng, điều kiện và thời hạn thực hiện được xác định theo tài liệu trình duyệt đã được kiểm tra, xác nhận và đính kèm (nếu có).`
   : isRecognize
