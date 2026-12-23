@@ -1,6 +1,6 @@
 import { EXPERT_METHOD } from '../data/expertMethodology'
 
-export type ReadinessInput = { docType:string; subject:string; source:string; legalBases:string; scope:string }
+export type ReadinessInput = { docType:string; subject:string; source:string; legalBases:string; scope:string; legalReviewConfirmed?:boolean }
 
 const normalize = (value:string) => value.normalize('NFC').toLocaleLowerCase('vi')
 
@@ -51,7 +51,7 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     if(!input.source.trim()) issues.push('Chưa có văn bản chỉ đạo, hồ sơ đề xuất hoặc dữ liệu hiện trạng để đối chiếu.')
     const hasSpecificLegalCitation=/(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(input.legalBases)
     if(input.legalBases.trim()&&!hasSpecificLegalCitation) issues.push('Căn cứ đã nhập chưa nhận diện được số hiệu văn bản chuẩn; cần đối chiếu bản gốc, không dùng tên gọi chung thay cho căn cứ.')
-    issues.push('Ứng dụng chưa kết nối cơ sở dữ liệu pháp luật trực tiếp; người soạn phải tự xác minh hiệu lực, văn bản sửa đổi/thay thế, điều khoản áp dụng và thẩm quyền tại thời điểm ký.')
+    if(!input.legalReviewConfirmed) issues.push('Chưa xác nhận đã đối chiếu văn bản gốc, hiệu lực, văn bản sửa đổi/thay thế, điều khoản áp dụng và thẩm quyền tại thời điểm ký. Ứng dụng không tự xác minh pháp lý trực tuyến.')
   }
 
   const text=normalize(documentText)
