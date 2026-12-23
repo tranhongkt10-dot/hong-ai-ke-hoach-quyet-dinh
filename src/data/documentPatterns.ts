@@ -15,7 +15,7 @@ export const DOCUMENT_PATTERNS: DocumentPattern[] = [
     category: 'Kế hoạch',
     purpose: 'Cụ thể hóa văn bản chỉ đạo thành mục tiêu, chỉ tiêu, nhiệm vụ, tiến độ, phân công, sản phẩm và cơ chế kiểm tra.',
     structure: ['Tên kế hoạch và trích yếu', 'Căn cứ xây dựng kế hoạch', 'Đặc điểm tình hình / bối cảnh', 'Mục đích, yêu cầu', 'Mục tiêu, chỉ tiêu hoặc kết quả cần đạt', 'Nội dung và biện pháp thực hiện', 'Tiến độ thực hiện (bảng)', 'Tổ chức thực hiện và phân công trách nhiệm', 'Kinh phí / nguồn lực (nếu phát sinh)', 'Chế độ thông tin, báo cáo', 'Nơi nhận, chữ ký và phụ lục'],
-    requiredChecks: ['Mỗi nhiệm vụ phải có đầu mối, phối hợp, thời hạn, sản phẩm/minh chứng.', 'Chỉ tiêu định lượng phải có căn cứ dữ liệu hoặc được ghi rõ là đề xuất chờ phê duyệt.', 'Tiến độ phải phù hợp thời điểm ban hành; công việc đã qua chỉ ghi nhận sau khi đối chiếu kết quả thực tế.', 'Không để thiếu số mục, nhảy số hoặc trùng lặp nội dung.'],
+    requiredChecks: ['Mỗi nhiệm vụ phải có đầu mối, phối hợp, thời hạn, sản phẩm/minh chứng.', 'Chỉ tiêu định lượng phải có căn cứ dữ liệu hoặc được ghi rõ là đề xuất chờ phê duyệt.', 'Tiến độ phải phù hợp thời điểm ban hành; công việc đã qua chỉ ghi nhận sau khi đối chiếu kết quả thực tế.', 'Cuối mỗi kế hoạch năm học phải có bảng tiến độ theo từng tháng từ tháng 8 đến tháng 7; mỗi dòng gắn với nhiệm vụ cụ thể trong nội dung kế hoạch, đầu mối chủ trì/phối hợp, thời hạn và sản phẩm/minh chứng.', 'Không để thiếu số mục, nhảy số hoặc trùng lặp nội dung.'],
     sampleBasis: 'Mẫu kế hoạch tập huấn năng lực số và AI; kế hoạch hoạt động Tổ cộng tác viên thư viện; kế hoạch quản lý cơ sở vật chất thư viện; kế hoạch bảo quản, lưu trữ, kiểm kê và phát triển tài nguyên thông tin.'
   },
   {
