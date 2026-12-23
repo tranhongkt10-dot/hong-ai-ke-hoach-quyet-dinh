@@ -95,7 +95,7 @@ export default function App() {
       const failed=extracted.filter(item=>!item.text?.trim()).map(item=>item.name)
       if(usable.length){
         const combined=usable.map(item=>'===== TÀI LIỆU NGUỒN: '+item.name+' =====\n'+item.text).join('\n\n')
-        setSource(prev=>[prev.trim(),combined].filter(Boolean).join('\n\n'))
+        setSource(prev=>[prev.trim(),combined].filter(Boolean).join('\n\n'));setLegalReviewConfirmed(false)
         setFileName(prev=>[prev,usable.map(item=>item.name).join(', ')].filter(Boolean).join(', '))
       }
       setFileStatus((usable.length?'Đã đọc '+usable.length+' tệp và ghép nội dung vào hồ sơ đầu vào. ':'')+(failed.length?'Không trích xuất được: '+failed.join(', ')+'. Có thể là bản scan/ảnh; cần bản PDF có lớp chữ hoặc OCR.':'Hãy kiểm tra lại số hiệu, ngày tháng, bảng biểu và chữ ký trong từng văn bản gốc.'))
@@ -109,7 +109,7 @@ export default function App() {
     try {
       const extracted = await extractDocumentText(file)
       if(!extracted){setFileStatus('Không trích xuất được văn bản. Tệp có thể là bản scan/ảnh; cần OCR hoặc bản PDF có lớp chữ.');return}
-      setSource(extracted)
+      setSource(extracted);setLegalReviewConfirmed(false)
       setFileStatus('Đã trích xuất nội dung. Hãy kiểm tra lại số hiệu, ngày tháng, bảng biểu và phần chữ ký trong văn bản gốc.')
     } catch (error) {
       setFileStatus(error instanceof Error ? error.message : 'Không đọc được tệp. Vui lòng thử lại bằng PDF, DOCX hoặc TXT.')
