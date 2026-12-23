@@ -3,7 +3,8 @@ export const EXPERT_METHOD = {
   principles: [
     'Bắt đầu từ vấn đề cần giải quyết và kết quả mong đợi; không bắt đầu bằng việc chọn một mẫu văn bản rồi điền nội dung.',
     'Tách bạch dữ kiện đã xác minh, nội dung do người dùng cung cấp, nhận định chuyên môn, phương án đề xuất và thông tin còn thiếu.',
-    'Mọi căn cứ pháp lý phải được kiểm tra văn bản gốc, cơ quan ban hành, số ký hiệu, ngày ban hành, hiệu lực tại thời điểm áp dụng, sửa đổi/thay thế, điều khoản liên quan và thẩm quyền.',
+    'Mọi căn cứ pháp lý phải được kiểm tra văn bản gốc, cơ quan ban hành, số ký hiệu, ngày ban hành, hiệu lực tại thời điểm áp dụng, sửa đổi/thay thế, điều khoản liên quan và thẩm quyền; không dùng một căn cứ chung để suy ra thẩm quyền ký.',
+    'Tách bạch văn bản chỉ đạo, hồ sơ đề xuất và dữ liệu hiện trạng; không lấy nội dung của tài liệu chỉ đạo làm số liệu nền hoặc kết quả thực tế.',
     'Không tự tạo số liệu, tên người, chức danh, kinh phí, kết quả, thời hạn, căn cứ, ý kiến cuộc họp hoặc quyết định của cơ quan có thẩm quyền.',
     'Thiết kế giải pháp theo điều kiện thực tế, ưu tiên tác động cao, khả thi, an toàn, tiết kiệm và có thể duy trì.',
     'Một nhiệm vụ phải xác định đầu mối chịu trách nhiệm, đơn vị phối hợp, thời hạn, nguồn lực, sản phẩm đầu ra, minh chứng và cách đánh giá.',
@@ -32,11 +33,12 @@ export const EXPERT_METHOD = {
   decisionQuality: [
     'Xác định đúng chủ thể ban hành và thẩm quyền theo văn bản pháp luật/ủy quyền còn hiệu lực.',
     'Nội dung quyết định thuộc phạm vi thẩm quyền; không dùng quyết định để hợp thức hóa việc chưa được phép.',
-    'Căn cứ trực tiếp, liên quan, còn hiệu lực và được viện dẫn chính xác.',
+    'Căn cứ trực tiếp, liên quan, còn hiệu lực và được viện dẫn chính xác; phải xác định điều khoản trao thẩm quyền cho đúng chủ thể ký.',
     'Điều 1 xác định rõ nội dung, đối tượng hoặc tổ chức được quyết định; phụ lục khớp hoàn toàn.',
     'Điều 2 quy định nhiệm vụ/trách nhiệm/điều kiện cần thiết, không trao quyền trái quy định.',
     'Điều khoản hiệu lực, trách nhiệm thi hành, nơi nhận và người ký đúng chức danh.',
-    'Số, ngày, danh sách, chức vụ, nhiệm vụ và phụ lục được kiểm tra chéo; không tự điền dữ liệu còn thiếu.'
+    'Số, ngày, danh sách, chức vụ, nhiệm vụ và phụ lục được kiểm tra chéo; không tự điền dữ liệu còn thiếu.',
+    'Không kết luận văn bản đã đủ điều kiện ban hành chỉ dựa trên bộ kiểm tra cấu trúc tự động; phải có xác nhận rà soát pháp lý và nghiệp vụ của người có trách nhiệm.'
   ],
   documentIntegrity: [
     'Không biến đề xuất thành kết luận đã được phê duyệt.',
