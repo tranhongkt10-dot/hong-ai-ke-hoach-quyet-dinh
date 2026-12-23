@@ -3,7 +3,6 @@ import { EXPERT_METHOD } from '../data/expertMethodology'
 export type ReadinessInput = { docType:string; subject:string; source:string; legalBases:string; scope:string }
 
 const normalize = (value:string) => value.normalize('NFC').toLocaleLowerCase('vi')
-const hasPlaceholder = (value:string) => /\[[^\]\n]{1,120}\]|(?:\.{4,}|…{2,}|…)/.test(value)
 
 function checkMonthlyPlan(documentText:string, issues:string[]) {
   const lines=documentText.split(/\r?\n/)
