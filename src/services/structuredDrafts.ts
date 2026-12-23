@@ -26,7 +26,7 @@ function monthlySchoolYearTable(title:string, specific:string[]) {
   ['Tháng 6','Hoàn thiện hồ sơ, bàn giao, lưu trữ, xử lý tồn đọng và bảo quản tài sản/tài liệu liên quan theo nhiệm vụ thực tế.','Bộ phận chủ trì hoàn thiện hồ sơ; bộ phận lưu trữ/tài sản phối hợp; người đứng đầu kiểm tra.','Biên bản bàn giao; danh mục hồ sơ lưu; danh sách tồn đọng và hạn xử lý.'],
   ['Tháng 7','Đánh giá công tác chuẩn bị chu kỳ tiếp theo; đề xuất điều chỉnh mục tiêu, nguồn lực, lịch và phương án triển khai năm học/công tác mới.','Đầu mối tham mưu chủ trì; các bộ phận góp ý; người đứng đầu xem xét phê duyệt nội dung thuộc thẩm quyền.','Báo cáo chuẩn bị; dự thảo kế hoạch tiếp theo; đề xuất nguồn lực.']
  ];
- return ['| Thời gian | Nhiệm vụ cụ thể gắn với nội dung kế hoạch | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...activities.map(x=>'| '+x.join(' | ')+' |')].join('\\n')+'\\n\\nGhi chú: Đây là khung điều hành năm học từ tháng 8 đến tháng 7. Phải điều chỉnh theo thời điểm ban hành, thời hạn trong văn bản chỉ đạo và chu kỳ thực tế. Không coi nhiệm vụ đã qua là đã hoàn thành nếu chưa có minh chứng; không tự gán tên cá nhân.';
+ return ['| Thời gian | Nhiệm vụ cụ thể gắn với nội dung kế hoạch | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...activities.map(x=>'| '+x.join(' | ')+' |')].join('\n')+'\n\nGhi chú: Đây là khung điều hành năm học từ tháng 8 đến tháng 7. Phải điều chỉnh theo thời điểm ban hành, thời hạn trong văn bản chỉ đạo và chu kỳ thực tế. Không coi nhiệm vụ đã qua là đã hoàn thành nếu chưa có minh chứng; không tự gán tên cá nhân.';
 }
 
 function plan(title:string,scope:string,source:string,notes:string) {
