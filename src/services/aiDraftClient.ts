@@ -12,14 +12,14 @@ export type AIDraftInput = {
   extractedFiles?: string
 }
 
-export type AIDraftResult = {
+export type AIDiagram = { title:string; type:'flow'|'organization'|'timeline'|'coordination'|'site_concept'; purpose?:string; nodes:{id:string;label:string;detail?:string}[]; edges:{from:string;to:string;label?:string}[]; warning?:string }\n\nexport type AIDraftResult = {
   document: string
   analysis?: string
   facts?: { item:string; status:string; source?:string }[]
   legal_checks?: { issue:string; status:string; reference?:string }[]
   missing_information?: string[]
   risks?: string[]
-  quality_notes?: string[]
+  quality_notes?: string[]\n  diagrams?: AIDiagram[]
 }
 
 export async function requestAIDraft(input:AIDraftInput):Promise<AIDraftResult>{
