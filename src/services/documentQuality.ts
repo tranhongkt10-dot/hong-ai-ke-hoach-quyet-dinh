@@ -4,11 +4,17 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
   const issues:string[]=[]
   if(!documentText.trim()) return {ready:false,issues:['Chưa có nội dung văn bản để kiểm tra.']}
   if(!input.subject.trim()) issues.push('Chưa xác định tên nhiệm vụ/nội dung văn bản.')
-  const unresolved = [/\[CẦN XÁC NHẬN:[^\]]+\]/gi,/\[BỔ SUNG\]/gi,/\[(?:CHỨC DANH|CƠ QUAN|ĐƠN VỊ|LỚP|ĐIỂM TRƯỜNG|NHÓM|NGÀY|LỊCH|GIỜ|ĐỊA ĐIỂM|NHÂN SỰ|HỌ TÊN)[^\]]*\]/gi,/\.{4,}/g]
-  const unresolvedCount=unresolved.reduce((sum,re)=>sum+(documentText.match(re)||[]).length,0)
-  if(unresolvedCount) issues.push('Còn '+unresolvedCount+' vị trí để trống/chờ xác nhận (số văn bản, ngày tháng, người ký, danh sách, thời hạn hoặc dữ liệu khác).')
-  if(!input.source.trim() && input.docType!=='Biên bản' && input.docType!=='Thông báo') issues.push('Chưa có văn bản nguồn hoặc dữ liệu hiện trạng; kết quả chưa thể xác nhận là kết quả thực tế.')
-  if(!input.legalBases.trim()) issues.push('Chưa cung cấp căn cứ pháp lý cụ thể; cần đối chiếu văn bản đang có hiệu lực và thẩm quyền áp dụng.')
-  if(/TÀI LIỆU NGUỒN TÍCH HỢP[\s\S]*?\[Chưa có tài liệu nguồn/i.test(documentText)) issues.push('Phần nguồn đầu vào hiện chưa có tài liệu để đối chiếu.')
+
+  // Mọi ngoặc vuông trong bản dự thảo đều được xem là trường dữ liệu cần điền/xác nhận.
+  const bracketFields = documentText.match(/\[[^\]\n]{1,100}\]/g) || []
+  const dottedFields = documentText.match(/(?:\.{4,}|…{2,}|…)/g) || []
+  const unresolvedCount = bracketFields.length + dottedFields.length
+  if(unresolvedCount) issues.push('Còn '+unresolvedCount+' trường dữ liệu chưa hoàn thiện (ví dụ: số văn bản, ngày tháng, danh sách, lịch, người ký hoặc thông tin cần xác nhận).')
+
+  const hasLegalBasis = /CĂN CỨ|CƠ SỞ PHÁP LÝ|Luật số|Nghị định số|Thông tư số|Quyết định số/i.test(documentText)
+  if(!input.legalBases.trim() && !hasLegalBasis) issues.push('Chưa có căn cứ pháp lý trong dự thảo; cần đối chiếu văn bản đang có hiệu lực và thẩm quyền áp dụng.')
+  if(!input.source.trim() && !['Biên bản','Thông báo'].includes(input.docType) && !hasLegalBasis) {
+    issues.push('Chưa có văn bản nguồn hoặc dữ liệu hiện trạng để đối chiếu; cần bổ sung trước khi xác nhận nội dung thực tế.')
+  }
   return {ready:issues.length===0,issues}
 }
