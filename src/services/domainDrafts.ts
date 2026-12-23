@@ -54,7 +54,8 @@ const MONTHS = [
   ['Tháng 3/2027','Tổ chức hoạt động đọc theo chủ điểm; phối hợp giáo viên tích hợp tài liệu vào bài học và hoạt động trải nghiệm.','Kế hoạch/chuyên đề; danh mục tài liệu; minh chứng.'],
   ['Tháng 4/2027','Tổ chức Ngày Sách và Văn hóa đọc Việt Nam theo hướng dẫn của cơ quan có thẩm quyền; ngày hội đọc, trưng bày, kể chuyện/giới thiệu sách.','Kế hoạch, chương trình, hình ảnh, sản phẩm và báo cáo kết quả.'],
   ['Tháng 5/2027','Thu hồi tài liệu, thiết bị; kiểm kê cuối năm; tự đánh giá thư viện theo tiêu chuẩn hiện hành; tổng kết và đề xuất năm sau.','Biên bản kiểm kê; phiếu tự đánh giá; báo cáo tổng kết; đề xuất mua sắm/sửa chữa.'],
-  ['Tháng 6–7/2027','Bảo quản, sắp xếp tài nguyên và thiết bị trong hè; chuẩn bị điều kiện phục vụ năm học mới.','Danh mục bảo quản; biên bản kiểm tra; đề xuất chuẩn bị năm học mới.']
+  ['Tháng 6/2027','Thu hồi, đối chiếu và bàn giao tài liệu, thiết bị sau khi kết thúc năm học; xử lý tài liệu hư hỏng theo quy trình; bảo quản kho và thiết bị trong hè.','Biên bản thu hồi/bàn giao; danh mục tài liệu, thiết bị; phiếu đề xuất sửa chữa; hồ sơ bảo quản hè.'],
+  ['Tháng 7/2027','Kiểm tra điều kiện bảo quản trong hè; sắp xếp, vệ sinh kho/khu vực đọc; chuẩn bị danh mục, lịch phục vụ và nhu cầu bổ sung cho năm học 2027–2028.','Biên bản kiểm tra hè; danh mục tài nguyên/thiết bị sẵn sàng; dự thảo lịch phục vụ và đề xuất năm học mới.']
 ]
 
 const MONTHLY_RESPONSIBILITIES = [
@@ -68,7 +69,8 @@ const MONTHLY_RESPONSIBILITIES = [
   'Nhân viên thư viện – thiết bị phối hợp giáo viên xây dựng chủ đề; tổ chuyên môn hỗ trợ tích hợp học liệu.',
   'Nhân viên thư viện – thiết bị tham mưu chương trình; Tổng phụ trách Đội và giáo viên tổ chức hoạt động; Hiệu trưởng phê duyệt.',
   'Nhân viên thư viện – thiết bị kiểm kê, tự đánh giá; tổ chuyên môn phối hợp đối chiếu; Hiệu trưởng kiểm tra, phê duyệt.',
-  'Nhân viên thư viện – thiết bị bảo quản, sắp xếp; Hiệu trưởng chỉ đạo; bộ phận được giao kiểm tra cơ sở vật chất.'
+  'Nhân viên thư viện – thiết bị chủ trì thu hồi, kiểm kê và bảo quản; giáo viên, bộ phận quản lý tài sản phối hợp bàn giao; Hiệu trưởng chỉ đạo.',
+  'Nhân viên thư viện – thiết bị kiểm tra điều kiện bảo quản và chuẩn bị năm học mới; bộ phận cơ sở vật chất phối hợp; Hiệu trưởng xem xét đề xuất.'
 ]
 const timelineText = () => [
   '| Thời gian | Nhiệm vụ cụ thể gắn với kế hoạch | Chủ trì và phối hợp | Sản phẩm/minh chứng |',
@@ -183,7 +185,7 @@ V. NỘI DUNG VÀ BIỆN PHÁP THỰC HIỆN
 
 VI. TIẾN ĐỘ THỰC HIỆN
 
-${timeline}
+Tiến độ chi tiết theo từng tháng, gắn nhiệm vụ, đầu mối thực hiện và sản phẩm/minh chứng được trình bày tại Bảng tiến độ thực hiện cụ thể theo từng tháng ở cuối kế hoạch. Các mốc phải điều chỉnh theo thời điểm ban hành, lịch năm học và văn bản chỉ đạo của cấp có thẩm quyền.
 
 VII. PHÂN CÔNG TRÁCH NHIỆM
 
@@ -234,11 +236,7 @@ Trường Xuân, ngày ...... tháng ...... năm 2026
 HIỆU TRƯỞNG
 (Ký, ghi rõ họ tên)
 
-PHỤ LỤC 1. TIẾN ĐỘ, SẢN PHẨM VÀ MINH CHỨNG
-
-${timeline}
-
-PHỤ LỤC 2. CHỈ TIÊU CẦN CHỐT SAU KIỂM KÊ
+PHỤ LỤC 1. CHỈ TIÊU CẦN CHỐT SAU KIỂM KÊ
 1. Tổng số bản sách/tài liệu: [LẤY TỪ BIÊN BẢN KIỂM KÊ].
 2. Số bản đề xuất bổ sung: [THEO NHU CẦU VÀ DỰ TOÁN ĐƯỢC DUYỆT].
 3. Số lượt bạn đọc/lượt mượn: [THỐNG KÊ TỪ SỔ/PHẦN MỀM].
@@ -248,7 +246,7 @@ PHỤ LỤC 2. CHỈ TIÊU CẦN CHỐT SAU KIỂM KÊ
 7. Số thiết bị tốt/cần sửa chữa/đề xuất xử lý: [THEO BIÊN BẢN].
 8. Kinh phí dự kiến và được duyệt: [THEO DỰ TOÁN, QUYẾT ĐỊNH GIAO KINH PHÍ].
 
-PHỤ LỤC 3. DANH MỤC HỒ SƠ, MINH CHỨNG
+PHỤ LỤC 2. DANH MỤC HỒ SƠ, MINH CHỨNG
 - Kế hoạch hoạt động thư viện – thiết bị năm học và kế hoạch tháng/học kỳ.
 - Danh mục tài nguyên thông tin; sổ đăng ký, mượn trả; hồ sơ bổ sung, thanh lọc, kiểm kê.
 - Danh mục thiết bị; phiếu/sổ mượn trả; hồ sơ sửa chữa, bảo quản và đề xuất xử lý.
