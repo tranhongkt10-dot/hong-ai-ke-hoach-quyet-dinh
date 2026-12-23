@@ -40,6 +40,45 @@ export const EXPERT_METHOD = {
     'Số, ngày, danh sách, chức vụ, nhiệm vụ và phụ lục được kiểm tra chéo; không tự điền dữ liệu còn thiếu.',
     'Không kết luận văn bản đã đủ điều kiện ban hành chỉ dựa trên bộ kiểm tra cấu trúc tự động; phải có xác nhận rà soát pháp lý và nghiệp vụ của người có trách nhiệm.'
   ],
+
+  analysisProtocol: [
+    'Bước 1 – Giải mã yêu cầu: xác định người yêu cầu, mục đích, vấn đề cần giải quyết, loại văn bản, cấp ban hành, đối tượng áp dụng, phạm vi, thời điểm và kết quả mong đợi.',
+    'Bước 2 – Đọc hồ sơ nguồn: lập danh mục từng tệp; trích xuất số, ngày, cơ quan ban hành, yêu cầu bắt buộc, thời hạn, đối tượng, chỉ tiêu và sản phẩm; đánh dấu trang/bảng bị lỗi hoặc không đọc được.',
+    'Bước 3 – Lập bảng dữ kiện: chia thành dữ kiện có nguồn, dữ kiện người dùng cung cấp, suy luận chuyên môn, phương án đề xuất và nội dung còn thiếu; ghi nguồn và mức độ tin cậy.',
+    'Bước 4 – Kiểm tra pháp lý: xác định văn bản gốc, hiệu lực tại ngày dự kiến ký, sửa đổi/bổ sung/thay thế, điều khoản áp dụng, đối tượng, phạm vi và điều khoản trao thẩm quyền; phân biệt quy định bắt buộc với hướng dẫn tham khảo.',
+    'Bước 5 – Phân tích nghiệp vụ: xác định nguyên nhân gốc, nhóm chịu tác động, điểm nghẽn, nguồn lực, rủi ro và các phương án; không mặc định dùng mẫu cũ.',
+    'Bước 6 – Thiết kế văn bản: chọn đúng loại văn bản và cấu trúc; chuyển yêu cầu thành nội dung có thể thực hiện, kiểm tra, nghiệm thu và lưu hồ sơ.',
+    'Bước 7 – Kiểm tra chéo: đối chiếu từng yêu cầu nguồn với nội dung dự thảo; kiểm tra số liệu, tên người, chức danh, thời gian, phụ lục, bảng và trách nhiệm.',
+    'Bước 8 – Phân loại trạng thái: bản tham khảo, bản dự thảo cần xác nhận, bản đã rà soát nghiệp vụ, hoặc bản đủ điều kiện trình người có thẩm quyền xem xét; không tự tuyên bố đã ban hành.'
+  ],
+  universalQuality: [
+    'Đúng mục đích và loại văn bản; không dùng kế hoạch để thay quyết định hoặc dùng thông báo để tạo nghĩa vụ vượt thẩm quyền.',
+    'Nội dung phải truy nguyên được về yêu cầu nguồn, dữ kiện đã xác nhận hoặc đề xuất được ghi rõ; không có dữ kiện tưởng tượng.',
+    'Chủ thể, đối tượng, phạm vi, thời gian, địa điểm, thuật ngữ và tên đơn vị thống nhất từ đầu đến cuối.',
+    'Mỗi yêu cầu bắt buộc của văn bản chỉ đạo phải được ánh xạ đến mục, nhiệm vụ, sản phẩm và minh chứng trong dự thảo.',
+    'Bảng, phụ lục, danh sách, số lượng và phần diễn giải phải khớp nhau; bảng trong Word phải là bảng thực, có hàng/cột.',
+    'Thể thức, chính tả, đánh số, nơi nhận, chức danh ký và định dạng phải phù hợp loại văn bản, cơ quan ban hành và quy định hiện hành.',
+    'Nội dung chưa xác minh phải hiển thị rõ là cần xác nhận; không được ẩn trong văn bản hoặc chuyển thành khẳng định.',
+    'Kiểm tra tự động không thay thế xác minh pháp lý, kiểm tra nghiệp vụ, phê duyệt hoặc chữ ký của người có thẩm quyền.'
+  ],
+  otherDocumentQuality: {
+    notice: [
+      'Thông báo phải nêu đúng nội dung cần truyền đạt, người nhận, thời điểm, địa điểm, yêu cầu và đầu mối; chỉ thông báo điều đã được quyết định hoặc có căn cứ.',
+      'Không tự tạo lịch, địa điểm, thành phần, nghĩa vụ hoặc hậu quả pháp lý.'
+    ],
+    report: [
+      'Báo cáo phải ghi rõ kỳ báo cáo, phạm vi, nguồn số liệu, kết quả so với mục tiêu, hạn chế, nguyên nhân, biện pháp và kiến nghị.',
+      'Phân biệt số liệu thực tế, ước tính, số liệu chưa chốt và chỉ tiêu kế hoạch; không kết luận vượt quá minh chứng.'
+    ],
+    minutes: [
+      'Biên bản phải ghi đúng thời gian, địa điểm, người tham dự, chủ trì, thư ký, diễn biến, ý kiến, nội dung thống nhất và kết luận thực tế.',
+      'Không tự dựng phát biểu, biểu quyết, kết luận, chữ ký hoặc xác nhận của người vắng mặt.'
+    ],
+    assignment: [
+      'Bảng phân công phải có một đầu mối chịu trách nhiệm chính cho từng việc, đơn vị phối hợp, thời hạn, sản phẩm, tiêu chí hoàn thành và chế độ báo cáo.',
+      'Phân công phải phù hợp chức năng, năng lực, khối lượng công việc và thẩm quyền; không tự gán tên cá nhân.'
+    ]
+  },
   documentIntegrity: [
     'Không biến đề xuất thành kết luận đã được phê duyệt.',
     'Không biến kế hoạch dự kiến thành kết quả đã hoàn thành.',
