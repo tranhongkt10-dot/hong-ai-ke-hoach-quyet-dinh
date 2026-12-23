@@ -36,3 +36,15 @@
 .diagram-node{min-width:112px;max-width:170px;min-height:64px;padding:10px;border:1px solid #a9c7dc;border-radius:10px;background:#eef7fc;display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
 .diagram-node b{font-size:12px;color:#17324d}.diagram-node small{font-size:11px;color:#526779;line-height:1.35}.diagram-arrow{font-size:20px;font-weight:700;color:#4b7899}
 .diagram-caption{display:block;margin-top:4px}.diagram-warning{margin-top:10px;padding:9px 11px;border-left:3px solid #d39a36;background:#fff8e8;color:#805b1e;font-size:12px;line-height:1.5}
+
+.image-upload{border-color:#8fb4cb;background:#f3f9fc}
+.reference-image-list{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px;align-items:center}
+.reference-image-chip{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #dbe4ec;border-radius:9px;background:#fff;max-width:100%}
+.reference-image-chip img{width:48px;height:42px;object-fit:cover;border-radius:5px}
+.reference-image-chip span{font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reference-image-chip button,.clear-images{border:0;background:transparent;cursor:pointer;color:#49677d}
+.clear-images{font-size:12px;text-decoration:underline}
+.diagram-vector{width:100%;min-width:540px;max-height:560px;border:1px solid #e3eaf0;border-radius:10px;background:#fff}
+.diagram-node-label{font-size:19px;font-weight:700;fill:#17324d}
+.diagram-node-detail{font-size:13px;fill:#526779}
+.diagram-edge-label{font-size:14px;fill:#526779;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
