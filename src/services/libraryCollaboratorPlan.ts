@@ -1,7 +1,11 @@
 const missing = (value:string,label:string) => value.trim() || `[CẦN XÁC NHẬN: ${label}]`
 
 export function buildLibraryCollaboratorPlan(subject:string,scope:string,source:string,notes:string):string {
- const sourceText=source.trim() || '[Chưa có văn bản chỉ đạo/danh sách cộng tác viên kèm theo; cần bổ sung sau khi đối chiếu hồ sơ nhà trường.]'
+ const marker=/(?:\n\s*)Căn cứ pháp lý(?:\s+do)?\s+người soạn cung cấp để đối chiếu:\s*/i
+ const sourceParts=source.split(marker)
+ const sourceOnly=(sourceParts[0]||'').trim()
+ const additionalBases=sourceParts.slice(1).join('\n').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+ const sourceText=sourceOnly || '[Chưa có văn bản chỉ đạo/danh sách cộng tác viên kèm theo; cần bổ sung sau khi đối chiếu hồ sơ nhà trường.]'
  const period=missing(notes,'thời gian sinh hoạt, lịch trực và các mốc báo cáo cụ thể')
  return `KẾ HOẠCH
 Triển khai hoạt động Đội cộng tác viên thư viện năm học 2026–2027
@@ -14,6 +18,7 @@ I. CĂN CỨ VÀ ĐẶC ĐIỂM TÌNH HÌNH
 - Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 về công tác văn thư, áp dụng đối với thể thức và kỹ thuật trình bày văn bản hành chính.
 - Nhiệm vụ năm học 2026–2027, kế hoạch giáo dục nhà trường, kế hoạch hoạt động thư viện – thiết bị, nội quy thư viện và lịch phục vụ được phê duyệt.
 - Danh sách học sinh được giới thiệu, lựa chọn tham gia Đội cộng tác viên thư viện và điều kiện thực tế tại các điểm trường.
+${additionalBases.length?additionalBases.map(x=>'- Căn cứ bổ sung do người soạn cung cấp: '+x+' (cần xác minh bản chính, hiệu lực và điều khoản áp dụng).').join('\n'):''}
 Lưu ý pháp lý: các văn bản trên tạo khung căn cứ cho hoạt động thư viện và hướng dẫn người học; không mặc nhiên xác lập một mô hình “Đội cộng tác viên thư viện” bắt buộc hoặc trao thẩm quyền nghiệp vụ cho học sinh. Việc thành lập, danh sách, nhiệm vụ và giám sát phải được Hiệu trưởng xem xét theo thẩm quyền, quy chế nội bộ và hướng dẫn của cơ quan quản lý giáo dục địa phương.
 2. Đặc điểm tình hình
 Nhà trường có trên 40 lớp tại 02 điểm trường. Hoạt động cộng tác viên cần hỗ trợ học sinh tiếp cận sách, giữ gìn tài liệu, xây dựng nền nếp đọc và tuyên truyền văn hóa đọc; việc bố trí cộng tác viên phải phù hợp độ tuổi, lịch học và điều kiện từng điểm trường.
