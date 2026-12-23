@@ -8,10 +8,13 @@ Triển khai hoạt động Đội cộng tác viên thư viện năm học 2026
 
 I. CĂN CỨ VÀ ĐẶC ĐIỂM TÌNH HÌNH
 1. Căn cứ xây dựng
-- Nhiệm vụ năm học 2026–2027 và kế hoạch giáo dục của Trường Tiểu học Lê Đình Chinh.
-- Kế hoạch hoạt động thư viện – thiết bị năm học; nội quy thư viện và lịch phục vụ được Hiệu trưởng phê duyệt.
-- Quy định hiện hành về thư viện trường phổ thông, công tác học sinh, an toàn trường học và bảo vệ trẻ em; số hiệu, điều khoản cụ thể phải được đối chiếu văn bản chính thức trước khi ban hành.
+- Luật Thư viện số 46/2019/QH14 ngày 21/11/2019, đọc theo Văn bản hợp nhất số 39/VBHN-VPQH ngày 16/3/2026; lưu ý văn bản hợp nhất thể hiện nội dung đã được sửa đổi, không phải văn bản quy phạm pháp luật ban hành mới. Đối chiếu Điều 15 về thư viện cơ sở giáo dục phổ thông và khoản 3 Điều 47 về phối hợp hướng dẫn người học sử dụng tài nguyên, tiện ích thư viện.
+- Nghị định số 93/2020/NĐ-CP ngày 18/8/2020 của Chính phủ quy định chi tiết một số điều của Luật Thư viện, trong phạm vi nội dung có liên quan.
+- Thông tư số 16/2022/TT-BGDĐT ngày 22/11/2022 ban hành Quy định tiêu chuẩn thư viện cơ sở giáo dục mầm non và phổ thông; phải đối chiếu văn bản sửa đổi, bổ sung và quy định về thẩm quyền còn hiệu lực tại ngày ký.
+- Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 về công tác văn thư, áp dụng đối với thể thức và kỹ thuật trình bày văn bản hành chính.
+- Nhiệm vụ năm học 2026–2027, kế hoạch giáo dục nhà trường, kế hoạch hoạt động thư viện – thiết bị, nội quy thư viện và lịch phục vụ được phê duyệt.
 - Danh sách học sinh được giới thiệu, lựa chọn tham gia Đội cộng tác viên thư viện và điều kiện thực tế tại các điểm trường.
+Lưu ý pháp lý: các văn bản trên tạo khung căn cứ cho hoạt động thư viện và hướng dẫn người học; không mặc nhiên xác lập một mô hình “Đội cộng tác viên thư viện” bắt buộc hoặc trao thẩm quyền nghiệp vụ cho học sinh. Việc thành lập, danh sách, nhiệm vụ và giám sát phải được Hiệu trưởng xem xét theo thẩm quyền, quy chế nội bộ và hướng dẫn của cơ quan quản lý giáo dục địa phương.
 2. Đặc điểm tình hình
 Nhà trường có trên 40 lớp tại 02 điểm trường. Hoạt động cộng tác viên cần hỗ trợ học sinh tiếp cận sách, giữ gìn tài liệu, xây dựng nền nếp đọc và tuyên truyền văn hóa đọc; việc bố trí cộng tác viên phải phù hợp độ tuổi, lịch học và điều kiện từng điểm trường.
 Nhân viên phụ trách thư viện – thiết bị là đầu mối hướng dẫn nghiệp vụ, theo dõi hoạt động; giáo viên chủ nhiệm phối hợp quản lý học sinh. Cộng tác viên là học sinh, chỉ thực hiện công việc hỗ trợ đơn giản, phù hợp lứa tuổi, dưới sự hướng dẫn và giám sát của người lớn; không thay thế nhiệm vụ chuyên môn của nhân viên thư viện.
