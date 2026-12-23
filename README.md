@@ -45,3 +45,10 @@ Lưu ý: prompt AI hiện kiểm soát nguyên tắc nguồn và chống bịa d
 - Tệp PDF/DOCX được trích xuất văn bản trên trình duyệt; cần kiểm tra thủ công bảng, chữ ký, bản scan và nội dung bị mất khi trích xuất.
 - Kiểm tra chất lượng tự động chỉ phát hiện một số dấu hiệu thiếu thông tin/cấu trúc; không thay thế rà soát nghiệp vụ, pháp lý và phê duyệt của người có thẩm quyền.
 - Chỉ được xem là bản sẵn sàng trình ký sau khi tất cả dữ kiện thực tế, thẩm quyền, căn cứ, người ký và phụ lục đã được kiểm chứng.
+
+
+## Thư viện phương án có sơ đồ minh họa
+
+HỒNG AI được bổ sung quy tắc học hỏi phương pháp từ tài liệu phương án người dùng cung cấp: xác định đặc điểm cơ sở/đối tượng, nguồn lực, tình huống hoặc vấn đề, nguy cơ và tác động; xác định mục tiêu, lực lượng/đơn vị chỉ huy, vai trò từng tổ, trình tự xử lý, phối hợp bên ngoài, hậu cần, kiểm tra và hồ sơ sau thực hiện. Với tài liệu PCCC mẫu 25 trang, hệ thống học cách tổ chức phần mô tả cơ sở, nguồn nước/phương tiện, tình huống giả định, phân công tổ công tác, sơ đồ mặt bằng ký hiệu, sơ đồ triển khai lực lượng và bảng theo dõi thực tập.
+
+AI có thể trả về sơ đồ quy trình, tổ chức, tiến độ, phối hợp hoặc sơ đồ mặt bằng khái niệm. Giao diện hiển thị sơ đồ luồng từ các nút và liên kết; bản Word hiện đưa phần tóm tắt sơ đồ dạng văn bản có mũi tên để giữ khả năng chỉnh sửa. Bản vẽ mặt bằng chính xác cần dữ liệu khảo sát/bản vẽ do người dùng cung cấp và cần người có chuyên môn kiểm tra. Tài liệu mẫu chỉ là tài liệu tham khảo nghiệp vụ, không phải nguồn xác nhận pháp luật hiện hành. Không sao chép thông tin cá nhân, số điện thoại, số lượng phương tiện hay thông tin cơ sở cũ.
