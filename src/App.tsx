@@ -6,6 +6,7 @@ import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDraf
 import { buildStructuredDraft } from './services/structuredDrafts'
 import { buildLibraryCollaboratorPlan } from './services/libraryCollaboratorPlan'
 import { inspectDocumentReadiness } from './services/documentQuality'
+import { requestAIDraft } from './services/aiDraftClient'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
@@ -115,9 +116,32 @@ export default function App() {
       setFileStatus(error instanceof Error ? error.message : 'Không đọc được tệp. Vui lòng thử lại bằng PDF, DOCX hoặc TXT.')
     }
   }
-  function generate(){
+  async function generate(){
     if(!subject.trim()){setNotice('Vui lòng nhập tên nội dung hoặc nhiệm vụ cần soạn.');return}
     const normalizedSubject=subject.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/[–—-]/g,' ').replace(/\s+/g,' ').replace(/[.!:;]+$/,'')
+    const aiEndpoint=String((import.meta as any).env?.VITE_AI_API_URL||'').trim()
+    if(aiEndpoint){
+      setBusy(true);setNotice('HỒNG AI đang phân tích yêu cầu, tài liệu nguồn, căn cứ và cấu trúc văn bản...')
+      try{
+        const ai=await requestAIDraft({
+          endpoint:aiEndpoint,docType,issuer:issuerType,scope,subject:subject.trim(),
+          source,legalBases,notes,extractedFiles:''
+        })
+        setResult(withOfficialHeader(ai.document,docType,issuerType))
+        const alerts=[
+          ai.analysis?('Phân tích: '+ai.analysis):'',
+          ...(ai.missing_information||[]).map(x=>'Cần bổ sung: '+x),
+          ...(ai.legal_checks||[]).filter(x=>x.status!=='đã có nguồn').map(x=>'Pháp lý cần xác minh: '+x.issue),
+          ...(ai.risks||[]).map(x=>'Rủi ro: '+x)
+        ].filter(Boolean)
+        setNotice('Đã nhận dự thảo từ mô hình AI. Đây chưa phải xác nhận pháp lý hoặc phê duyệt ban hành. '+alerts.join(' • '))
+      }catch(error){
+        setNotice('Không gọi được AI: '+(error instanceof Error?error.message:'Lỗi không xác định')+'. Hệ thống chuyển sang mẫu nghiệp vụ dự phòng; bản này không phải kết quả do AI tạo.')
+        const structured=buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\\n\\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\\n'),notes)
+        setResult(withOfficialHeader(structured,docType,issuerType))
+      }finally{setBusy(false)}
+      return
+    }
     const isOverlyBroadSchoolPlan=docType==='Kế hoạch' &&
       /^(triển khai\s+)?(kế hoạch\s+)?(nhà trường|toàn trường|kế hoạch chung|nhiệm vụ năm học)$/i.test(normalizedSubject) &&
       !source.trim()
