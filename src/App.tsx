@@ -77,6 +77,24 @@ function fileAsDataUrl(file:File):Promise<string>{
     reader.readAsDataURL(file)
   })
 }
+
+const CAMPUS_SLOTS=[
+ {id:'NW',label:'TÂY BẮC',row:0,col:0},{id:'N',label:'BẮC',row:0,col:1},{id:'NE',label:'ĐÔNG BẮC',row:0,col:2},
+ {id:'W',label:'TÂY',row:1,col:0},{id:'C',label:'TRUNG TÂM',row:1,col:1},{id:'E',label:'ĐÔNG',row:1,col:2},
+ {id:'SW',label:'TÂY NAM',row:2,col:0},{id:'S',label:'NAM',row:2,col:1},{id:'SE',label:'ĐÔNG NAM',row:2,col:2}
+] as const
+async function composeCampusMosaic(photos:Record<string,string>):Promise<string>{
+ const tileW=640,tileH=480,canvas=document.createElement('canvas');canvas.width=tileW*3;canvas.height=tileH*3
+ const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Trình duyệt không hỗ trợ ghép ảnh.')
+ ctx.fillStyle='#f3f6f8';ctx.fillRect(0,0,canvas.width,canvas.height)
+ for(const slot of CAMPUS_SLOTS){const x=slot.col*tileW,y=slot.row*tileH;ctx.fillStyle='#e8eef3';ctx.fillRect(x+3,y+3,tileW-6,tileH-6)
+  ctx.strokeStyle='#9aabba';ctx.setLineDash([10,8]);ctx.strokeRect(x+8,y+8,tileW-16,tileH-16);ctx.setLineDash([])
+  ctx.fillStyle='#183b56';ctx.font='bold 26px Arial';ctx.fillText(slot.label,x+24,y+42)
+  if(photos[slot.id]){const img=new Image();img.src=photos[slot.id];await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error('Không ghép được ảnh vị trí '+slot.label+'.'))});const pad=20,scale=Math.min((tileW-pad*2)/img.width,(tileH-74)/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,x+(tileW-w)/2,y+58+(tileH-74-h)/2,w,h)}else{ctx.fillStyle='#708397';ctx.font='22px Arial';ctx.fillText('Chưa có ảnh',x+24,y+tileH/2)}
+ }
+ return canvas.toDataURL('image/jpeg',0.88)
+}
+
 function DiagramVector({diagram}:{diagram:AIDiagram}){
   const nodes=diagram.nodes.map((n,i)=>({...n,x:Math.max(100,Math.min(900,n.x??(150+(i%4)*230))),y:Math.max(90,Math.min(520,n.y??(180+Math.floor(i/4)*170)))}))
   const byId=new Map(nodes.map(n=>[n.id,n]))
@@ -100,6 +118,7 @@ export default function App() {
   const [result,setResult] = useState('')
   const [diagrams,setDiagrams] = useState<AIDiagram[]>([])
   const [referenceImages,setReferenceImages] = useState<AIImageReference[]>([])
+  const [campusPhotos,setCampusPhotos] = useState<Record<string,string>>({})
   const [busy,setBusy] = useState(false)
   const [mobile,setMobile] = useState(false)
   const [showPatterns,setShowPatterns] = useState(false)
@@ -143,9 +162,11 @@ export default function App() {
     if(aiEndpoint){
       setBusy(true);setNotice('HỒNG AI đang phân tích yêu cầu, tài liệu nguồn, căn cứ và cấu trúc văn bản...')
       try{
+        const campusImage=Object.keys(campusPhotos).length?await composeCampusMosaic(campusPhotos):''
+        const images:AIImageReference[]=campusImage?[...referenceImages.slice(0,3),{name:'Ảnh ghép khuôn viên theo lưới phương hướng 3x3 (Bắc ở trên, Đông bên phải)',mimeType:'image/jpeg',dataUrl:campusImage}]:referenceImages
         const ai=await requestAIDraft({
           endpoint:aiEndpoint,docType,issuer:issuerType,scope,subject:subject.trim(),
-          source,legalBases,notes,extractedFiles:'',images:referenceImages
+          source,legalBases,notes:notes+(campusImage?'\\n\\nẢNH KHUÔN VIÊN ĐÍNH KÈM LÀ ẢNH GHÉP LƯỚI 3x3: Bắc ở hàng trên, Nam ở hàng dưới, Tây bên trái, Đông bên phải. Mỗi ô mang nhãn vị trí; ô trống là chưa có ảnh, không được suy đoán công trình ở đó. Đây là ghép bố cục theo vùng, KHÔNG phải ảnh panorama đã căn chỉnh phối cảnh. Hãy giữ đúng quan hệ vị trí, nêu vùng chưa rõ và yêu cầu xác minh thực địa.':''),extractedFiles:'',images
         })
         const validDiagrams=(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0)
         setDiagrams(validDiagrams)
@@ -312,8 +333,9 @@ export default function App() {
             </div>
             {/thư viện|thiết bị|văn hóa đọc/i.test(subject)&&<div className="legal-sources"><b>Căn cứ chuyên ngành được nhận diện theo yêu cầu</b><p>Danh mục định hướng tra cứu từ nguồn chính thức. Trợ lý chưa tự động xác nhận hiệu lực từng văn bản; cần đối chiếu văn bản sửa đổi và hướng dẫn địa phương.</p>{LIBRARY_REFERENCES.map(ref=><a key={ref.title} href={ref.url} target="_blank" rel="noreferrer"><span>{ref.title}<small>{ref.issuer} · {ref.relevance}</small></span><strong>Mở nguồn ↗</strong></a>)}</div>}
             <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (trích xuất chữ ngay trên thiết bị)</small><input type="file" accept=".pdf,.docx,.txt" multiple onChange={e=>void handleFiles(e.target.files)}/></label>
-            <label className="upload-label image-upload"><FileUp size={18}/> Tải ảnh sơ đồ / bản vẽ / ảnh hiện trạng <small>PNG, JPG, WEBP · tối đa 4 ảnh, mỗi ảnh 3 MB. AI sẽ phân tích và dựng lại sơ đồ vector.</small><input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={async e=>{const files=Array.from(e.target.files||[]);if(!files.length)return;if(files.length+referenceImages.length>4){setFileStatus('Chỉ tải tối đa 4 ảnh tham chiếu.');e.target.value='';return;}try{const next=await Promise.all(files.map(async file=>{if(file.size>3*1024*1024)throw new Error('Ảnh '+file.name+' vượt quá 3 MB.');return {name:file.name,mimeType:file.type,dataUrl:await fileAsDataUrl(file)}}));setReferenceImages(prev=>[...prev,...next]);setFileStatus('Đã nhận '+next.length+' ảnh tham chiếu. Ảnh sẽ được gửi cho mô hình AI có khả năng đọc hình ảnh khi tạo phương án.')}catch(err){setFileStatus(err instanceof Error?err.message:'Không đọc được ảnh.')}e.target.value=''}}/></label>
-            {referenceImages.length>0&&<div className="reference-image-list">{referenceImages.map((img,i)=><div className="reference-image-chip" key={img.name+i}><img src={img.dataUrl} alt={img.name}/><span>{img.name}</span><button type="button" onClick={()=>setReferenceImages(prev=>prev.filter((_,j)=>j!==i))}>×</button></div>)}<button type="button" className="clear-images" onClick={()=>setReferenceImages([])}>Xóa ảnh tham chiếu</button></div>}
+            <div className="campus-builder"><div className="campus-builder-head"><b>Ghép ảnh khuôn viên theo 4 hướng</b><small>Chụp từng khu vực; không cần một ảnh bao quát toàn trường. Bố cục Bắc ở trên, Đông bên phải.</small></div><div className="campus-grid">{CAMPUS_SLOTS.map(slot=><label className={'campus-slot '+(campusPhotos[slot.id]?'has-photo':'')} key={slot.id}><span>{slot.label}</span>{campusPhotos[slot.id]?<img src={campusPhotos[slot.id]} alt={'Ảnh '+slot.label}/>:<small>+ Chọn ảnh</small>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>3*1024*1024){setFileStatus('Ảnh '+file.name+' vượt quá 3 MB.');e.target.value='';return}try{const dataUrl=await fileAsDataUrl(file);setCampusPhotos(prev=>({...prev,[slot.id]:dataUrl}));setFileStatus('Đã thêm ảnh vị trí '+slot.label+'. Có thể bổ sung ảnh ở các ô khác.')}catch(err){setFileStatus(err instanceof Error?err.message:'Không đọc được ảnh.')}e.target.value=''}}/></label>)}</div><div className="campus-builder-foot"><span>{Object.keys(campusPhotos).length}/9 vị trí đã có ảnh</span><button type="button" className="clear-images" onClick={()=>setCampusPhotos({})}>Xóa toàn bộ ảnh khuôn viên</button></div><p>Ảnh sẽ được ghép thành một bảng bố cục 3×3 có nhãn phương hướng để AI dựng sơ đồ tổng thể. Đây là ghép theo vị trí, không tự căn chỉnh phối cảnh; nên chụp chồng lấn một phần giữa các khu vực và ghi rõ lối nối/ranh giới.</p></div>
+            <label className="upload-label image-upload"><FileUp size={18}/> Tải thêm ảnh sơ đồ / bản vẽ riêng <small>PNG, JPG, WEBP · tối đa 4 ảnh bổ sung, mỗi ảnh 3 MB.</small><input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={async e=>{const files=Array.from(e.target.files||[]);if(!files.length)return;if(files.length+referenceImages.length>4){setFileStatus('Chỉ tải tối đa 4 ảnh bổ sung.');e.target.value='';return;}try{const next=await Promise.all(files.map(async file=>{if(file.size>3*1024*1024)throw new Error('Ảnh '+file.name+' vượt quá 3 MB.');return {name:file.name,mimeType:file.type,dataUrl:await fileAsDataUrl(file)}}));setReferenceImages(prev=>[...prev,...next]);setFileStatus('Đã nhận '+next.length+' ảnh bổ sung.')}catch(err){setFileStatus(err instanceof Error?err.message:'Không đọc được ảnh.')}e.target.value=''}}/></label>
+            {referenceImages.length>0&&<div className="reference-image-list">{referenceImages.map((img,i)=><div className="reference-image-chip" key={img.name+i}><img src={img.dataUrl} alt={img.name}/><span>{img.name}</span><button type="button" onClick={()=>setReferenceImages(prev=>prev.filter((_,j)=>j!==i))}>×</button></div>)}<button type="button" className="clear-images" onClick={()=>setReferenceImages([])}>Xóa ảnh bổ sung</button></div>}
             {fileName&&<div className="file-chip"><FileText size={15}/>{fileName}<button onClick={()=>handleFile()}>×</button></div>}{fileStatus&&<div className="notice"><FileText size={16}/>{fileStatus}</div>}
             <label>Thông tin thực tế, phân công và yêu cầu riêng</label><textarea value={notes} onChange={e=>{setNotes(e.target.value);setLegalReviewConfirmed(false)}} rows={5} placeholder="Nêu rõ nếu đã có: mục tiêu/kết quả cần đạt; số liệu hiện trạng; đối tượng và phạm vi; người/bộ phận chủ trì, phối hợp; thời hạn; kinh phí/nguồn lực; sản phẩm/minh chứng; người có thẩm quyền ký; phụ lục hoặc yêu cầu riêng. Không có thông tin nào thì để trống, hệ thống sẽ đánh dấu cần xác nhận."/>
             <button className="generate" onClick={generate} disabled={busy}><Sparkles size={18}/>{busy?'Đang xử lý...':'Tạo dự thảo văn bản'}</button>
