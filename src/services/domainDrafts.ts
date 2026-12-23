@@ -57,7 +57,24 @@ const MONTHS = [
   ['Tháng 6–7/2027','Bảo quản, sắp xếp tài nguyên và thiết bị trong hè; chuẩn bị điều kiện phục vụ năm học mới.','Danh mục bảo quản; biên bản kiểm tra; đề xuất chuẩn bị năm học mới.']
 ]
 
-const timelineText = () => MONTHS.map((r,i) => `${i+1}. ${r[0]}\n   Nội dung: ${r[1]}\n   Sản phẩm/minh chứng: ${r[2]}\n   Chủ trì, phối hợp: Nhân viên phụ trách thư viện – thiết bị chủ trì tham mưu và tổng hợp; Hiệu trưởng chỉ đạo; tổ chuyên môn, giáo viên chủ nhiệm, Tổng phụ trách Đội phối hợp theo nội dung hoạt động.`).join('\n')
+const MONTHLY_RESPONSIBILITIES = [
+  'Nhân viên thư viện – thiết bị tổng hợp hồ sơ; Hiệu trưởng chỉ đạo; tổ chuyên môn và giáo viên cung cấp dữ liệu.',
+  'Nhân viên thư viện – thiết bị hướng dẫn; giáo viên chủ nhiệm phổ biến nội quy; tổ trưởng chuyên môn kiểm tra việc triển khai.',
+  'Nhân viên thư viện – thiết bị chuẩn bị nội dung; Tổng phụ trách Đội và giáo viên phối hợp truyền thông, tổ chức hoạt động đọc.',
+  'Nhân viên thư viện – thiết bị phụ trách trưng bày; giáo viên lựa chọn tài liệu và hướng dẫn học sinh tạo sản phẩm.',
+  'Nhân viên thư viện – thiết bị giới thiệu sách; Tổng phụ trách Đội phối hợp phát thanh; người quản lý thiết bị rà soát thiết bị học kỳ I.',
+  'Nhân viên thư viện – thiết bị thống kê; tổ trưởng chuyên môn đối chiếu kết quả; Hiệu trưởng chủ trì sơ kết.',
+  'Nhân viên thư viện – thiết bị cập nhật lịch phục vụ; giáo viên chủ nhiệm duy trì hoạt động đọc và theo dõi học sinh.',
+  'Nhân viên thư viện – thiết bị phối hợp giáo viên xây dựng chủ đề; tổ chuyên môn hỗ trợ tích hợp học liệu.',
+  'Nhân viên thư viện – thiết bị tham mưu chương trình; Tổng phụ trách Đội và giáo viên tổ chức hoạt động; Hiệu trưởng phê duyệt.',
+  'Nhân viên thư viện – thiết bị kiểm kê, tự đánh giá; tổ chuyên môn phối hợp đối chiếu; Hiệu trưởng kiểm tra, phê duyệt.',
+  'Nhân viên thư viện – thiết bị bảo quản, sắp xếp; Hiệu trưởng chỉ đạo; bộ phận được giao kiểm tra cơ sở vật chất.'
+]
+const timelineText = () => [
+  '| Thời gian | Nhiệm vụ cụ thể gắn với kế hoạch | Chủ trì và phối hợp | Sản phẩm/minh chứng |',
+  '|---|---|---|---|',
+  ...MONTHS.map((r,i) => `| ${r[0]} | ${r[1]} | ${MONTHLY_RESPONSIBILITIES[i]} | ${r[2]} |`)
+].join('\\n')
 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
