@@ -154,10 +154,7 @@ export default function App() {
 
   }
   async function downloadWord(){
-    if(!quality.ready){
-      setNotice('Chưa thể xuất Word ở trạng thái dùng ngay. Vui lòng hoàn thiện các trường còn thiếu được liệt kê trong mục kiểm tra chất lượng, sau đó tạo lại dự thảo. Bản TXT vẫn có thể tải để tham khảo.');
-      return;
-    }
+    if(!result.trim()) return
     const font='Times New Roman'
     const run=(text:string,bold=false,size=14)=>new TextRun({text,bold,font,size:size*2})
     const para=(text:string,opts:any={})=>new Paragraph({children:[run(text,!!opts.bold,opts.size||14)],alignment:opts.alignment||AlignmentType.JUSTIFIED,spacing:{line:360,before:0,after:0},indent:opts.indent===false?undefined:{firstLine:567},...opts.extra})
@@ -178,6 +175,9 @@ export default function App() {
       ]})
     ]})]})
     const children:any[]=[header,new Paragraph({text:'',spacing:{after:180}})]
+    if(!quality.ready){
+      children.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{line:300,before:0,after:180},children:[new TextRun({text:'BẢN DỰ THẢO – CẦN RÀ SOÁT, XÁC NHẬN TRƯỚC KHI BAN HÀNH',bold:true,color:'A16207',font,size:20})]}))
+    }
     if(lines[0]) children.push(para(lines[0],{bold:true,size:16,alignment:AlignmentType.CENTER,indent:false,extra:{spacing:{line:360,before:0,after:80}}}))
     if(lines[1]) children.push(para(lines[1],{bold:true,size:14,alignment:AlignmentType.CENTER,indent:false,extra:{spacing:{line:360,before:0,after:240}}}))
     for(let i=0;i<bodyLines.length;){
@@ -212,7 +212,7 @@ export default function App() {
     }
     const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1984,right:850,header:567,footer:567}}},children}],styles:{default:{document:{run:{font:'Times New Roman',size:28},paragraph:{spacing:{line:360,before:0,after:0}}}}}})
     const blob=await Packer.toBlob(doc)
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Du-thao-van-ban-Hong-AI.docx';a.click();URL.revokeObjectURL(url)
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=quality.ready?'Van-ban-da-kiem-tra-Hong-AI.docx':'BAN-DU-THAO-can-ra-soat-Hong-AI.docx';a.click();URL.revokeObjectURL(url)
   }
   function downloadText(){
     const blob = new Blob([result],{type:'text/plain;charset=utf-8'})
@@ -268,7 +268,7 @@ export default function App() {
             {notice&&<div className="notice"><AlertTriangle size={16}/>{notice}</div>}
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
-            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!quality.ready} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Hoàn thiện các trường còn thiếu trước khi xuất Word'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Word đang khóa – cần hoàn thiện'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><div className="result-preview">{renderDocumentPreview(result)}</div></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
+            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!result.trim()} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Tải Word bản dự thảo; các cảnh báo cần được rà soát trước khi ban hành'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Tải Word – bản dự thảo'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><div className="result-preview">{renderDocumentPreview(result)}</div></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
             <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành thay đổi theo lựa chọn UBND cấp xã hoặc nhà trường; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3,5 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5. Số, ký hiệu và thẩm quyền ký vẫn phải được kiểm tra theo loại văn bản.</div>
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra.</p></div></div>
           </section>
