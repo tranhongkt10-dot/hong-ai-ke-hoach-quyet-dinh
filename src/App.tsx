@@ -47,6 +47,24 @@ export default function App() {
   const [notice,setNotice] = useState('')
   const wordCount = useMemo(()=>source.trim().split(/\s+/).filter(Boolean).length,[source])
   const quality = useMemo(()=>inspectDocumentReadiness(result,{docType,subject,source,legalBases,scope}),[result,docType,subject,source,legalBases,scope])
+  async function handleFiles(files: FileList | null){
+    if(!files?.length) return
+    const selected=Array.from(files)
+    setFileStatus('Đang đọc và tổng hợp '+selected.length+' tệp nguồn...')
+    try {
+      const extracted=await Promise.all(selected.map(async file=>({name:file.name,text:await extractDocumentText(file)})))
+      const usable=extracted.filter(item=>item.text?.trim())
+      const failed=extracted.filter(item=>!item.text?.trim()).map(item=>item.name)
+      if(usable.length){
+        const combined=usable.map(item=>'===== TÀI LIỆU NGUỒN: '+item.name+' =====\\n'+item.text).join('\\n\\n')
+        setSource(prev=>[prev.trim(),combined].filter(Boolean).join('\\n\\n'))
+        setFileName(prev=>[prev,usable.map(item=>item.name).join(', ')].filter(Boolean).join(', '))
+      }
+      setFileStatus((usable.length?'Đã đọc '+usable.length+' tệp và ghép nội dung vào hồ sơ đầu vào. ':'')+(failed.length?'Không trích xuất được: '+failed.join(', ')+'. Có thể là bản scan/ảnh; cần bản PDF có lớp chữ hoặc OCR.':'Hãy kiểm tra lại số hiệu, ngày tháng, bảng biểu và chữ ký trong từng văn bản gốc.'))
+    } catch(error) {
+      setFileStatus(error instanceof Error?error.message:'Không đọc được các tệp đã chọn. Vui lòng thử lại.')
+    }
+  }
   async function handleFile(file?: File){
     if(!file){setFileName('');setFileStatus('');return}
     setFileName(file.name);setFileStatus('Đang đọc nội dung tệp ngay trên trình duyệt...')
@@ -151,7 +169,7 @@ export default function App() {
       const isSign=/^(HIỆU TRƯỞNG|GIÁM ĐỐC|CHỦ TỊCH|KT\.|TL\.|TM\.)/i.test(t)
       children.push(para(t,{bold:isSection||isSign,size:14,alignment:isDate||isSign?AlignmentType.RIGHT:AlignmentType.JUSTIFIED,indent:!isSection&&!isSign&&!t.startsWith('-')&&!/^\d+\./.test(t)}))
     }
-    const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850,header:567,footer:567}}},children}],styles:{default:{document:{run:{font:'Times New Roman',size:28},paragraph:{spacing:{line:360,before:0,after:0}}}}}})
+    const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1984,right:850,header:567,footer:567}}},children}],styles:{default:{document:{run:{font:'Times New Roman',size:28},paragraph:{spacing:{line:360,before:0,after:0}}}}}})
     const blob=await Packer.toBlob(doc)
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Du-thao-van-ban-Hong-AI.docx';a.click();URL.revokeObjectURL(url)
   }
@@ -202,7 +220,7 @@ export default function App() {
               </a>)}
             </div>
             {/thư viện|thiết bị|văn hóa đọc/i.test(subject)&&<div className="legal-sources"><b>Căn cứ chuyên ngành được nhận diện theo yêu cầu</b><p>Danh mục định hướng tra cứu từ nguồn chính thức. Trợ lý chưa tự động xác nhận hiệu lực từng văn bản; cần đối chiếu văn bản sửa đổi và hướng dẫn địa phương.</p>{LIBRARY_REFERENCES.map(ref=><a key={ref.title} href={ref.url} target="_blank" rel="noreferrer"><span>{ref.title}<small>{ref.issuer} · {ref.relevance}</small></span><strong>Mở nguồn ↗</strong></a>)}</div>}
-            <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (trích xuất chữ ngay trên thiết bị)</small><input type="file" accept=".pdf,.docx,.txt" onChange={e=>void handleFile(e.target.files?.[0])}/></label>
+            <label className="upload-label"><FileUp size={18}/> Tải văn bản nguồn <small>PDF, DOCX, TXT (trích xuất chữ ngay trên thiết bị)</small><input type="file" accept=".pdf,.docx,.txt" multiple onChange={e=>void handleFiles(e.target.files)}/></label>
             {fileName&&<div className="file-chip"><FileText size={15}/>{fileName}<button onClick={()=>handleFile()}>×</button></div>}{fileStatus&&<div className="notice"><FileText size={16}/>{fileStatus}</div>}
             <label>Ghi chú / thời hạn / yêu cầu riêng</label><input value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Ví dụ: hoàn thành trước ngày ..."/>
             <button className="generate" onClick={generate} disabled={busy}><Sparkles size={18}/>{busy?'Đang xử lý...':'Tạo dự thảo văn bản'}</button>
@@ -210,7 +228,7 @@ export default function App() {
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
             {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!quality.ready} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Hoàn thiện các trường còn thiếu trước khi xuất Word'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Word đang khóa – cần hoàn thiện'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã qua kiểm tra dữ liệu đầu vào cơ bản':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động chỉ phát hiện dấu hiệu thiếu dữ liệu và lỗi cấu trúc; không thay thế xác minh pháp lý hoặc phê duyệt của người có thẩm quyền.</small></div></div><pre className="result-text">{result}</pre></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
-            <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành thay đổi theo lựa chọn UBND cấp xã hoặc nhà trường; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5. Số, ký hiệu và thẩm quyền ký vẫn phải được kiểm tra theo loại văn bản.</div>
+            <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành thay đổi theo lựa chọn UBND cấp xã hoặc nhà trường; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3,5 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5. Số, ký hiệu và thẩm quyền ký vẫn phải được kiểm tra theo loại văn bản.</div>
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra.</p></div></div>
           </section>
         </div>
