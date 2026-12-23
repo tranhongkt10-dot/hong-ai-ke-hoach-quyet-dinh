@@ -146,6 +146,33 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     }
   }
 
+  const isPccc=/pccc|phòng cháy|chữa cháy|cứu nạn,? cứu hộ/i.test(input.subject+' '+documentText)
+  if(isActionPlan && isPccc) {
+    const pcccRequired:[string,RegExp][]=[
+      ['xác định đúng loại hồ sơ và Mẫu PC06',/mẫu\s*(?:số\s*)?pc06/i],
+      ['thông tin nhận diện cơ sở, người đứng đầu và liên hệ',/tên cơ sở|người đứng đầu cơ sở|địa chỉ|số điện thoại/i],
+      ['đặc điểm nguy hiểm về cháy, nổ, độc và công năng',/nguy hiểm.*cháy|cháy, nổ, độc|chất cháy|công năng/i],
+      ['thống kê lực lượng, phương tiện và hệ thống tại chỗ',/lực lượng.*tại chỗ|phương tiện.*chữa cháy|thiết bị báo cháy/i],
+      ['nguồn nước chữa cháy trong và ngoài cơ sở',/nguồn nước/i],
+      ['sơ đồ thoát nạn và bố trí phương tiện theo khu vực',/sơ đồ.*thoát nạn|lối thoát nạn/i],
+      ['số điện thoại cơ quan cần thông báo',/số điện thoại.*(?:cơ quan|lực lượng)|điện thoại cần thông báo/i],
+      ['tình huống giả định trong và ngoài giờ làm việc',/ngoài giờ làm việc|trong giờ làm việc/i],
+      ['dự kiến lực lượng, phương tiện và tổ chức thoát nạn',/tổ chức thoát nạn|kiểm đếm|lực lượng.*phương tiện/i],
+      ['lưu ý an toàn và giới hạn thao tác',/an toàn.*(?:chữa cháy|cứu nạn)|người chưa được huấn luyện/i]
+    ]
+    const missingPccc=pcccRequired.filter(([,re])=>!re.test(text)).map(([label])=>label)
+    if(missingPccc.length) issues.push('Phương án PCCC chưa chứng minh đủ nội dung theo PC06; còn thiếu: '+missingPccc.join('; ')+'. Không được coi bản này là hồ sơ hoàn chỉnh.')
+    if(!/không dùng thay mẫu pc06|chưa đủ dữ liệu.*không trình ký|không thay thế mẫu pc06/i.test(text)) {
+      issues.push('Phải cảnh báo rõ bản nháp AI không thay thế Mẫu PC06 và không được trình ký khi chưa hoàn thiện dữ liệu.')
+    }
+    if(/điểm tập kết|lối thoát nạn|vị trí bình chữa cháy|nguồn nước/i.test(text) && !/khảo sát|bản vẽ hiện trạng|đo đạc|xác minh thực địa/i.test(text)) {
+      issues.push('Thông tin mặt bằng/thoát nạn/thiết bị/nguồn nước chưa có dấu vết khảo sát hoặc xác minh hiện trường.')
+    }
+    if(/\[cần xác nhận|\[cần khảo sát|\[cần hồ sơ/i.test(text)) {
+      issues.push('Còn dữ liệu PCCC trọng yếu chưa xác nhận; chỉ được xuất bản nháp thu thập dữ liệu, không gắn trạng thái hoàn chỉnh.')
+    }
+  }
+
   if(input.docType==='Báo cáo'&&!/số liệu|kết quả|hạn chế|nguyên nhân/.test(text)) issues.push('Báo cáo cần có số liệu/kết quả, hạn chế và nguyên nhân để bảo đảm tính phân tích.')
   if(input.docType==='Biên bản'&&!/thời gian|địa điểm|thành phần|kết luận|chữ ký/.test(text)) issues.push('Biên bản cần đối chiếu thời gian, địa điểm, thành phần, kết luận và chữ ký thực tế.')
   if(isPlan&&has(/chỉ tiêu/)&&!has(/tỷ lệ|số lượng|mức độ|đạt ít nhất|đạt tối thiểu|theo số liệu|cách tính/)) {
