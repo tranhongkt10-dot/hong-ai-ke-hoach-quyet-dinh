@@ -21,6 +21,28 @@ const types: {name:DocType;desc:string}[] = [
   {name:'Phân công nhiệm vụ',desc:'Giao việc, người phụ trách và thời hạn'},
 ]
 const initialText = ''
+const FALLBACK_ACTION_PLAN_DIAGRAM:AIDiagram = {
+  title:'Sơ đồ quy trình khung của phương án – cần hiệu chỉnh theo tình huống thực tế',
+  type:'flow',
+  purpose:'Minh họa trình tự điều phối tổng quát; không thay thế quy trình chuyên ngành hoặc sơ đồ mặt bằng đã khảo sát.',
+  nodes:[
+    {id:'p1',label:'Tiếp nhận / phát hiện',detail:'Ghi nhận thông tin, báo đầu mối',x:140,y:180,shape:'ellipse'},
+    {id:'p2',label:'Đánh giá tình huống',detail:'Xác minh, phân loại mức độ',x:380,y:180,shape:'diamond'},
+    {id:'p3',label:'Kích hoạt phương án',detail:'Người có thẩm quyền quyết định',x:620,y:180},
+    {id:'p4',label:'Tổ chức xử lý',detail:'Triển khai nhiệm vụ theo phân công',x:860,y:180},
+    {id:'p5',label:'Phối hợp / điều chỉnh',detail:'Báo cáo và đề nghị hỗ trợ khi cần',x:620,y:390},
+    {id:'p6',label:'Kết thúc / đánh giá',detail:'Kiểm tra, khắc phục, báo cáo, lưu hồ sơ',x:300,y:390,shape:'ellipse'}
+  ],
+  edges:[
+    {from:'p1',to:'p2'},
+    {from:'p2',to:'p3',label:'đủ điều kiện'},
+    {from:'p3',to:'p4'},
+    {from:'p4',to:'p5',label:'phát sinh / cần phối hợp'},
+    {from:'p5',to:'p6',label:'đủ điều kiện kết thúc'},
+    {from:'p2',to:'p1',label:'cần xác minh thêm'}
+  ],
+  warning:'SƠ ĐỒ KHUNG THAM KHẢO. Phải thay bằng quy trình, vai trò, điều kiện kích hoạt và tuyến báo cáo đã được xác nhận. Không dùng thay sơ đồ hiện trường/PCCC.'
+}
 
 function splitMarkdownTableRow(line:string):string[] {
   return line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(cell=>cell.trim())
@@ -172,7 +194,8 @@ export default function App() {
           endpoint:aiEndpoint,docType,issuer:issuerType,scope,subject:subject.trim(),
           source,legalBases,notes:notes+(showCampusInputs&&campusSurvey?'\n\nDỮ LIỆU KHẢO SÁT KHUÔN VIÊN DO NGƯỜI DÙNG CUNG CẤP (cần ghi nguồn/xác minh):\n'+campusSurvey:'')+(campusImage?'\n\nẢNH KHUÔN VIÊN ĐÍNH KÈM LÀ ẢNH GHÉP LƯỚI 3x3: Bắc ở hàng trên, Nam ở hàng dưới, Tây bên trái, Đông bên phải. Mỗi ô mang nhãn vị trí; ô trống là chưa có ảnh, không được suy đoán công trình ở đó. Đây là ghép bố cục theo vùng, KHÔNG phải ảnh panorama đã căn chỉnh phối cảnh. Hãy giữ đúng quan hệ vị trí, nêu vùng chưa rõ và yêu cầu xác minh thực địa.':''),extractedFiles:'',images
         })
-        const validDiagrams=showDiagramInputs?(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0):[]
+        const generatedDiagrams=showDiagramInputs?(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0):[]
+        const validDiagrams=generatedDiagrams.length?generatedDiagrams:(docType==='Phương án'?[FALLBACK_ACTION_PLAN_DIAGRAM]:[])
         setDiagrams(validDiagrams)
         const diagramAppendix=validDiagrams.length?'\n\nPHỤ LỤC: SƠ ĐỒ MINH HỌA\n'+validDiagrams.map(d=>'\n'+d.title+'\n'+d.nodes.map((n,i)=>n.label+(i<d.nodes.length-1?'  →  ':'')).join('')+(d.warning?'\nLưu ý: '+d.warning:'')).join('\n') : ''
         setResult(withOfficialHeader(ai.document+diagramAppendix,docType,issuerType))
@@ -185,7 +208,7 @@ export default function App() {
         setNotice('Đã nhận dự thảo từ mô hình AI. Đây chưa phải xác nhận pháp lý hoặc phê duyệt ban hành. '+alerts.join(' • '))
       }catch(error){
         setNotice('Không gọi được AI: '+(error instanceof Error?error.message:'Lỗi không xác định')+'. Hệ thống chuyển sang mẫu nghiệp vụ dự phòng; bản này không phải kết quả do AI tạo.')
-        setDiagrams([])
+        setDiagrams(docType==='Phương án'?[FALLBACK_ACTION_PLAN_DIAGRAM]:[])
         const structured=buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\n'),notes)
         setResult(withOfficialHeader(structured,docType,issuerType))
       }finally{setBusy(false)}
@@ -220,6 +243,7 @@ export default function App() {
     }
     setBusy(true);setNotice('')
     const structured = buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\n\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\n'),notes)
+    setDiagrams(docType==='Phương án'?[FALLBACK_ACTION_PLAN_DIAGRAM]:[])
     setResult(withOfficialHeader(structured,docType,issuerType));setBusy(false)
     setNotice(isOverlyBroadSchoolPlan
       ? 'Đã tạo khung kế hoạch tham mưu sơ bộ từ tên nhiệm vụ. Hãy bổ sung văn bản chỉ đạo, mục tiêu/chỉ tiêu, mốc thời gian và dữ liệu thực tế để hoàn thiện. Hệ thống không tự bịa căn cứ pháp lý, số liệu, người phụ trách hoặc thẩm quyền.'
