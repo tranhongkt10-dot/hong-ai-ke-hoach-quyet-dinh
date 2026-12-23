@@ -272,5 +272,5 @@ GHI CHÚ KIỂM SOÁT
 - Đây là bản tham mưu chuyên môn có nội dung triển khai và phụ lục, không phải xác nhận pháp lý tự động.
 - Chưa có văn bản hướng dẫn năm học 2026–2027 của địa phương trong hồ sơ đầu vào; không tự tạo số hiệu hoặc mốc báo cáo.
 - Chỉ tiêu 100% là mục tiêu quản trị đề xuất, cần Hiệu trưởng xem xét tính khả thi và phê duyệt.
-- Đã đối chiếu các sửa đổi liên quan của Thông tư 13/2025/TT-BGDĐT và Thông tư 27/2025/TT-BGDĐT. Thông tư 13/2025/TT-BGDĐT hết hiệu lực từ 01/3/2027; phải kiểm tra văn bản thay thế trước khi thực hiện nhiệm vụ từ thời điểm đó. Vẫn phải kiểm tra bản chính thức và hướng dẫn địa phương tại ngày ký.${sourceBlock}${noteBlock}`
+- Đã đối chiếu các sửa đổi liên quan của Thông tư 13/2025/TT-BGDĐT và Thông tư 27/2025/TT-BGDĐT. Thông tư 13/2025/TT-BGDĐT hết hiệu lực từ 01/3/2027; phải kiểm tra văn bản thay thế trước khi thực hiện nhiệm vụ từ thời điểm đó. Vẫn phải kiểm tra bản chính thức và hướng dẫn địa phương tại ngày ký.${sourceBlock}${noteBlock}\n\nPHỤ LỤC CUỐI. BẢNG TIẾN ĐỘ THỰC HIỆN CỤ THỂ THEO TỪNG THÁNG\nBảng này liên kết trực tiếp với nhiệm vụ tại Mục V; khi lập bản dùng thực tế phải cập nhật người được giao, hạn hoàn thành và tình trạng minh chứng.\n\n${timeline}`
 }
