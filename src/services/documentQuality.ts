@@ -43,9 +43,9 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     if(!has(/sản phẩm|minh chứng|đầu ra/)) issues.push('Chưa xác định sản phẩm đầu ra/minh chứng để nghiệm thu kết quả.')
     if(!has(/rủi ro|phương án dự phòng|xử lý vướng mắc/)) issues.push('Chưa thể hiện quản trị rủi ro hoặc phương án xử lý khi triển khai.')
     if(!has(/số liệu nền|hiện trạng|khảo sát|kiểm kê/)) issues.push('Chưa thể hiện dữ liệu nền/hiện trạng làm cơ sở xác lập chỉ tiêu.')
-    const monthlyRows = (documentText.match(/\\|\\s*Tháng\\s*(?:8|9|10|11|12|1|2|3|4|5|6(?:–|-|\\sđến\\s*)7)\\s*\\|/gi) || []).length
+    const monthlyRows = (documentText.match(/^\\|\\s*Tháng\\s*(?:8|9|10|11|12|1|2|3|4|5|6|7)(?:\\/20\\d{2})?\\s*\\|/gim) || []).length
     const hasMonthlyTable = /\\|\\s*Thời gian\\s*\\|/i.test(documentText) && /\\|\\s*Nhiệm vụ cụ thể/i.test(documentText) && /\\|\\s*Chủ trì/i.test(documentText) && /\\|\\s*Sản phẩm/i.test(documentText)
-    if(!hasMonthlyTable || monthlyRows < 11) issues.push('Bảng tiến độ cuối kế hoạch chưa đạt yêu cầu: phải có các mốc tháng 8 đến tháng 7, nhiệm vụ cụ thể gắn với nội dung kế hoạch, chủ trì/phối hợp và sản phẩm/minh chứng.')
+    if(!hasMonthlyTable || monthlyRows < 12) issues.push('Bảng tiến độ cuối kế hoạch chưa đạt yêu cầu: phải có đủ 12 dòng riêng biệt từ tháng 8 đến tháng 7 (không gộp tháng 6–7), nhiệm vụ cụ thể gắn với nội dung kế hoạch, chủ trì/phối hợp và sản phẩm/minh chứng.')
 
   }
   if(input.docType==='Quyết định') {
