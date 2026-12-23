@@ -1,0 +1,9 @@
+name = "hong-ai-ke-hoach-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-23"
+
+[vars]
+# Set FRONTEND_ORIGIN to the exact GitHub Pages origin before deployment.
+FRONTEND_ORIGIN = "https://tranhongkt10-dot.github.io"
+AI_MODEL = "replace-with-your-provider-model"
+AI_BASE_URL = "https://api.openai.com/v1"
