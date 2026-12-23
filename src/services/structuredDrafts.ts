@@ -28,6 +28,17 @@ function monthlySchoolYearTable(title:string, specific:string[], scope:string) {
  ];
  return ['| Thời gian | Nhiệm vụ cụ thể gắn với nội dung kế hoạch | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...activities.map(x=>'| '+x.join(' | ')+' |')].join('\n')+'\n\nGhi chú: Bảng tiến độ từ tháng 8 đến tháng 7 phải điều chỉnh theo thời điểm ban hành, thời hạn chỉ đạo và lịch thực tế của '+scope+'. Không ghi nhiệm vụ đã hoàn thành nếu chưa có minh chứng; không tự gán tên cá nhân hoặc kinh phí.';
 }
+function phasedTimelineTable(scope:string) {
+ const rows=[
+  ['Giai đoạn 1 – Chuẩn bị','Tiếp nhận và phân tích nhiệm vụ; rà soát căn cứ, đối tượng, phạm vi, hiện trạng, dữ liệu nền, điều kiện và rủi ro.','Đầu mối tham mưu chủ trì; các bộ phận cung cấp hồ sơ.','Phiếu phân tích; danh mục căn cứ; dữ liệu nền; danh mục vấn đề cần xử lý.'],
+  ['Giai đoạn 2 – Hoàn thiện phương án','Xác định mục tiêu, chỉ tiêu có căn cứ; lựa chọn giải pháp; thống nhất đầu mối, phối hợp, nguồn lực và tiêu chí nghiệm thu.','Bộ phận chuyên môn chủ trì; bộ phận liên quan phối hợp; người đứng đầu xem xét.','Phương án/kế hoạch chi tiết; bảng phân công; dự toán hoặc xác nhận không phát sinh kinh phí.'],
+  ['Giai đoạn 3 – Tổ chức thực hiện','Triển khai các nhiệm vụ theo thứ tự ưu tiên và mốc được phê duyệt; ghi nhận tiến độ, sản phẩm, khó khăn và điều chỉnh được chấp thuận.','Đầu mối từng nhiệm vụ chịu trách nhiệm; bộ phận phối hợp thực hiện.','Sản phẩm từng nhiệm vụ; nhật ký/phiếu theo dõi; hồ sơ minh chứng.'],
+  ['Giai đoạn 4 – Kiểm tra, khắc phục','Kiểm tra tiến độ, chất lượng, mức độ đạt mục tiêu và sử dụng nguồn lực; lập danh mục tồn tại, người xử lý và hạn khắc phục.','Đầu mối kiểm tra/tổng hợp chủ trì; người thực hiện giải trình và khắc phục.','Biên bản/phiếu kiểm tra; bảng tồn tại và hạn khắc phục; sản phẩm bổ sung.'],
+  ['Giai đoạn 5 – Nghiệm thu, báo cáo','Đối chiếu kết quả với mục tiêu và tiêu chí; xác nhận sản phẩm, tổng hợp chi phí, đánh giá hiệu quả và lưu trữ hồ sơ.','Bộ phận tham mưu tổng hợp; đầu mối nhiệm vụ xác nhận; người có thẩm quyền xem xét.','Báo cáo kết quả; bảng đối chiếu mục tiêu; danh mục minh chứng; hồ sơ lưu trữ.']
+ ];
+ return ['| Giai đoạn/mốc | Nhiệm vụ cụ thể | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...rows.map(r=>'| '+r.join(' | ')+' |')].join('\\n')+'\\n\\nThời hạn cụ thể của từng giai đoạn phải được xác định theo văn bản giao nhiệm vụ và quyết định phê duyệt tiến độ của '+scope+'. Không tự đặt ngày hoàn thành hoặc ghi nhận kết quả chưa có minh chứng.';
+}
+
 function plan(title:string,scope:string,source:string,notes:string) {
  const all = (title+' '+scope+' '+source+' '+notes).normalize('NFC').toLocaleLowerCase('vi')
  const has=(re:RegExp)=>re.test(all)
@@ -89,7 +100,7 @@ function plan(title:string,scope:string,source:string,notes:string) {
  const separated=separateLegalBases(source)
  const sourceBlock=bullets(separated.source)
  const legalBasisBlock=legalBasisLines(separated.legalBases)
- const monthlyTable=monthlySchoolYearTable(title,specific,scope)
+ const isSchoolYearPlan=/năm học|niên độ năm học|school year|20\\d{2}\\s*[-–/]\\s*20\\d{2}/i.test(title+' '+notes+' '+source)\n const monthlyTable=isSchoolYearPlan?monthlySchoolYearTable(title,specific,scope):phasedTimelineTable(scope)
  return `KẾ HOẠCH
 Triển khai ${title}
 
@@ -165,7 +176,7 @@ THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
 - Người chủ trì, phối hợp, người ký, thời hạn và chế độ báo cáo.
 - Kinh phí, nguồn lực và thẩm quyền phê duyệt.
 - Phụ lục tiến độ/phân công/biểu mẫu theo yêu cầu riêng của nhiệm vụ.
-${closing}\n\nPHỤ LỤC. BẢNG TIẾN ĐỘ THỰC HIỆN THEO TỪNG THÁNG\nBảng này là căn cứ theo dõi, kiểm tra và báo cáo; chỉ cập nhật kết quả có minh chứng.\n\n${monthlyTable}`
+${closing}\n\nPHỤ LỤC. ${isSchoolYearPlan?'BẢNG TIẾN ĐỘ THỰC HIỆN THEO TỪNG THÁNG':'BẢNG TIẾN ĐỘ THỰC HIỆN THEO GIAI ĐOẠN'}\nBảng này là căn cứ theo dõi, kiểm tra và báo cáo; chỉ cập nhật kết quả có minh chứng.\n\n${monthlyTable}`
 }
 function decision(title:string,scope:string,source:string,notes:string) {
  const separated=separateLegalBases(source)
