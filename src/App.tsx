@@ -6,7 +6,7 @@ import { buildLibraryPlanDraft, LIBRARY_REFERENCES } from './services/domainDraf
 import { buildStructuredDraft } from './services/structuredDrafts'
 import { buildLibraryCollaboratorPlan } from './services/libraryCollaboratorPlan'
 import { inspectDocumentReadiness } from './services/documentQuality'
-import { requestAIDraft } from './services/aiDraftClient'
+import { requestAIDraft, type AIDiagram } from './services/aiDraftClient'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
@@ -79,7 +79,7 @@ export default function App() {
   const [notes,setNotes] = useState('')
   const [fileName,setFileName] = useState('')
   const [fileStatus,setFileStatus] = useState('')
-  const [result,setResult] = useState('')
+  const [result,setResult] = useState('')\n  const [diagrams,setDiagrams] = useState<AIDiagram[]>([])
   const [busy,setBusy] = useState(false)
   const [mobile,setMobile] = useState(false)
   const [showPatterns,setShowPatterns] = useState(false)
@@ -127,7 +127,7 @@ export default function App() {
           endpoint:aiEndpoint,docType,issuer:issuerType,scope,subject:subject.trim(),
           source,legalBases,notes,extractedFiles:''
         })
-        setResult(withOfficialHeader(ai.document,docType,issuerType))
+        const validDiagrams=(ai.diagrams||[]).filter(d=>d.title&&Array.isArray(d.nodes)&&d.nodes.length>0)\n        setDiagrams(validDiagrams)\n        const diagramAppendix=validDiagrams.length?'\\n\\nPHỤ LỤC: SƠ ĐỒ MINH HỌA\\n'+validDiagrams.map(d=>'\\n'+d.title+'\\n'+d.nodes.map((n,i)=>n.label+(i<d.nodes.length-1?'  →  ':'')).join('')+(d.warning?'\\nLưu ý: '+d.warning:'')).join('\\n') : ''\n        setResult(withOfficialHeader(ai.document+diagramAppendix,docType,issuerType))
         const alerts=[
           ai.analysis?('Phân tích: '+ai.analysis):'',
           ...(ai.missing_information||[]).map(x=>'Cần bổ sung: '+x),
@@ -137,7 +137,7 @@ export default function App() {
         setNotice('Đã nhận dự thảo từ mô hình AI. Đây chưa phải xác nhận pháp lý hoặc phê duyệt ban hành. '+alerts.join(' • '))
       }catch(error){
         setNotice('Không gọi được AI: '+(error instanceof Error?error.message:'Lỗi không xác định')+'. Hệ thống chuyển sang mẫu nghiệp vụ dự phòng; bản này không phải kết quả do AI tạo.')
-        const structured=buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\\n\\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\\n'),notes)
+        setDiagrams([])\n        const structured=buildStructuredDraft(docType,subject.trim(),scope,[source,legalBases].filter(Boolean).join('\\n\\nCăn cứ pháp lý do người soạn cung cấp để đối chiếu:\\n'),notes)
         setResult(withOfficialHeader(structured,docType,issuerType))
       }finally{setBusy(false)}
       return
@@ -294,7 +294,7 @@ export default function App() {
             {notice&&<div className="notice"><AlertTriangle size={16}/>{notice}</div>}
           </section>
           <section className="panel output-panel"><div className="panel-title"><div><span className="step">03</span><h2>Kết quả dự thảo</h2></div><span className="draft-state"><span/> BẢN NHÁP</span></div>
-            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!result.trim()} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Tải Word bản dự thảo; các cảnh báo cần được rà soát trước khi ban hành'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Tải Word – bản dự thảo'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã hoàn tất kiểm tra cấu trúc và xác nhận thủ công':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động không xác minh tính đúng/sai của dữ kiện, hiệu lực pháp luật hoặc thẩm quyền. Ô xác nhận pháp lý là cam kết rà soát của người soạn, không phải chứng nhận của hệ thống.</small></div></div><div className="result-preview">{renderDocumentPreview(result)}</div></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
+            {result?<><div className="result-toolbar"><span><CheckCircle2 size={16}/> Đã tạo dự thảo</span><button onClick={()=>void downloadWord()} disabled={!result.trim()} title={quality.ready?'Xuất bản Word sau kiểm tra cơ bản':'Tải Word bản dự thảo; các cảnh báo cần được rà soát trước khi ban hành'}><Download size={16}/> {quality.ready?'Tải Word – đã kiểm tra':'Tải Word – bản dự thảo'}</button><button onClick={downloadText}>TXT</button><button onClick={()=>setResult('')}><RotateCcw size={15}/> Làm lại</button></div><div className={quality.ready?'notice quality-ready':'notice quality-review'}><ShieldCheck size={17}/><div><b>{quality.ready?'Đã hoàn tất kiểm tra cấu trúc và xác nhận thủ công':'Chưa đủ điều kiện xác nhận là văn bản dùng ngay'}</b><ul>{quality.issues.map((issue,index)=><li key={index}>{issue}</li>)}</ul><small>Kiểm tra tự động không xác minh tính đúng/sai của dữ kiện, hiệu lực pháp luật hoặc thẩm quyền. Ô xác nhận pháp lý là cam kết rà soát của người soạn, không phải chứng nhận của hệ thống.</small></div></div>{diagrams.length>0&&<section className="diagram-gallery"><div className="diagram-heading"><b>Sơ đồ minh họa phương án</b><small>Sơ đồ được tạo từ nội dung AI; kiểm tra dữ liệu và tính phù hợp trước khi sử dụng.</small></div>{diagrams.map((diagram,index)=><article className="diagram-card" key={diagram.title+index}><h3>{diagram.title}</h3>{diagram.purpose&&<p>{diagram.purpose}</p>}<div className="diagram-flow">{diagram.nodes.map((node,i)=><div className="diagram-step-wrap" key={node.id}><div className="diagram-node"><b>{node.label}</b>{node.detail&&<small>{node.detail}</small>}</div>{i<diagram.nodes.length-1&&<span className="diagram-arrow">→</span>}</div>)}</div>{diagram.edges.length>0&&<small className="diagram-caption">Luồng liên kết: {diagram.edges.map(e=>{const a=diagram.nodes.find(n=>n.id===e.from)?.label||e.from;const b=diagram.nodes.find(n=>n.id===e.to)?.label||e.to;return a+' → '+b+(e.label?' ('+e.label+')':'')}).join(' · ')}</small>}{diagram.warning&&<div className="diagram-warning">{diagram.warning}</div>}</article>)}</section>}<div className="result-preview">{renderDocumentPreview(result)}</div></>:<div className="empty-result"><div className="empty-icon"><ClipboardList size={34}/></div><b>Bản dự thảo sẽ xuất hiện tại đây</b><p>Chọn loại văn bản, nhập nội dung chỉ đạo và nhấn “Tạo dự thảo văn bản”.</p><div className="empty-check"><CheckCircle2 size={16}/> Có cấu trúc rõ ràng</div><div className="empty-check"><CheckCircle2 size={16}/> Đánh dấu thông tin cần bổ sung</div><div className="empty-check"><CheckCircle2 size={16}/> Nhắc kiểm tra căn cứ và thẩm quyền</div></div>}
             <div className="format-note"><b>Thể thức Word mặc định:</b> Quốc hiệu – Tiêu ngữ; cơ quan ban hành thay đổi theo lựa chọn UBND cấp xã hoặc nhà trường; khổ A4; lề trên 2 cm, dưới 2 cm, trái 3,5 cm, phải 1,5 cm; Times New Roman, cỡ 14; giãn dòng 1,5. Số, ký hiệu và thẩm quyền ký vẫn phải được kiểm tra theo loại văn bản.</div>
             <div className="safety-note"><ShieldCheck size={19}/><div><b>Nguyên tắc an toàn văn bản</b><p>Không tự bịa số hiệu, ngày ban hành, căn cứ pháp lý hoặc người ký. Nội dung còn thiếu sẽ được đánh dấu để người soạn kiểm tra. Phiên bản hiện tại sử dụng mẫu và quy tắc nghiệp vụ; chưa kết nối mô hình AI hoặc tra cứu pháp luật trực tiếp.</p></div></div>
           </section>
