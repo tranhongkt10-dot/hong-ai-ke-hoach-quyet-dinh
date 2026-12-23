@@ -19,6 +19,14 @@ export const DOCUMENT_PATTERNS: DocumentPattern[] = [
     sampleBasis: 'Mẫu kế hoạch tập huấn năng lực số và AI; kế hoạch hoạt động Tổ cộng tác viên thư viện; kế hoạch quản lý cơ sở vật chất thư viện; kế hoạch bảo quản, lưu trữ, kiểm kê và phát triển tài nguyên thông tin.'
   },
   {
+    id: 'phuong-an-chuyen-sau',
+    name: 'Phương án chuyên môn',
+    category: 'Phương án',
+    purpose: 'Lựa chọn cách xử lý/tổ chức một vấn đề hoặc tình huống cụ thể; xác định kịch bản, cơ chế chỉ huy, trình tự, phối hợp, nguồn lực, rủi ro, dự phòng và tiêu chí kết thúc.',
+    structure: ['Tên phương án và phạm vi áp dụng', 'Căn cứ, sự cần thiết và hồ sơ đầu vào', 'Đánh giá hiện trạng, vấn đề và điều kiện kích hoạt', 'Mục tiêu, nguyên tắc và giới hạn thẩm quyền', 'Các kịch bản phù hợp và phương án lựa chọn', 'Cơ cấu chỉ huy/điều phối, phân công và tuyến báo cáo', 'Trình tự thực hiện theo từng bước và điều kiện chuyển bước', 'Cơ chế phối hợp nội bộ/bên ngoài', 'Nguồn lực và điều kiện bảo đảm', 'Rủi ro, biện pháp phòng ngừa và phương án dự phòng', 'Kiểm tra, tiêu chí kết thúc, khắc phục và lưu hồ sơ', 'Sơ đồ minh họa phù hợp (chỉ khi cần và có dữ liệu xác minh)', 'Phụ lục: danh sách, biểu mẫu, checklist, sơ đồ hoặc dữ liệu khảo sát'],
+    requiredChecks: ['Phân biệt phương án với kế hoạch; phải làm rõ vấn đề/tình huống và cách xử lý được lựa chọn.', 'Mỗi bước có điều kiện đầu vào, người thực hiện, đầu ra, thời hạn và điều kiện chuyển bước.', 'Xác định rõ người có thẩm quyền kích hoạt/chỉ huy và giới hạn trách nhiệm.', 'Có kịch bản bất lợi, rủi ro, dấu hiệu kích hoạt và phương án dự phòng phù hợp.', 'Không tự tạo nhân sự, số liên hệ, thiết bị, nguồn lực, kinh phí hoặc vị trí hiện trường.', 'Sơ đồ chỉ tạo với phương án hoặc khi người dùng yêu cầu rõ; sơ đồ mặt bằng phải có dữ liệu khảo sát/bản vẽ và được xác minh.']
+  },
+  {
     id: 'quyet-dinh',
     name: 'Quyết định hành chính',
     category: 'Quyết định',
