@@ -74,7 +74,7 @@ const timelineText = () => [
   '| Thời gian | Nhiệm vụ cụ thể gắn với kế hoạch | Chủ trì và phối hợp | Sản phẩm/minh chứng |',
   '|---|---|---|---|',
   ...MONTHS.map((r,i) => `| ${r[0]} | ${r[1]} | ${MONTHLY_RESPONSIBILITIES[i]} | ${r[2]} |`)
-].join('\\n')
+].join('\n')
 
 export function buildLibraryPlanDraft(subject: string, scope: string, source: string, notes: string): string {
   const equipment = /thiết bị/i.test(subject)
