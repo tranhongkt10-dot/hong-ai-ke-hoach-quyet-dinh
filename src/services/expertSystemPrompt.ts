@@ -49,7 +49,7 @@ Chỉ trả về JSON hợp lệ theo cấu trúc:
  "legal_checks": [{"issue":"...","status":"đã có nguồn|cần xác minh","reference":"..."}],
  "missing_information": ["..."],
  "risks": ["..."],
- "quality_notes": ["..."],\n "diagrams": [{"title":"...","type":"flow|organization|timeline|coordination|site_concept","purpose":"...","nodes":[{"id":"n1","label":"...","detail":"..."}],"edges":[{"from":"n1","to":"n2","label":"..."}],"warning":"... hoặc rỗng"}]
+ "quality_notes": ["..."],\n "diagrams": [{"title":"...","type":"flow|organization|timeline|coordination|site_concept","purpose":"...","nodes":[{"id":"n1","label":"...","detail":"...","x":250,"y":300,"shape":"box"}],"edges":[{"from":"n1","to":"n2","label":"..."}],"warning":"... hoặc rỗng"}]
 }
 Không thêm văn bản ngoài JSON.
 `.trim()
