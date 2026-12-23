@@ -25,6 +25,20 @@ Vào **Settings → Pages**, chọn **GitHub Actions** làm nguồn triển khai
 - Thay đổi bất kỳ dữ liệu đầu vào nào đều hủy xác nhận rà soát pháp lý trước đó.
 - Chỉ được xác nhận đã rà soát sau khi người soạn tự đối chiếu văn bản gốc, hiệu lực, sửa đổi/thay thế, điều khoản và thẩm quyền. Ô xác nhận không phải chứng nhận pháp lý của hệ thống.
 
+## Kết nối mô hình AI (tùy chọn)
+
+Giao diện GitHub Pages không lưu khóa API. Dịch vụ trung gian nằm trong thư mục `worker/` và tương thích API dạng OpenAI Chat Completions.
+
+1. Tạo Cloudflare Worker từ thư mục `worker/` bằng Wrangler.
+2. Cấu hình biến `AI_BASE_URL` (mặc định mẫu là `https://api.openai.com/v1`), `AI_MODEL`, `FRONTEND_ORIGIN` đúng origin GitHub Pages.
+3. Đặt khóa nhà cung cấp bằng secret `AI_API_KEY` trên Worker; tuyệt đối không đưa khóa vào `.env` phía trình duyệt hoặc GitHub Pages.
+4. Tạo biến build `VITE_AI_API_URL` trỏ tới URL Worker, ví dụ `https://<worker>.<account>.workers.dev`.
+5. Build và triển khai lại giao diện.
+
+Nếu chưa cấu hình Worker và `VITE_AI_API_URL`, ứng dụng tiếp tục dùng bộ mẫu/quy tắc nghiệp vụ. Khi gọi AI thất bại, giao diện thông báo và chuyển về bản dự phòng; không giả mạo đó là nội dung AI.
+
+Lưu ý: prompt AI hiện kiểm soát nguyên tắc nguồn và chống bịa dữ kiện, nhưng chưa tự kết nối cơ sở dữ liệu pháp luật hoặc công cụ tìm kiếm pháp lý. Người dùng vẫn phải xác minh văn bản gốc, hiệu lực, điều khoản và thẩm quyền.
+
 ## Giới hạn phiên bản hiện tại
 - Ứng dụng hiện tạo dự thảo bằng mẫu và quy tắc nghiệp vụ trong mã nguồn; chưa kết nối mô hình AI để tự nghiên cứu, phân tích hoặc viết văn bản theo ngữ cảnh mở.
 - Chưa kết nối cơ sở dữ liệu pháp luật trực tiếp; danh mục nguồn chỉ hỗ trợ người dùng tra cứu, không tự xác nhận hiệu lực.
