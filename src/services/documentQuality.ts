@@ -21,8 +21,8 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
   // Chỉ bắt buộc căn cứ có số hiệu cụ thể đối với kế hoạch/quyết định;
   // không khóa thông báo, biên bản hoặc báo cáo nội bộ khi loại việc không cần viện dẫn riêng.
   const requiresLegalBasis = ['Kế hoạch','Quyết định'].includes(input.docType)
-  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(input.legalBases)
-  if(requiresLegalBasis && !hasSpecificLegalCitation) issues.push('Chưa có căn cứ pháp lý cụ thể trong ô “Căn cứ pháp lý đã có”. Hãy nhập số hiệu văn bản có nguồn kiểm chứng; không lấy số hiệu xuất hiện ngẫu nhiên trong tài liệu nguồn làm căn cứ của dự thảo.')
+  const hasSpecificLegalCitation = /(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Thông tư liên tịch|Nghị quyết|Chỉ thị|Công văn)\s+(?:số\s*)?\d{1,4}\/[A-ZĐ0-9-]+(?:-[A-ZĐ0-9-]+)?/i.test(documentText.slice(0,2500))
+  if(requiresLegalBasis && !hasSpecificLegalCitation) issues.push('Chưa có căn cứ pháp lý cụ thể trong phần căn cứ ở đầu dự thảo. Hãy nhập số hiệu văn bản có nguồn kiểm chứng; không lấy số hiệu xuất hiện ngẫu nhiên ở phần tài liệu nguồn làm căn cứ của dự thảo.')
   if(!input.source.trim() && !['Biên bản','Thông báo'].includes(input.docType)) {
     issues.push('Chưa có văn bản nguồn hoặc dữ liệu hiện trạng để đối chiếu; cần bổ sung trước khi xác nhận nội dung thực tế.')
   }
