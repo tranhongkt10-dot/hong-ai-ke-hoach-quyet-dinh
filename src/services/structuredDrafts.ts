@@ -11,6 +11,24 @@ function separateLegalBases(input:string) {
 const legalBasisLines=(input:string)=>input.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
 const closing = `\n\nNơi nhận:\n- [Cơ quan/bộ phận nhận văn bản theo thực tế];\n- Lưu: VT, [hồ sơ chuyên môn].\n\nTrường Xuân, ngày ...... tháng ...... năm ......\n\n[CHỨC DANH NGƯỜI CÓ THẨM QUYỀN]\n(Ký, ghi rõ họ tên)`
 
+function monthlySchoolYearTable(title:string, specific:string[]) {
+ const activities = [
+  ['Tháng 8','Rà soát căn cứ, văn bản giao nhiệm vụ, hiện trạng, số liệu nền, đối tượng, nguồn lực và công việc đầu năm đã triển khai. Việc đã qua chỉ ghi nhận khi có minh chứng; việc chưa làm chuyển thành nhiệm vụ khắc phục.','Bộ phận tham mưu chủ trì; người đứng đầu chỉ đạo; các bộ phận liên quan cung cấp dữ liệu.','Phiếu rà soát; danh mục căn cứ; dữ liệu nền; danh sách nội dung tồn tại.'],
+  ['Tháng 9','Hoàn thiện kế hoạch chi tiết, chỉ tiêu có căn cứ, lịch thực hiện và phân công; phổ biến yêu cầu đến các bộ phận/đối tượng liên quan.','Đầu mối tham mưu chủ trì; người đứng đầu phê duyệt; bộ phận phối hợp xác nhận phần việc.','Kế hoạch được duyệt; bảng phân công; lịch công tác; minh chứng phổ biến.'],
+  ['Tháng 10','Triển khai nhiệm vụ chuyên môn trọng tâm thứ nhất: '+(specific[0]||title)+'.','Bộ phận/cá nhân được giao chủ trì; đơn vị liên quan phối hợp theo chức năng.','Hồ sơ triển khai; sản phẩm; dữ liệu và minh chứng thực tế.'],
+  ['Tháng 11','Tiếp tục nhiệm vụ trọng tâm thứ nhất; kiểm tra chất lượng, tiến độ, mức độ tham gia và xử lý nội dung chưa đạt.','Đầu mối nhiệm vụ chủ trì; bộ phận theo dõi kiểm tra; người đứng đầu chỉ đạo xử lý vướng mắc.','Sản phẩm; biên bản/phiếu kiểm tra; danh sách việc cần khắc phục.'],
+  ['Tháng 12','Triển khai nhiệm vụ trọng tâm thứ hai: '+(specific[1]||title)+'. Rà soát tình hình thực hiện học kỳ I.','Bộ phận/cá nhân được giao chủ trì; các đơn vị phối hợp; đầu mối tổng hợp số liệu.','Hồ sơ nhiệm vụ; sản phẩm; bảng theo dõi tiến độ và số liệu học kỳ I.'],
+  ['Tháng 1','Sơ kết học kỳ I; đối chiếu mục tiêu, chỉ tiêu, sản phẩm, kinh phí và minh chứng; điều chỉnh kế hoạch học kỳ II khi được phê duyệt.','Đầu mối tham mưu tổng hợp; các bộ phận báo cáo; người đứng đầu chủ trì xem xét.','Báo cáo sơ kết; bảng đối chiếu chỉ tiêu; nội dung điều chỉnh được duyệt.'],
+  ['Tháng 2','Ổn định triển khai sau kỳ nghỉ; cập nhật lịch, nhân lực, đối tượng và điều kiện; khắc phục tồn tại học kỳ I.','Bộ phận chủ trì từng nhiệm vụ; đầu mối tổng hợp theo dõi; các bên phối hợp.','Lịch cập nhật; phiếu theo dõi khắc phục; minh chứng hoạt động.'],
+  ['Tháng 3','Triển khai nhiệm vụ trọng tâm thứ ba: '+(specific[2]||title)+'. Kiểm tra giữa kỳ II và rà soát thay đổi văn bản, hướng dẫn, thẩm quyền nếu có.','Đầu mối nhiệm vụ chủ trì; bộ phận chuyên môn phối hợp; người đứng đầu xử lý nội dung vượt thẩm quyền.','Sản phẩm nhiệm vụ; biên bản kiểm tra; danh mục văn bản cập nhật.'],
+  ['Tháng 4','Triển khai nhiệm vụ trọng tâm thứ tư: '+(specific[3]||title)+'. Tập trung hoàn thành sản phẩm theo mục tiêu đã phê duyệt.','Bộ phận/cá nhân chủ trì; bộ phận phối hợp thực hiện; đầu mối theo dõi tiến độ.','Sản phẩm đầu ra; bảng tiến độ; hình ảnh/tài liệu/biên bản minh chứng phù hợp.'],
+  ['Tháng 5','Tổng rà soát kết quả năm học; đánh giá chỉ tiêu, chất lượng sản phẩm, mức độ hoàn thành, tồn tại và nguyên nhân; đề xuất nhiệm vụ năm sau.','Đầu mối tham mưu tổng hợp; các bộ phận xác nhận số liệu; người đứng đầu xem xét kết quả.','Báo cáo tổng kết; bảng đối chiếu chỉ tiêu; danh mục minh chứng; kiến nghị.'],
+  ['Tháng 6','Hoàn thiện hồ sơ, bàn giao, lưu trữ, xử lý tồn đọng và bảo quản tài sản/tài liệu liên quan theo nhiệm vụ thực tế.','Bộ phận chủ trì hoàn thiện hồ sơ; bộ phận lưu trữ/tài sản phối hợp; người đứng đầu kiểm tra.','Biên bản bàn giao; danh mục hồ sơ lưu; danh sách tồn đọng và hạn xử lý.'],
+  ['Tháng 7','Đánh giá công tác chuẩn bị chu kỳ tiếp theo; đề xuất điều chỉnh mục tiêu, nguồn lực, lịch và phương án triển khai năm học/công tác mới.','Đầu mối tham mưu chủ trì; các bộ phận góp ý; người đứng đầu xem xét phê duyệt nội dung thuộc thẩm quyền.','Báo cáo chuẩn bị; dự thảo kế hoạch tiếp theo; đề xuất nguồn lực.']
+ ];
+ return ['| Thời gian | Nhiệm vụ cụ thể gắn với nội dung kế hoạch | Chủ trì, phối hợp | Sản phẩm/minh chứng |','|---|---|---|---|',...activities.map(x=>'| '+x.join(' | ')+' |')].join('\\n')+'\\n\\nGhi chú: Đây là khung điều hành năm học từ tháng 8 đến tháng 7. Phải điều chỉnh theo thời điểm ban hành, thời hạn trong văn bản chỉ đạo và chu kỳ thực tế. Không coi nhiệm vụ đã qua là đã hoàn thành nếu chưa có minh chứng; không tự gán tên cá nhân.';
+}
+
 function plan(title:string,scope:string,source:string,notes:string) {
  const all = (title+' '+scope+' '+source+' '+notes).normalize('NFC').toLocaleLowerCase('vi')
  const has=(re:RegExp)=>re.test(all)
@@ -72,6 +90,7 @@ function plan(title:string,scope:string,source:string,notes:string) {
  const separated=separateLegalBases(source)
  const sourceBlock=bullets(separated.source)
  const legalBasisBlock=legalBasisLines(separated.legalBases)
+ const monthlyTable=monthlySchoolYearTable(title,specific)
  return `KẾ HOẠCH
 Triển khai ${title}
 
@@ -107,12 +126,10 @@ ${specific.map((x,i)=>`${i+1}. ${x}`).join('\n')}
 5. Quản lý hồ sơ và dữ liệu: lập danh mục hồ sơ, biểu mẫu, nguồn dữ liệu, người cập nhật và thời hạn lưu; bảo đảm chính xác, bảo mật và truy xuất được.
 6. Phối hợp: thống nhất đầu mối, quy trình trao đổi, thời hạn phản hồi và cách xử lý nội dung phát sinh.
 
-VI. TIẾN ĐỘ VÀ SẢN PHẨM
-1. Chuẩn bị: rà soát căn cứ, khảo sát hiện trạng, xác định đối tượng, nguồn lực và phân công. Sản phẩm: báo cáo rà soát, danh mục yêu cầu, lịch và phân công.
-2. Triển khai: thực hiện các hoạt động chuyên môn nêu tại Mục V. Sản phẩm: hồ sơ triển khai, kết quả, dữ liệu và minh chứng.
-3. Kiểm tra giữa kỳ: đối chiếu tiến độ, chất lượng, nguồn lực và rủi ro. Sản phẩm: phiếu kiểm tra, biên bản và phương án điều chỉnh.
-4. Tổng kết: đánh giá kết quả theo mục tiêu, xác định tồn tại và kiến nghị. Sản phẩm: báo cáo tổng kết và hồ sơ lưu.
-5. Mốc thời gian cụ thể: ${missing(notes,'thời hạn/giai đoạn triển khai; cần xác nhận nếu chưa có')}
+VI. TIẾN ĐỘ THỰC HIỆN THEO TỪNG THÁNG
+Kế hoạch được cụ thể hóa theo chu kỳ năm học từ tháng 8 đến tháng 7; các mốc bắt buộc trong văn bản chỉ đạo và lịch thực tế của đơn vị được ưu tiên.
+${monthlyTable}
+Mốc thời gian/điều kiện riêng do người soạn cung cấp: ${missing(notes,'thời hạn hoặc mốc đặc thù; nếu không có thì xác nhận không phát sinh')}
 
 VII. PHÂN CÔNG TỔ CHỨC THỰC HIỆN
 1. Người đứng đầu đơn vị: chỉ đạo, phê duyệt, bố trí điều kiện, kiểm tra và quyết định vấn đề vượt thẩm quyền bộ phận tham mưu.
@@ -141,7 +158,7 @@ THÔNG TIN CẦN XÁC NHẬN TRƯỚC KHI BAN HÀNH
 - Người chủ trì, phối hợp, người ký, thời hạn và chế độ báo cáo.
 - Kinh phí, nguồn lực và thẩm quyền phê duyệt.
 - Phụ lục tiến độ/phân công/biểu mẫu theo yêu cầu riêng của nhiệm vụ.
-${closing}`
+${closing}\n\nPHỤ LỤC. BẢNG TIẾN ĐỘ THỰC HIỆN THEO TỪNG THÁNG\nBảng này là căn cứ theo dõi, kiểm tra và báo cáo; chỉ cập nhật kết quả có minh chứng.\n\n${monthlyTable}`
 }
 function decision(title:string,scope:string,source:string,notes:string) {
  const separated=separateLegalBases(source)
