@@ -86,7 +86,7 @@ function DiagramVector({diagram}:{diagram:AIDiagram}){
     {nodes.map(node=><g key={node.id}>{node.shape==='ellipse'?<ellipse cx={node.x} cy={node.y} rx="88" ry="43" fill="#eef7fc" stroke="#5d8eae" strokeWidth="2"/>:node.shape==='diamond'?<polygon points={`${node.x},${node.y-54} ${node.x+105},${node.y} ${node.x},${node.y+54} ${node.x-105},${node.y}`} fill="#fff7e8" stroke="#c28c35" strokeWidth="2"/>:<rect x={node.x-95} y={node.y-43} width="190" height="86" rx="12" fill="#eef7fc" stroke="#5d8eae" strokeWidth="2"/>}<text x={node.x} y={node.y-3} textAnchor="middle" className="diagram-node-label">{node.label.length>24?node.label.slice(0,24)+'…':node.label}</text>{node.detail&&<text x={node.x} y={node.y+18} textAnchor="middle" className="diagram-node-detail">{node.detail.slice(0,30)}</text>}</g>)}
   </svg>
 }
-\nexport default function App() {
+export default function App() {
   const [docType,setDocType] = useState<DocType>('Kế hoạch')
   const [issuerType,setIssuerType] = useState<'UBND cấp xã'|'Nhà trường'>('Nhà trường')
   const [scope,setScope] = useState('Nhà trường')
