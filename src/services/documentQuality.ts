@@ -172,7 +172,6 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     if(!/không thay thế pc01|không thay thế mẫu pc01|phiếu khảo sát nội bộ/i.test(text)) issues.push('Cần tách rõ phiếu khảo sát nội bộ và mẫu PC01 pháp định; phiếu khảo sát không thay thế PC01.')
   }
 
-  const isPccc=/pccc|phòng cháy|chữa cháy|cứu nạn,? cứu hộ/i.test(input.subject+' '+documentText)
   if(isActionPlan && isPccc) {
     const pcccRequired:[string,RegExp][]=[
       ['xác định đúng loại hồ sơ và Mẫu PC06',/mẫu\s*(?:số\s*)?pc06/i],
