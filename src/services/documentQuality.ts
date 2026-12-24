@@ -86,13 +86,13 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
       ]
       const missing=libraryChecks.filter(([,re])=>!re.test(text)).map(([label])=>label)
       if(missing.length) issues.push('Kế hoạch thư viện cần làm rõ các mảng nghiệp vụ: '+missing.join('; ')+'.')
-      if(/04\\s*tiết\\s*\\/\\s*tuần|4\\s*tiết\\s*\\/\\s*tuần/i.test(text) && !/thời khóa biểu|phân công chuyên môn|lịch được duyệt/i.test(text)) {
+      if(/04\s*tiết\s*\/\s*tuần|4\s*tiết\s*\/\s*tuần/i.test(text) && !/thời khóa biểu|phân công chuyên môn|lịch được duyệt/i.test(text)) {
         issues.push('Có chỉ tiêu 04 tiết/tuần nhưng chưa dẫn chiếu phân công chuyên môn hoặc thời khóa biểu được duyệt; cần xác minh trước khi đưa vào bản trình ký.')
       }
       if(/hai điểm trường|02 điểm trường|2 điểm trường/i.test(text) && !/lịch phục vụ|luân chuyển sách|từng điểm trường/i.test(text)) {
         issues.push('Kế hoạch có nhiều điểm trường nhưng chưa thể hiện lịch phục vụ/luân chuyển và cách bảo đảm tiếp cận công bằng.')
       }
-      if(/thông tư 13\\/2025\\/tt-bgddt/i.test(text) && /01\\/3\\/2027|1\\/3\\/2027/i.test(text) && !/văn bản thay thế|quy định mới|tra cứu.*thẩm quyền/i.test(text)) {
+      if(/thông tư 13\/2025\/tt-bgddt/i.test(text) && /01\/3\/2027|1\/3\/2027/i.test(text) && !/văn bản thay thế|quy định mới|tra cứu.*thẩm quyền/i.test(text)) {
         issues.push('Kế hoạch viện dẫn Thông tư 13/2025/TT-BGDĐT qua mốc 01/3/2027 nhưng chưa có cơ chế rà soát văn bản thay thế/thẩm quyền trước khi thực hiện.')
       }
     }
