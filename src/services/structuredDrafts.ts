@@ -439,9 +439,6 @@ IX. DANH MỤC THÔNG TIN CÒN THIẾU – KHÔNG ĐƯỢC TỰ ĐIỀN
 KẾT LUẬN RÀ SOÁT
 Đây là khung thu thập và hoàn thiện dữ liệu, chưa phải phương án PC06 hoàn chỉnh. Chỉ người đứng đầu cơ sở và người có trách nhiệm chuyên môn mới quyết định nội dung, tổ chức xây dựng và phê duyệt theo quy định. Hệ thống AI không chứng nhận tính pháp lý, không xác nhận hiện trường và không thay thế cơ quan chuyên môn.
 ${closing}`
- const subjectFocus=isEmergency
-  ? 'Bảo vệ tính mạng, báo động kịp thời, tổ chức thoát nạn an toàn, kiểm đếm, thông báo lực lượng chuyên trách và phối hợp theo đúng thẩm quyền.'
-  : 'Xử lý vấn đề được giao theo trình tự có đầu mối điều phối, bước thực hiện, điều kiện chuyển bước, nguồn lực, kiểm soát rủi ro và tiêu chí kết thúc.'
  return `PHƯƠNG ÁN
 ${title}
 
