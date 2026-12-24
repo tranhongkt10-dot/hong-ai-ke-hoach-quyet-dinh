@@ -75,3 +75,12 @@ Người dùng có thể tải tối đa 4 ảnh PNG/JPEG/WEBP (mỗi ảnh tố
 - PC06 là phương án chữa cháy, cứu nạn, cứu hộ của cơ sở theo mẫu riêng; không dùng PC01 hoặc phiếu khảo sát để thay thế PC06.
 - Ứng dụng tách mẫu pháp định khỏi phiếu khảo sát nội bộ, đánh dấu dữ liệu chưa xác minh, không tự phân loại cơ sở hoặc chọn nhánh lực lượng tại chỗ.
 - Với nhiều địa điểm/điểm trường, phải xác minh tư cách cơ sở, đơn vị quản lý, ranh giới và cách kê khai trước khi gộp/tách biểu mẫu.
+
+### Bộ định tuyến biểu mẫu chuyên ngành (Specialist Form Router)
+
+- Quản lý biểu mẫu theo mã mẫu, văn bản ban hành, phụ lục, phiên bản, hiệu lực, đối tượng lập/ký, cơ quan tiếp nhận và điều kiện áp dụng.
+- Tách mẫu pháp định khỏi phiếu khảo sát nội bộ và phụ lục quản trị; không làm biến dạng biểu mẫu chính thức.
+- Tích hợp kiểm soát vai trò đối với các mẫu PCCC: PC01 (phiếu thông tin cơ sở); PC11 (đề nghị thẩm định thiết kế của chủ thể có tư cách); PC12 (văn bản thẩm định do cơ quan Công an có thẩm quyền ban hành, không giả lập); PC24 (thông tin phương tiện của chủ thể sản xuất/lắp ráp/nhập khẩu theo phạm vi áp dụng); PC06 (phương án chữa cháy, CNCH của cơ sở theo mẫu riêng).
+- PC01 được đối chiếu cấu trúc Mẫu số PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP; phiếu khảo sát được tách thành phụ lục riêng, không gộp vào mẫu pháp định.
+- Mẫu chưa có nguồn gốc chính thức hoặc chưa xác minh phiên bản chỉ được tạo phiếu thu thập dữ liệu, không được tự đặt và gắn nhãn “mẫu pháp định”.
+- Bộ hồ sơ nhiều biểu mẫu phải có ma trận liên kết căn cứ, chủ thể lập/ký, điều kiện áp dụng, hạn, nơi nhận, dữ liệu dùng chung và kiểm tra chéo.
