@@ -82,6 +82,7 @@ function renderDocumentPreview(text:string) {
   return <>{output}</>
 }
 function withOfficialHeader(draft:string,kind:DocType,issuerType:'UBND cấp xã'|'Nhà trường'):string {
+  if(kind==='Biểu mẫu chuyên ngành') return draft
   const symbols:Record<DocType,string>={'Kế hoạch':'KH','Phương án':'PA','Biểu mẫu chuyên ngành':'BM','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
   const isSchool=issuerType==='Nhà trường'
   const issuerLine=isSchool?'TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH':''
@@ -352,7 +353,7 @@ export default function App() {
             <label>Căn cứ pháp lý đã có (mỗi văn bản một dòng)</label>
             <textarea value={legalBases} onChange={e=>{setLegalBases(e.target.value);setLegalReviewConfirmed(false)}} rows={5} placeholder="Ví dụ: Nghị định số .../.../NĐ-CP ngày ... của Chính phủ, quy định ...\nChỉ nhập căn cứ đã có nguồn gốc để đối chiếu; không ghi số hiệu phỏng đoán."/>
             <div className="notice"><ShieldCheck size={16}/> Ứng dụng hiện chưa tự tra cứu hoặc xác minh hiệu lực pháp luật trực tuyến. Cần đối chiếu văn bản gốc, điều khoản áp dụng, văn bản sửa đổi/thay thế và thẩm quyền ký trước khi xác nhận.</div>
-            {(docType==='Kế hoạch'||docType==='Quyết định'||docType==='Phương án')&&<label className="legal-confirm"><input type="checkbox" checked={legalReviewConfirmed} onChange={e=>setLegalReviewConfirmed(e.target.checked)}/> Tôi xác nhận đã tự đối chiếu văn bản pháp lý gốc, hiệu lực, điều khoản áp dụng và thẩm quyền ban hành/ký.</label>}
+            {(docType==='Kế hoạch'||docType==='Quyết định'||docType==='Phương án'||docType==='Biểu mẫu chuyên ngành')&&<label className="legal-confirm"><input type="checkbox" checked={legalReviewConfirmed} onChange={e=>setLegalReviewConfirmed(e.target.checked)}/> Tôi xác nhận đã tự đối chiếu văn bản pháp lý gốc, hiệu lực, điều khoản áp dụng và thẩm quyền ban hành/ký.</label>}
             <div className="legal-sources">
               <b>Nguồn tra cứu pháp lý chính thống</b>
               <p>Nguồn tham khảo hiện được mở để đối chiếu. Hệ thống chưa tự động xác nhận hiệu lực hoặc thẩm quyền của văn bản.</p>
