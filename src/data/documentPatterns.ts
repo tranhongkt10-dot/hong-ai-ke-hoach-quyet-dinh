@@ -103,9 +103,16 @@ export const DOCUMENT_PATTERNS: DocumentPattern[] = [
     structure: ['Mục đích, yêu cầu', 'Hiện trạng và rủi ro', 'Quy trình bảo quản', 'Quy trình lưu trữ và cập nhật phần mềm/sổ', 'Kế hoạch kiểm kê và đối chiếu', 'Điều kiện, thẩm quyền và hồ sơ thanh lọc', 'Phát triển nguồn tài nguyên', 'Phân công và tiến độ', 'Biên bản, danh mục và báo cáo minh chứng'],
     requiredChecks: ['Không tự kết luận tài liệu được thanh lý/tiêu hủy.', 'Mọi thay đổi tài sản phải theo đúng quy trình, thẩm quyền và hồ sơ.', 'Số liệu kiểm kê phải truy xuất được.', 'Đối chiếu đúng văn bản chuyên ngành và phiên bản hiện hành.'],
     sampleBasis: 'Mẫu Kế hoạch bảo quản, lưu trữ TNTT 2026–2027.'
-  }
-]
-
+  },
+  {
+    id: 'phieu-thong-tin-co-so-pc01',
+    name: 'Phiếu thông tin của cơ sở (Mẫu PC01 mới)',
+    category: 'Biểu mẫu chuyên ngành PCCC và CNCH',
+    purpose: 'Khai báo thông tin cơ sở theo đúng mẫu pháp định hiện hành; dữ liệu phải có nguồn và được xác minh.',
+    structure: ['Mẫu số PC01 – Phiếu thông tin của cơ sở', 'I. Thông tin chung về cơ sở (mục 1–11)', 'II.1. Thông tin pháp lý về PCCC', 'II.2. Quy mô, tính chất, đặc điểm nguy hiểm cháy, nổ', 'II.3. Giao thông phục vụ chữa cháy, CNCH', 'II.4. Nguồn nước phục vụ chữa cháy', 'II.5.1. Phương tiện chữa cháy, CNCH (bảng đúng mẫu)', 'II.5.2. Hệ thống PCCC (bảng đúng mẫu)', 'II.5.3. Phương tiện chữa cháy cơ giới', 'II.6. Tổ chức lực lượng tại chỗ (chọn 6.1 hoặc 6.2 theo đối tượng)', 'Phần cập nhật thông tin của cơ sở', 'Ghi chú chính thức của mẫu'],
+    requiredChecks: ['Dùng Mẫu PC01 Phụ lục VIII Nghị định 347/2026/NĐ-CP, hiệu lực 15/09/2026.', 'Giữ nguyên số thứ tự, tên trường, bảng, phần cập nhật và ghi chú; không thêm cột làm biến dạng mẫu.', 'Phân loại cơ sở và xác định đúng nhánh II.6.1/II.6.2; không suy đoán.', 'Dữ kiện phải có nguồn; mục chưa rõ ghi cần xác minh ở bản làm việc.', 'Tách phiếu khảo sát nội bộ khỏi biểu mẫu PC01 chính thức.', 'Với nhiều địa điểm, xác định đúng cách kê khai theo cơ sở pháp lý và hướng dẫn cơ quan quản lý PCCC.'],
+    sampleBasis: 'Mẫu số PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP.'
+  },
   {
     id: 'phuong-an-pccc-cnch-pc06',
     name: 'Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở (Mẫu PC06)',
