@@ -75,6 +75,27 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     if(!/số liệu nền|hiện trạng|khảo sát|kiểm kê/.test(text)) issues.push('Chưa thể hiện dữ liệu nền/hiện trạng để chứng minh tính phù hợp của chỉ tiêu.')
     if(!/bảng ma trận tổ chức thực hiện/i.test(text)) issues.push('Chưa có ma trận triển khai nhiệm vụ với đầu mối, phối hợp và sản phẩm/tiêu chí hoàn thành.')
     if(/năm học|năm\\s*20\\d{2}\\s*[-–/]\\s*20\\d{2}|niên độ năm học/i.test(input.subject+' '+documentText)) checkMonthlyPlan(documentText,issues)
+    const isLibraryPlan=/thư viện|văn hóa đọc|bạn đọc|tài nguyên thông tin/i.test(input.subject+' '+documentText)
+    if(isLibraryPlan) {
+      const libraryChecks:[string,RegExp][]=[
+        ['kiểm kê/dữ liệu nền tài nguyên và thiết bị',/kiểm kê|dữ liệu nền|sổ đăng ký|danh mục tài nguyên/i],
+        ['phương thức phục vụ và tiếp cận của học sinh',/phục vụ bạn đọc|mượn.{0,8}trả|luân chuyển sách|đọc tại chỗ/i],
+        ['hoạt động phát triển văn hóa đọc',/văn hóa đọc|giới thiệu sách|ngày sách|kể chuyện theo sách/i],
+        ['quản lý, bảo quản hoặc xử lý tài nguyên',/bảo quản|thanh lọc|tài liệu hư hỏng|bảo dưỡng/i],
+        ['phân công và minh chứng hoạt động',/chủ trì|phối hợp|minh chứng|nhật ký|sổ theo dõi/i]
+      ]
+      const missing=libraryChecks.filter(([,re])=>!re.test(text)).map(([label])=>label)
+      if(missing.length) issues.push('Kế hoạch thư viện cần làm rõ các mảng nghiệp vụ: '+missing.join('; ')+'.')
+      if(/04\\s*tiết\\s*\\/\\s*tuần|4\\s*tiết\\s*\\/\\s*tuần/i.test(text) && !/thời khóa biểu|phân công chuyên môn|lịch được duyệt/i.test(text)) {
+        issues.push('Có chỉ tiêu 04 tiết/tuần nhưng chưa dẫn chiếu phân công chuyên môn hoặc thời khóa biểu được duyệt; cần xác minh trước khi đưa vào bản trình ký.')
+      }
+      if(/hai điểm trường|02 điểm trường|2 điểm trường/i.test(text) && !/lịch phục vụ|luân chuyển sách|từng điểm trường/i.test(text)) {
+        issues.push('Kế hoạch có nhiều điểm trường nhưng chưa thể hiện lịch phục vụ/luân chuyển và cách bảo đảm tiếp cận công bằng.')
+      }
+      if(/thông tư 13\\/2025\\/tt-bgddt/i.test(text) && /01\\/3\\/2027|1\\/3\\/2027/i.test(text) && !/văn bản thay thế|quy định mới|tra cứu.*thẩm quyền/i.test(text)) {
+        issues.push('Kế hoạch viện dẫn Thông tư 13/2025/TT-BGDĐT qua mốc 01/3/2027 nhưng chưa có cơ chế rà soát văn bản thay thế/thẩm quyền trước khi thực hiện.')
+      }
+    }
     if(has(/100\s*%/)&&!/số liệu nền|danh sách đối tượng|tổng số|mẫu số|cách tính/.test(text)) {
       issues.push('Có chỉ tiêu 100% nhưng chưa xác định mẫu số, nguồn dữ liệu hoặc cách tính; cần làm rõ trước khi cam kết.')
     }
