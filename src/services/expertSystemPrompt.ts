@@ -166,8 +166,8 @@ ${SPECIALIST_DOMAIN_REGISTRY.map((domain,index)=>[
   `Sản phẩm thường gặp (không mặc định bắt buộc): ${domain.typicalOutputs.join('; ')}`,
   `Dữ liệu đầu vào cần rà soát: ${domain.intake.join('; ')}`,
   `Kiểm soát chất lượng: ${domain.quality.join('; ')}`
-].join('\\n')).join('\\n\\n')}
-${SPECIALIST_ROUTING_RULES.map((rule,index)=>`NGUYÊN TẮC ĐỊNH TUYẾN ${index+1}: ${rule}`).join('\\n')}
+].join('\n')).join('\n\n')}
+${SPECIALIST_ROUTING_RULES.map((rule,index)=>`NGUYÊN TẮC ĐỊNH TUYẾN ${index+1}: ${rule}`).join('\n')}
 ${EXPERT_METHOD.pcccEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\n')}
 
 `.trim()
