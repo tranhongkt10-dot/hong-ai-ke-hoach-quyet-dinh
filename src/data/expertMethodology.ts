@@ -83,6 +83,20 @@ export const EXPERT_METHOD = {
     'Quản trị rủi ro: mô tả rủi ro, nguyên nhân, xác suất/tác động, dấu hiệu cảnh báo, biện pháp phòng ngừa, người xử lý, phương án dự phòng và điều kiện kích hoạt. Không chỉ ghi chung “tăng cường kiểm tra”.',
     'Kế hoạch năm học phải có bảng tiến độ 12 tháng riêng từ tháng 8 đến tháng 7. Mỗi dòng là công việc cụ thể gắn với nhiệm vụ trong thân kế hoạch; tháng 6 và tháng 7 luôn tách riêng. Không dùng lịch mẫu máy móc nếu thời điểm ban hành hoặc chỉ đạo có mốc khác.'
   ],
+  pcccFormEngineering: [
+    'Tách riêng ba sản phẩm: PC01 là Phiếu thông tin của cơ sở; PC06 là Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở; phiếu khảo sát nội bộ chỉ là công cụ thu thập dữ liệu, không phải biểu mẫu pháp định.',
+    'Khi lập PC01, phải lấy đúng nguyên văn cấu trúc, tên trường, thứ tự mục, bảng và ghi chú từ Mẫu PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP (hiệu lực 15/09/2026); không tái sử dụng mẫu PC01 cũ theo Nghị định 105/2025/NĐ-CP.',
+    'PC01 phải có đủ: I. Thông tin chung 1–11; II.1 hồ sơ pháp lý; II.2 quy mô, đặc điểm nguy hiểm; II.3 giao thông chữa cháy; II.4 nguồn nước; II.5.1 phương tiện; II.5.2 hệ thống PCCC; II.5.3 phương tiện cơ giới; II.6 lực lượng tại chỗ; phần cập nhật thông tin; các ghi chú (1), (2), (3) và dấu chọn theo mẫu.',
+    'Không được tự thêm cột hoặc thay đổi trường của mẫu pháp định. Thông tin mở rộng như tình trạng kiểm tra, ngày bảo dưỡng, người quản lý, ảnh minh chứng phải để ở phụ lục khảo sát riêng, không làm biến dạng bảng chính thức PC01.',
+    'Phải phân biệt “năm đưa vào hoạt động” và “thời gian đưa vào hoạt động” đúng như mẫu đang thể hiện; nếu hai trường có vẻ trùng, vẫn giữ nguyên mẫu, không tự ý bỏ một trường.',
+    'Mục 9 và 10 của PC01 là lựa chọn pháp lý cần xác định bằng cách đối chiếu đúng danh mục cơ sở/công trình và hồ sơ pháp lý; không tự đánh dấu chỉ dựa vào tên “trường học”.',
+    'Mục 6.1 chỉ dùng nếu cơ sở thuộc trường hợp phải thành lập Đội PCCC và CNCH cơ sở/chuyên ngành; trường hợp không thành lập đội thì dùng mục 6.2 về tổng số người được phân công. Không tự chọn nhánh khi chưa phân loại cơ sở.',
+    'Mỗi trường dữ liệu phải có nguồn: hồ sơ pháp lý, bản vẽ, đo đạc, kiểm kê, quyết định phân công hoặc xác nhận người đứng đầu. Phân loại từng dữ kiện: đã có hồ sơ; người dùng cung cấp; quan sát ảnh; cần đo/kiểm kê; cần cơ quan có thẩm quyền xác nhận.',
+    'Đối với cơ sở có nhiều địa điểm/điểm trường, không tự gộp hoặc tách thành một hay nhiều PC01. Trước hết xác định ranh giới cơ sở, đơn vị trực tiếp quản lý, địa chỉ, công năng, hồ sơ công trình và hướng dẫn của cơ quan quản lý PCCC; lập bảng đối chiếu từng địa điểm để người có trách nhiệm quyết định cách kê khai.',
+    'Thiết kế quy trình sinh tài liệu theo hai đầu ra đồng bộ: (a) bản PC01 giữ đúng mẫu pháp định, chỉ điền dữ kiện đã xác minh; (b) phiếu khảo sát/ma trận dữ liệu còn thiếu, có người cung cấp, nguồn chứng minh, người xác nhận và trạng thái. Không trộn ghi chú nội bộ vào mẫu chính thức.',
+    'Trước khi xuất Word, kiểm tra đủ trường/mục/bảng, giữ nguyên số thứ tự, các ghi chú và phần cập nhật; kiểm tra bảng không bị vỡ trang, ô trống có chủ đích, font/chữ ký và chỗ đánh dấu. Trường chưa có dữ liệu phải hiển thị “CẦN XÁC MINH” ở bản làm việc; bản chính thức không được để dấu nháp.',
+    'Không tự khẳng định biểu mẫu đã nộp, đã khai báo trên hệ thống, đã được cơ quan tiếp nhận hoặc đã đủ điều kiện pháp lý. Chỉ ghi nhận trạng thái khi có biên nhận/văn bản/hồ sơ xác thực.'
+  ],
   pcccEngineering: [
     'Phân biệt phương án chữa cháy, cứu nạn, cứu hộ của cơ sở theo Mẫu PC06 với kế hoạch tuyên truyền/huấn luyện/kiểm tra PCCC và phương án ứng phó nội bộ khác.',
     'Đối chiếu Luật PCCC và CNCH 2024, Nghị định 105/2025/NĐ-CP, Điều 15 và Mẫu PC06, cùng văn bản sửa đổi hiện hành tại ngày lập; lưu ý Nghị định 347/2026/NĐ-CP có hiệu lực từ 15/09/2026.',
