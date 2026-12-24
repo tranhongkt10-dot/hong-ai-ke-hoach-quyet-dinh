@@ -172,6 +172,35 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     if(!/không thay thế pc01|không thay thế mẫu pc01|phiếu khảo sát nội bộ/i.test(text)) issues.push('Cần tách rõ phiếu khảo sát nội bộ và mẫu PC01 pháp định; phiếu khảo sát không thay thế PC01.')
   }
 
+
+  if(isSpecialForm && isPccc) {
+    if(/pc12/i.test(input.subject+' '+documentText)) {
+      issues.push('PC12 là văn bản do cơ quan Công an có thẩm quyền ban hành; HỒNG AI không được tạo văn bản mang danh nghĩa cơ quan nhà nước hoặc tự ghi kết quả thẩm định.')
+    }
+    if(/pc11/i.test(input.subject+' '+documentText)) {
+      const checks:[string,RegExp][]=[
+        ['tư cách chủ thể đề nghị/chủ đầu tư',/chủ đầu tư|chủ sở hữu|chủ phương tiện/i],
+        ['thông tin công trình/phương tiện',/tên công trình|tên phương tiện/i],
+        ['đơn vị tư vấn thiết kế',/tư vấn thiết kế/i],
+        ['danh mục hồ sơ gửi kèm',/danh mục hồ sơ gửi kèm/i]
+      ]
+      const absent=checks.filter(([,re])=>!re.test(text)).map(([name])=>name)
+      if(absent.length) issues.push('PC11 còn thiếu thông tin cần kiểm tra: '+absent.join('; ')+'.')
+      if(/trường học|cơ sở giáo dục/i.test(input.scope+' '+input.subject) && !/thuộc diện.*thẩm định|đối tượng.*thẩm định|phụ lục iii/i.test(text)) issues.push('Chưa chứng minh công trình thuộc diện thẩm định thiết kế PCCC; không mặc định trường học phải lập PC11.')
+    }
+    if(/pc24/i.test(input.subject+' '+documentText)) {
+      const checks:[string,RegExp][]=[
+        ['chủ thể sản xuất/lắp ráp/nhập khẩu',/sản xuất|lắp ráp|nhập khẩu/i],
+        ['mã hiệu và thông số kỹ thuật',/mã hiệu|ký hiệu|thông số kỹ thuật/i],
+        ['số lượng và đơn vị',/số lượng|đơn vị/i],
+        ['nơi sản xuất và năm sản xuất',/nơi sản xuất|năm sản xuất/i]
+      ]
+      const absent=checks.filter(([,re])=>!re.test(text)).map(([name])=>name)
+      if(absent.length) issues.push('PC24 còn thiếu dữ liệu sản phẩm: '+absent.join('; ')+'.')
+      if(/trường học|cơ sở giáo dục/i.test(input.scope+' '+input.subject) && !/nhà sản xuất|nhà nhập khẩu|đơn vị lắp ráp/i.test(text)) issues.push('PC24 không phải phiếu kiểm kê bình chữa cháy nội bộ của trường; phải xác minh đúng chủ thể kê khai.')
+    }
+  }
+
   if(isActionPlan && isPccc) {
     const pcccRequired:[string,RegExp][]=[
       ['xác định đúng loại hồ sơ và Mẫu PC06',/mẫu\s*(?:số\s*)?pc06/i],
