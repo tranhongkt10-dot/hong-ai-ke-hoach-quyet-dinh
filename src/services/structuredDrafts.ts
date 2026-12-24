@@ -496,7 +496,13 @@ export function buildStructuredDraft(kind:Kind,subject:string,scope:string,sourc
  switch(kind){
   case 'Kế hoạch': return plan(title,s,src,n)
   case 'Phương án': return actionPlan(title,s,src,n)
-  case 'Biểu mẫu chuyên ngành': return /PC01|phiếu thông tin cơ sở|phiếu thông tin của cơ sở/i.test(title) ? pcccInformationForm(title,s,src,n) : 'Chưa có mẫu chuyên ngành được cấu hình; cần xác định biểu mẫu pháp định hiện hành.'
+  case 'Biểu mẫu chuyên ngành': {
+   if(/PC01|phiếu thông tin cơ sở|phiếu thông tin của cơ sở/i.test(title)) return pcccInformationForm(title,s,src,n)
+   if(/PC12/i.test(title)) return 'PC12 là văn bản thẩm định thiết kế do cơ quan Công an có thẩm quyền ban hành. HỒNG AI không được tạo văn bản mang danh nghĩa cơ quan thẩm định. Chỉ có thể hỗ trợ lập bảng kiểm hồ sơ, phiếu rà soát dự thảo hoặc giải thích văn bản PC12 đã được cung cấp.'
+   if(/PC24/i.test(title)) return 'PC24 là biểu mẫu thông tin phương tiện PCCC, CNCH thuộc trách nhiệm kê khai của chủ thể sản xuất, lắp ráp, nhập khẩu theo điều kiện áp dụng. Trước khi tạo phải xác minh người dùng có đúng vai trò pháp lý và có đủ hồ sơ kỹ thuật, kết quả đánh giá sự phù hợp, mã hiệu, thông số, số lượng, xuất xứ và năm sản xuất. Không dùng PC24 để kê khai tài sản PCCC nội bộ của trường học.'
+   if(/PC11/i.test(title)) return 'PC11 là văn bản đề nghị thẩm định thiết kế PCCC của chủ thể đề nghị thẩm định đối với công trình/phương tiện thuộc diện áp dụng. Chỉ tạo dự thảo khi xác minh tư cách chủ đầu tư/chủ sở hữu/chủ phương tiện, đối tượng thuộc diện thẩm định, cơ quan tiếp nhận và đủ hồ sơ thiết kế theo quy định; không mặc định trường học phải lập PC11.'
+   return 'Chưa có mẫu chuyên ngành được xác minh trong kho mẫu. Hãy cung cấp tên/mã mẫu hoặc văn bản pháp lý gốc; HỒNG AI sẽ tra cứu phiên bản, điều kiện áp dụng và cấu trúc trước khi tạo. Không tự đặt mẫu pháp định.'
+  }
   case 'Quyết định': return decision(title,s,src,n)
   case 'Thông báo': return notice(title,s,src,n)
   case 'Báo cáo': return report(title,s,src,n)
