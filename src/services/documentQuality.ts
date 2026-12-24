@@ -150,7 +150,7 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
   const isPccc=/pccc|phòng cháy|chữa cháy|cứu nạn,? cứu hộ|pc01|pc06/i.test(input.subject+' '+documentText)
   if(isSpecialForm && isPccc && /pc01|phiếu thông tin/i.test(input.subject+' '+documentText)) {
     const pc01Checks:[string,RegExp][]=[
-      ['Mẫu PC01 và căn cứ mẫu mới',/mẫu số pc01[\s\S]*nghị định 347\/2026\/nđ cp|mẫu pc01[\s\S]*347\/2026/i],
+      ['Mẫu PC01 và căn cứ mẫu mới',/mẫu số pc01[\s\S]*nghị định 347\/2026\/nđ[- ]cp|mẫu pc01[\s\S]*347\/2026/i],
       ['I. Thông tin chung, đủ mục 1–11',/i\. thông tin chung[\s\S]*11\./i],
       ['II.1 hồ sơ pháp lý',/ii\. thông tin[\s\S]*1\. thông tin về pháp lý/i],
       ['II.2 quy mô và đặc điểm nguy hiểm',/2\. quy mô[\s\S]*đặc điểm nguy hiểm/i],
@@ -165,7 +165,7 @@ export function inspectDocumentReadiness(documentText:string, input:ReadinessInp
     ]
     const missingPc01=pc01Checks.filter(([,re])=>!re.test(text)).map(([label])=>label)
     if(missingPc01.length) issues.push('PC01 chưa đủ cấu trúc mẫu mới; còn thiếu: '+missingPc01.join('; ')+'.')
-    if(!/phụ lục viii.*nghị định 347\/2026|nghị định 347\/2026\/nđ cp/i.test(text)) issues.push('PC01 cần ghi rõ căn cứ biểu mẫu mới Nghị định 347/2026/NĐ-CP và kiểm tra bản gốc trước khi khai báo.')
+    if(!/phụ lục viii.*nghị định 347\/2026|nghị định 347\/2026\/nđ[- ]cp/i.test(text)) issues.push('PC01 cần ghi rõ căn cứ biểu mẫu mới Nghị định 347/2026/NĐ-CP và kiểm tra bản gốc trước khi khai báo.')
     if(/đội.*và.*tổng số.*người được phân công/i.test(text) && !/chọn.*6\.1.*hoặc.*6\.2|hoặc[\s\S]*6\.2/i.test(text)) issues.push('Mục II.6 cần lựa chọn đúng một nhánh 6.1 hoặc 6.2 theo phân loại cơ sở.')
     if(/tình trạng kiểm định|ngày bảo dưỡng|người quản lý thiết bị/i.test(text) && /5\.1\. phương tiện/i.test(text)) issues.push('Không thêm cột ngoài mẫu chính thức vào bảng PC01; dữ liệu kiểm định/bảo dưỡng phải đặt ở phụ lục kiểm kê riêng.')
     if(/\[cần xác minh|\[cần khảo sát|\[cần kiểm kê/i.test(text)) issues.push('PC01 còn trường chưa xác minh; chỉ được xuất bản làm việc, không được gắn trạng thái hoàn chỉnh/ký khai báo.')
