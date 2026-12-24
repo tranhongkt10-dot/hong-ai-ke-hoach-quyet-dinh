@@ -68,6 +68,21 @@ AI có thể trả về sơ đồ quy trình, tổ chức, tiến độ, phối 
 
 Người dùng có thể tải tối đa 4 ảnh PNG/JPEG/WEBP (mỗi ảnh tối đa 3 MB) ở mục ảnh tham chiếu. Ảnh được chuyển thành data URL ngay trên trình duyệt và gửi qua Worker bảo vệ khóa API tới mô hình có hỗ trợ thị giác máy tính (vision). Mô hình phân tích các thành phần và trả về nút/cạnh cùng tọa độ chuẩn hóa; giao diện dựng lại bằng SVG vector. Kết quả là sơ đồ tái dựng có thể phóng to, không phải bản sao pixel-perfect. Cần dùng mô hình hỗ trợ ảnh ở biến AI_MODEL; mô hình chỉ nhận văn bản sẽ không thực hiện được chức năng này. Sơ đồ mặt bằng, lối thoát nạn và bố trí thiết bị phải được đối chiếu bản gốc/khảo sát tại chỗ trước khi sử dụng. Bản Word hiện chưa nhúng SVG như hình vẽ có thể chỉnh sửa; phần sơ đồ trong Word vẫn ở dạng mô tả chữ.
 
+
+### Định tuyến chuyên gia đa lĩnh vực
+
+HỒNG AI có registry nghiệp vụ để nhận diện và phân tích các nhóm công việc thường gặp:
+
+- Quản lý giáo dục và hoạt động nhà trường.
+- Thư viện trường học và văn hóa đọc.
+- Y tế trường học và chăm sóc sức khỏe học sinh.
+- Tài chính, ngân sách, tài sản và mua sắm.
+- Kiểm định chất lượng giáo dục và trường chuẩn.
+- An toàn trường học, thiên tai và ứng phó sự cố.
+- Phòng cháy, chữa cháy và cứu nạn, cứu hộ.
+
+Registry chỉ giúp phân loại nhiệm vụ, nhận diện dữ liệu đầu vào và kiểm soát chất lượng; **không phải danh mục căn cứ pháp luật hoặc xác nhận rằng mọi loại giấy tờ nêu trong đó đều bắt buộc**. Trước mỗi hồ sơ, trợ lý phải tra cứu bản gốc, kiểm tra hiệu lực, đối tượng áp dụng, điều khoản, thẩm quyền và vai trò người lập/ký. Biểu mẫu pháp định, biểu mẫu nội bộ và phiếu khảo sát phải được tách riêng. Không giả lập văn bản hoặc kết quả thuộc thẩm quyền của cơ quan khác.
+
 ### Biểu mẫu chuyên ngành PCCC và CNCH
 
 - Chế độ **Biểu mẫu chuyên ngành** hỗ trợ tạo PC01 theo Mẫu số PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP (hiệu lực 15/09/2026).
