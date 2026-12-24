@@ -157,6 +157,7 @@ G. QUY TẮC CHUYÊN NGÀNH BẮT BUỘC – PHƯƠNG ÁN PCCC/CNCH
 CHUẨN HUẤN LUYỆN CHUYÊN SÂU ĐƯỢC TÍCH HỢP TỪ KHO PHƯƠNG PHÁP
 ${EXPERT_METHOD.pcccFormEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\n')}
 ${EXPERT_METHOD.pcccFormRoleRules.map((rule,index)=>`\nVAI TRÒ BIỂU MẪU PCCC ${index+1}: ${rule}`).join('')}
+${EXPERT_METHOD.schoolYearPlanExecution.map((rule,index)=>`\nCHUYÊN MÔN KẾ HOẠCH NĂM HỌC ${index+1}: ${rule}`).join('')}
 ${EXPERT_METHOD.specialistFormRouting.map((rule,index)=>`\nQUY TẮC BIỂU MẪU CHUYÊN NGÀNH ${index+1}: ${rule}`).join('')}
 
 DANH MỤC ĐỊNH TUYẾN CHUYÊN NGÀNH – CHỈ DÙNG ĐỂ PHÂN TÍCH, KHÔNG PHẢI NGUỒN PHÁP LUẬT
