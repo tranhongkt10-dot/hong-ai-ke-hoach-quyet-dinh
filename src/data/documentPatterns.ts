@@ -114,6 +114,33 @@ export const DOCUMENT_PATTERNS: DocumentPattern[] = [
     sampleBasis: 'Mẫu số PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP.'
   },
   {
+    id: 'de-nghi-tham-dinh-thiet-ke-pccc-pc11',
+    name: 'Đề nghị thẩm định thiết kế về PCCC (Mẫu PC11)',
+    category: 'Biểu mẫu chuyên ngành PCCC và CNCH',
+    purpose: 'Dự thảo đề nghị thẩm định thiết kế PCCC do chủ thể có tư cách đề nghị lập, chỉ khi công trình/phương tiện thuộc diện áp dụng.',
+    structure: ['Thông tin bên đề nghị và cơ quan nhận', 'I. Thông tin công trình/phương tiện giao thông: tên, cấp công trình, nhóm dự án, tổng mức đầu tư, địa điểm, chủ đầu tư/chủ sở hữu, địa chỉ, tư vấn thiết kế, quy mô, thông tin khác', 'II. Danh mục hồ sơ gửi kèm theo khoản 4 Điều 9 Nghị định 105/2025/NĐ-CP đã sửa đổi', 'Cam kết tính chính xác và trách nhiệm pháp lý', 'Đại diện cơ quan/tổ chức/cá nhân ký, ghi rõ họ tên, chức vụ, đóng dấu nếu có', 'Ghi chú (1)–(5) theo mẫu'],
+    requiredChecks: ['Xác minh chủ thể đề nghị và thẩm quyền ký.', 'Xác định công trình/phương tiện thuộc diện thẩm định theo danh mục hiện hành.', 'Đối chiếu đúng PC11 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP.', 'Danh mục hồ sơ gửi kèm phải khớp khoản 4 Điều 9 Nghị định 105/2025/NĐ-CP và sửa đổi hiện hành.', 'Không mặc định trường học phải lập PC11.'],
+    sampleBasis: 'Mẫu số PC11 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP; khoản 4 Điều 31 thay thế mẫu cũ.'
+  },
+  {
+    id: 'van-ban-tham-dinh-thiet-ke-pccc-pc12',
+    name: 'Văn bản thẩm định thiết kế về PCCC (Mẫu PC12)',
+    category: 'Biểu mẫu do cơ quan có thẩm quyền ban hành',
+    purpose: 'Mẫu văn bản kết quả thẩm định do cơ quan Công an có thẩm quyền ban hành; không phải mẫu để trường học tự ban hành.',
+    structure: ['Thông tin cơ quan ban hành và cơ quan/tổ chức/cá nhân đề nghị', 'Căn cứ pháp lý và hồ sơ đề nghị', 'I. Thông tin công trình/phương tiện', 'II. Hồ sơ đề nghị thẩm định', 'III. Nội dung hồ sơ đề nghị thẩm định', 'IV. Nội dung thẩm định thiết kế', 'Giới hạn giá trị văn bản, nơi nhận và chữ ký cơ quan ban hành'],
+    requiredChecks: ['Không tạo văn bản mang danh nghĩa cơ quan Công an.', 'Chỉ hỗ trợ giải thích, đối chiếu hoặc lập phiếu rà soát dự thảo do cơ quan có thẩm quyền cung cấp.', 'Không tự điền kết luận thẩm định, chữ ký, số văn bản hoặc kết quả.'],
+    sampleBasis: 'Mẫu số PC12 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP.'
+  },
+  {
+    id: 'thong-tin-phuong-tien-pccc-pc24',
+    name: 'Thông tin phương tiện PCCC, CNCH (Mẫu PC24)',
+    category: 'Biểu mẫu chuyên ngành PCCC và CNCH',
+    purpose: 'Kê khai thông tin phương tiện trong hoạt động sản xuất, lắp ráp, nhập khẩu, lưu thông theo đối tượng và phương thức pháp luật quy định.',
+    structure: ['Thông tin cơ quan/tổ chức/cá nhân sản xuất, lắp ráp, nhập khẩu', 'Địa chỉ, điện thoại, fax, email', 'Bảng tên/ký/mã hiệu, thông số kỹ thuật, đơn vị, số lượng, nơi sản xuất, năm sản xuất, ghi chú', 'Kết quả đánh giá sự phù hợp (nếu có), phạm vi áp dụng và nội dung liên quan theo bản gốc'],
+    requiredChecks: ['Xác minh người kê khai là chủ thể thuộc phạm vi áp dụng; không dùng để kê khai tài sản nội bộ của trường học.', 'Dữ liệu kỹ thuật phải lấy từ hồ sơ sản phẩm và kết quả đánh giá sự phù hợp.', 'Đối chiếu Mẫu PC24 và phương thức kê khai tại Điều 23 Nghị định 105/2025/NĐ-CP đã được sửa đổi.', 'Không tự tạo mã hiệu, thông số, số lượng, nơi sản xuất, năm sản xuất hoặc kết quả đánh giá.'],
+    sampleBasis: 'Mẫu số PC24 được bổ sung tại Phụ lục VIII Nghị định 347/2026/NĐ-CP; khoản 6 Điều 31 và Điều 21 sửa đổi Điều 23 Nghị định 105/2025/NĐ-CP.'
+  },
+  {
     id: 'phuong-an-pccc-cnch-pc06',
     name: 'Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở (Mẫu PC06)',
     category: 'Phương án chuyên ngành PCCC và CNCH',
