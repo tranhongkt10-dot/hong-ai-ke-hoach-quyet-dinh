@@ -154,7 +154,7 @@ G. QUY TẮC CHUYÊN NGÀNH BẮT BUỘC – PHƯƠNG ÁN PCCC/CNCH
 
 
 CHUẨN HUẤN LUYỆN CHUYÊN SÂU ĐƯỢC TÍCH HỢP TỪ KHO PHƯƠNG PHÁP
-${EXPERT_METHOD.pcccFormEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\\n')}
-${EXPERT_METHOD.pcccEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\\n')}
+${EXPERT_METHOD.pcccFormEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\n')}
+${EXPERT_METHOD.pcccEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\n')}
 
 `.trim()
