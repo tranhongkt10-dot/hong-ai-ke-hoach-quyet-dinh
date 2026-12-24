@@ -10,10 +10,11 @@ import { requestAIDraft, type AIDiagram, type AIImageReference } from './service
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } from 'docx'
 import { BookOpen, FileText, FileUp, Sparkles, ClipboardList, ShieldCheck, Download, RotateCcw, ChevronDown, CheckCircle2, AlertTriangle, Menu, X } from 'lucide-react'
 
-type DocType = 'Kế hoạch' | 'Phương án' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
+type DocType = 'Kế hoạch' | 'Phương án' | 'Biểu mẫu chuyên ngành' | 'Quyết định' | 'Thông báo' | 'Báo cáo' | 'Biên bản' | 'Phân công nhiệm vụ'
 const types: {name:DocType;desc:string}[] = [
   {name:'Kế hoạch',desc:'Xây dựng mục tiêu, nội dung, tiến độ và phân công'},
   {name:'Phương án',desc:'Tổ chức xử lý, ứng phó, phối hợp và sơ đồ minh họa khi cần'},
+  {name:'Biểu mẫu chuyên ngành',desc:'Lập PC01 và các biểu mẫu pháp định theo đúng phiên bản hiện hành'},
   {name:'Quyết định',desc:'Thành lập ban, tổ; kiện toàn và phân công'},
   {name:'Thông báo',desc:'Truyền đạt nội dung, lịch và yêu cầu thực hiện'},
   {name:'Báo cáo',desc:'Tổng hợp kết quả, khó khăn và kiến nghị'},
@@ -81,7 +82,7 @@ function renderDocumentPreview(text:string) {
   return <>{output}</>
 }
 function withOfficialHeader(draft:string,kind:DocType,issuerType:'UBND cấp xã'|'Nhà trường'):string {
-  const symbols:Record<DocType,string>={'Kế hoạch':'KH','Phương án':'PA','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
+  const symbols:Record<DocType,string>={'Kế hoạch':'KH','Phương án':'PA','Biểu mẫu chuyên ngành':'BM','Quyết định':'QĐ','Thông báo':'TB','Báo cáo':'BC','Biên bản':'BB','Phân công nhiệm vụ':'PC'}
   const isSchool=issuerType==='Nhà trường'
   const issuerLine=isSchool?'TRƯỜNG TIỂU HỌC LÊ ĐÌNH CHINH':''
   const code=isSchool?'THLĐC':'UBND'
