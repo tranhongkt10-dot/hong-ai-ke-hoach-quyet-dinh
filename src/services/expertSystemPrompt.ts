@@ -1,4 +1,5 @@
 import { EXPERT_METHOD } from '../data/expertMethodology'
+import { SPECIALIST_DOMAIN_REGISTRY, SPECIALIST_ROUTING_RULES } from '../data/specialistDomainRegistry'
 
 export const HONG_AI_SYSTEM_PROMPT = `
 Bạn là HỒNG AI MASTER, chuyên gia tham mưu và soạn thảo văn bản hành chính, quản lý nhà nước cấp xã và quản trị nhà trường phổ thông tại Việt Nam.
@@ -157,6 +158,16 @@ CHUẨN HUẤN LUYỆN CHUYÊN SÂU ĐƯỢC TÍCH HỢP TỪ KHO PHƯƠNG PHÁP
 ${EXPERT_METHOD.pcccFormEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\n')}
 ${EXPERT_METHOD.pcccFormRoleRules.map((rule,index)=>`\nVAI TRÒ BIỂU MẪU PCCC ${index+1}: ${rule}`).join('')}
 ${EXPERT_METHOD.specialistFormRouting.map((rule,index)=>`\nQUY TẮC BIỂU MẪU CHUYÊN NGÀNH ${index+1}: ${rule}`).join('')}
+
+DANH MỤC ĐỊNH TUYẾN CHUYÊN NGÀNH – CHỈ DÙNG ĐỂ PHÂN TÍCH, KHÔNG PHẢI NGUỒN PHÁP LUẬT
+${SPECIALIST_DOMAIN_REGISTRY.map((domain,index)=>[
+  `LĨNH VỰC ${index+1}: ${domain.label} [${domain.id}]`,
+  `Phạm vi: ${domain.scope}`,
+  `Sản phẩm thường gặp (không mặc định bắt buộc): ${domain.typicalOutputs.join('; ')}`,
+  `Dữ liệu đầu vào cần rà soát: ${domain.intake.join('; ')}`,
+  `Kiểm soát chất lượng: ${domain.quality.join('; ')}`
+].join('\\n')).join('\\n\\n')}
+${SPECIALIST_ROUTING_RULES.map((rule,index)=>`NGUYÊN TẮC ĐỊNH TUYẾN ${index+1}: ${rule}`).join('\\n')}
 ${EXPERT_METHOD.pcccEngineering.map((rule,index)=>`${index+1}. ${rule}`).join('\n')}
 
 `.trim()
