@@ -84,7 +84,18 @@ export const DOCUMENT_PATTERNS: DocumentPattern[] = [
     category: 'Biến thể của Kế hoạch',
     purpose: 'Lập kế hoạch phát triển tài nguyên, phục vụ bạn đọc, phát triển văn hóa đọc, quản lý thiết bị và tự đánh giá thư viện.',
     structure: ['Căn cứ chuyên ngành và kế hoạch năm học', 'Đặc điểm tình hình tại từng điểm trường', 'Mục đích, yêu cầu', 'Chỉ tiêu gắn dữ liệu kiểm kê', 'Phát triển tài nguyên thông tin', 'Phục vụ bạn đọc và hoạt động văn hóa đọc', 'Bảo quản, kiểm kê, thanh lọc', 'Quản lý cơ sở vật chất và thiết bị chuyên dùng', 'Tiến độ theo tháng (bảng)', 'Phân công trách nhiệm', 'Hồ sơ, minh chứng, tự đánh giá và báo cáo', 'Kinh phí và tổ chức thực hiện'],
-    requiredChecks: ['Tách điều kiện thực tế từng điểm trường; không giả định điểm nào có phòng thư viện.', 'Số lượng sách, thiết bị, lượt đọc phải lấy từ kiểm kê/sổ theo dõi.', 'Hoạt động của học sinh phải có người lớn giám sát và không ảnh hưởng học tập/an toàn.', 'Đối chiếu quy định chuyên ngành đang có hiệu lực tại thời điểm thực hiện.'],
+    requiredChecks: [
+      'Tách điều kiện thực tế từng điểm trường; không giả định điểm nào có phòng thư viện hoặc không gian đạt chuẩn.',
+      'Số lượng sách, thiết bị, lượt đọc, lượt mượn và tình trạng tài sản phải lấy từ kiểm kê/sổ/phần mềm; không tự tạo số liệu.',
+      'Phân biệt chỉ tiêu pháp lý bắt buộc, chỉ tiêu nhà trường giao và chỉ tiêu phấn đấu; mỗi chỉ tiêu có nguồn, cách tính, mẫu số và thời điểm đo.',
+      'Tách nhiệm vụ phát triển tài nguyên, phục vụ bạn đọc, văn hóa đọc, quản lý thiết bị, cơ sở vật chất, tự đánh giá và báo cáo.',
+      'Tiết đọc/Giáo dục văn hóa đọc phải khớp phân công chuyên môn và thời khóa biểu được duyệt; có nhật ký, tài liệu, chủ đề và minh chứng.',
+      'Bảng tiến độ cuối văn bản phải có đủ 12 tháng từ tháng 8 đến tháng 7, mỗi tháng một dòng; tháng 6 và tháng 7 không gộp; cột gồm việc cụ thể, chủ trì, phối hợp, mốc, sản phẩm/minh chứng.',
+      'Mỗi việc trong bảng tháng phải truy ngược được về nhiệm vụ ở Mục nội dung/biện pháp và có một đầu mối chủ trì rõ ràng.',
+      'Nếu lập sau khi năm học bắt đầu, phân loại việc đã làm/đang làm/sắp làm; không ghi việc đã qua như chưa triển khai.',
+      'Hoạt động học sinh phải phù hợp lứa tuổi, có giám sát và bảo đảm an toàn; tài trợ/tặng sách tự nguyện, công khai và đúng quy định.',
+      'Đối chiếu quy định thư viện đang có hiệu lực tại ngày ký và tại từng mốc thực hiện; không tiếp tục viện dẫn văn bản đã hết hiệu lực.'
+    ],
     sampleBasis: 'Mẫu kế hoạch hoạt động Tổ cộng tác viên thư viện; kế hoạch quản lý cơ sở vật chất, thiết bị chuyên dùng; kế hoạch bảo quản, lưu trữ, kiểm kê, thanh lọc và phát triển tài nguyên thông tin.'
   },
   {
