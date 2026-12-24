@@ -61,6 +61,46 @@ export const SPECIALIST_DOMAIN_REGISTRY = [
     typicalOutputs: ['PC01 khi đúng đối tượng và phiên bản', 'PC06 khi thuộc trường hợp phải lập', 'Phiếu khảo sát nội bộ', 'Bảng kiểm kê phương tiện nội bộ', 'Kế hoạch tuyên truyền/huấn luyện/kiểm tra', 'Ma trận hồ sơ phải có/có điều kiện/khuyến nghị'],
     intake: ['Tư cách pháp lý và phân loại cơ sở', 'Địa chỉ, ranh giới, công năng và quy mô', 'Bản vẽ/ảnh/khảo sát hiện trường', 'Nguồn nước, phương tiện, hệ thống và tình trạng thực tế', 'Số người theo khu vực/ca và lực lượng được phân công', 'Văn bản và mẫu gốc có hiệu lực tại ngày lập'],
     quality: ['Không nhầm PC01 với PC06 hoặc biểu mẫu nội bộ', 'Không mặc định mọi biểu mẫu đều áp dụng cho trường học', 'Không tạo PC12 hoặc kết quả do cơ quan Công an ban hành', 'Không suy đoán sơ đồ, lối thoát, thiết bị, nguồn nước, nhân lực hoặc số điện thoại', 'Ưu tiên báo động, gọi 114, sơ tán, kiểm đếm và bàn giao lực lượng chuyên trách']
+  },
+  {
+    id: 'personnel-organization',
+    label: 'Tổ chức bộ máy, viên chức và chế độ chính sách',
+    scope: 'Vị trí việc làm, phân công nhiệm vụ, tuyển dụng, sử dụng, đánh giá, đào tạo, bổ nhiệm, điều động, tiền lương, phụ cấp và chế độ đối với viên chức/người lao động.',
+    typicalOutputs: ['Kế hoạch nhân sự', 'Quyết định phân công hoặc kiện toàn', 'Bảng rà soát điều kiện hưởng chế độ', 'Tờ trình/đề xuất', 'Biên bản và báo cáo'],
+    intake: ['Loại hình đơn vị và cơ quan quản lý trực tiếp', 'Vị trí việc làm, chức danh nghề nghiệp và quyết định hiện hành', 'Hợp đồng/quyết định tuyển dụng và quá trình công tác liên quan', 'Nhiệm vụ thực tế, thời gian, khối lượng và phân công', 'Địa bàn, điều kiện hưởng và hồ sơ chứng minh', 'Văn bản hiện hành và phân cấp thẩm quyền'],
+    quality: ['Tách điều kiện hưởng, cách tính, nguồn chi và thẩm quyền quyết định', 'Không kết luận quyền lợi chỉ từ tên chức danh hoặc địa bàn', 'Không tự suy ra thời gian công tác, hệ số, tỷ lệ hoặc khoản truy lĩnh', 'Đối chiếu văn bản gốc, điều khoản chuyển tiếp và thời điểm phát sinh']
+  },
+  {
+    id: 'student-affairs',
+    label: 'Công tác học sinh, giáo dục hòa nhập và phối hợp gia đình',
+    scope: 'Công tác chủ nhiệm, hỗ trợ học sinh, giáo dục hòa nhập, tư vấn/hỗ trợ tâm lý trong phạm vi phù hợp, khen thưởng, kỷ luật, phối hợp cha mẹ học sinh và bảo vệ trẻ em.',
+    typicalOutputs: ['Kế hoạch hỗ trợ học sinh', 'Kế hoạch giáo dục cá nhân khi đủ dữ liệu/chuyên môn', 'Quy trình phối hợp', 'Biên bản làm việc', 'Báo cáo và hồ sơ theo dõi'],
+    intake: ['Cấp học và nhóm đối tượng', 'Mục tiêu hỗ trợ và nhu cầu đã được xác nhận', 'Ý kiến gia đình và hồ sơ chuyên môn cần thiết', 'Nguồn lực, nhân sự được phân công', 'Quy trình bảo mật và bảo vệ trẻ em', 'Căn cứ chuyên ngành và hướng dẫn của cơ quan quản lý'],
+    quality: ['Bảo vệ dữ liệu cá nhân và thông tin nhạy cảm của học sinh', 'Không gắn nhãn/chẩn đoán hoặc kết luận chuyên môn khi không đủ thẩm quyền', 'Không công khai danh tính trong tài liệu phổ biến rộng', 'Giải pháp phải phù hợp độ tuổi, quyền trẻ em và nguồn lực thực tế']
+  },
+  {
+    id: 'administrative-records',
+    label: 'Văn thư, lưu trữ và quản trị hồ sơ hành chính',
+    scope: 'Soạn thảo, ký ban hành, quản lý văn bản đi/đến, lập hồ sơ công việc, nộp lưu, bảo quản, khai thác và số hóa hồ sơ.',
+    typicalOutputs: ['Quy chế/quy trình văn thư', 'Danh mục hồ sơ', 'Kế hoạch lập hồ sơ và nộp lưu', 'Sổ theo dõi văn bản', 'Biên bản giao nhận hồ sơ', 'Báo cáo công tác văn thư lưu trữ'],
+    intake: ['Cơ quan/đơn vị và mô hình quản lý hồ sơ', 'Danh mục loại văn bản và hồ sơ phát sinh', 'Thời hạn bảo quản theo danh mục có thẩm quyền', 'Hệ thống/phần mềm và quy trình đang sử dụng', 'Người lập hồ sơ, người quản lý và kho lưu trữ', 'Quy định thể thức, lập hồ sơ và bảo vệ bí mật'],
+    quality: ['Phân biệt văn bản điện tử, bản chính, bản sao và bản lưu', 'Không tự đặt thời hạn bảo quản hoặc tiêu hủy hồ sơ', 'Kiểm tra thể thức, số ký hiệu, thẩm quyền ký và nơi nhận', 'Bảo đảm khả năng truy xuất, tính toàn vẹn và kiểm soát quyền truy cập']
+  },
+  {
+    id: 'digital-transformation',
+    label: 'Công nghệ thông tin và chuyển đổi số trong giáo dục',
+    scope: 'Ứng dụng CNTT, dữ liệu ngành, phần mềm quản lý, hồ sơ điện tử, an toàn thông tin, tài khoản, sao lưu và triển khai công cụ số trong nhà trường/cơ quan.',
+    typicalOutputs: ['Kế hoạch chuyển đổi số', 'Quy trình quản lý dữ liệu/tài khoản', 'Kế hoạch tập huấn', 'Danh mục thiết bị/phần mềm', 'Báo cáo hiện trạng và kết quả'],
+    intake: ['Mục tiêu nghiệp vụ và người sử dụng', 'Hệ thống/phần mềm đang dùng và chủ quản', 'Thiết bị, kết nối, tài khoản và năng lực nhân sự', 'Loại dữ liệu xử lý và mức độ nhạy cảm', 'Kinh phí/nguồn lực được duyệt', 'Yêu cầu kỹ thuật và quy định an toàn thông tin'],
+    quality: ['Không yêu cầu chia sẻ mật khẩu hoặc dữ liệu cá nhân không cần thiết', 'Không giả định phần mềm có tính năng/tích hợp chưa kiểm chứng', 'Phân biệt đề xuất kỹ thuật với quyết định mua sắm/phê duyệt', 'Có phân quyền, sao lưu, phục hồi, hỗ trợ người dùng và đánh giá hiệu quả']
+  },
+  {
+    id: 'facilities-maintenance',
+    label: 'Cơ sở vật chất, thiết bị và bảo trì trường học',
+    scope: 'Rà soát phòng học, công trình, thiết bị dạy học, điện nước, sửa chữa, bảo trì, kiểm định/đánh giá an toàn và quản lý sử dụng cơ sở vật chất.',
+    typicalOutputs: ['Kế hoạch kiểm tra cơ sở vật chất', 'Danh mục sửa chữa/bảo trì', 'Biên bản kiểm tra hiện trạng', 'Đề xuất kinh phí', 'Biên bản bàn giao/nghiệm thu theo thẩm quyền'],
+    intake: ['Danh mục công trình và thiết bị', 'Hiện trạng có ảnh/biên bản/kiểm tra', 'Mức độ hư hỏng và nguy cơ an toàn', 'Đơn vị quản lý, chủ sở hữu và phân cấp sửa chữa', 'Dự toán/báo giá và nguồn kinh phí', 'Tiêu chuẩn kỹ thuật và yêu cầu chuyên môn'],
+    quality: ['Không tự kết luận công trình an toàn khi chưa được kiểm tra chuyên môn', 'Ưu tiên cô lập nguy cơ và báo người có trách nhiệm khi có dấu hiệu mất an toàn', 'Phân biệt sửa chữa thường xuyên, dự án đầu tư và mua sắm', 'Không tự tạo khối lượng, đơn giá, nghiệm thu hoặc xác nhận chất lượng']
   }
 ] as const
 
@@ -73,5 +113,11 @@ export const SPECIALIST_ROUTING_RULES = [
   'Không tạo văn bản thay cơ quan có thẩm quyền, không giả lập kết quả thẩm định/phê duyệt/cấp phép/kiểm định/nghiệm thu và không giả chữ ký, con dấu hoặc biên nhận.',
   'Khi thiếu dữ liệu, tạo phiếu thu thập/khảo sát và bản nháp có đánh dấu; chỉ hỏi người dùng các thông tin có ảnh hưởng trực tiếp đến đối tượng áp dụng, thẩm quyền, an toàn, số liệu hoặc nội dung bắt buộc.',
   'Kết quả phải có dự thảo sạch tách khỏi phiếu rà soát; phiếu rà soát liệt kê nguồn đã mở, nội dung cần xác minh, dữ liệu còn thiếu, rủi ro và người chịu trách nhiệm xác nhận.',
-  'Chỉ dùng tên đơn vị, chức danh, cơ cấu nhân sự, định mức, số liệu và điều kiện cơ sở đã được người dùng cung cấp hoặc nguồn chính thức xác nhận; không tự điền theo mẫu tham khảo.'
+  'Chỉ dùng tên đơn vị, chức danh, cơ cấu nhân sự, định mức, số liệu và điều kiện cơ sở đã được người dùng cung cấp hoặc nguồn chính thức xác nhận; không tự điền theo mẫu tham khảo.',
+  'Phân tích liên ngành theo chuỗi công việc và rủi ro: một kế hoạch có thể đồng thời cần chuyên môn giáo dục, tài chính, nhân sự, cơ sở vật chất, văn thư hoặc an toàn; phải chỉ rõ phần giao thoa và đầu mối chịu trách nhiệm.',
+  'Với hồ sơ chế độ viên chức/người lao động, kiểm tra riêng đối tượng, điều kiện, thời gian, địa bàn, cách tính, nguồn chi và thẩm quyền; không suy ra quyền lợi chỉ từ chức danh hoặc một tỷ lệ phụ cấp.',
+  'Với hồ sơ học sinh, tối thiểu hóa dữ liệu cá nhân, bảo vệ danh tính và chỉ đưa thông tin nhạy cảm vào phụ lục hạn chế truy cập khi thực sự cần thiết.',
+  'Với văn thư/lưu trữ, không tự đặt thời hạn bảo quản, tiêu hủy hoặc thẩm quyền ký; phải đối chiếu danh mục và quy định có hiệu lực.',
+  'Với chuyển đổi số, phải đánh giá quy trình nghiệp vụ, dữ liệu, phân quyền, an toàn, sao lưu, khả năng vận hành và chi phí duy trì; không chỉ liệt kê mua phần mềm/thiết bị.',
+  'Với cơ sở vật chất, thiết bị, không kết luận an toàn hoặc nghiệm thu thay người có chuyên môn/thẩm quyền; mọi khối lượng, giá trị và hiện trạng phải có hồ sơ nguồn.'
 ] as const
