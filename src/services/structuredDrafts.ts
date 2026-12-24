@@ -243,15 +243,15 @@ Không phát hành nếu chưa xác định được thẩm quyền, nội dung 
 
 function pcccInformationForm(title:string,scope:string,source:string,notes:string) {
  const school=scope||'[Tên cơ sở]';
- return `MẪU SỐ PC01
+ const official=`MẪU SỐ PC01
 PHIẾU THÔNG TIN CỦA CƠ SỞ (*)
 
 I. THÔNG TIN CHUNG VỀ CƠ SỞ
 1. Tên cơ sở: ${school}
-2. Địa chỉ: [CẦN XÁC MINH địa chỉ đầy đủ của cơ sở/địa điểm]
-3. Ngành nghề, lĩnh vực hoạt động: [Ghi đúng ngành nghề, lĩnh vực hoạt động]
+2. Địa chỉ: [CẦN XÁC MINH]
+3. Ngành nghề, lĩnh vực hoạt động: [CẦN XÁC MINH]
 4. Năm đưa vào hoạt động: [CẦN XÁC MINH]
-5. Tên cơ quan/tổ chức/cá nhân trực tiếp quản lý cơ sở: [CẦN XÁC MINH theo hồ sơ tổ chức/quản lý]
+5. Tên cơ quan/tổ chức/cá nhân trực tiếp quản lý cơ sở: [CẦN XÁC MINH]
 6. Họ, tên người đứng đầu cơ sở/người đại diện pháp luật: [CẦN XÁC MINH]
    Số điện thoại: [CẦN XÁC MINH]
 7. Tên cơ quan/tổ chức cấp trên (nếu có): [CẦN XÁC MINH]
@@ -261,25 +261,25 @@ I. THÔNG TIN CHUNG VỀ CƠ SỞ
    - Tư nhân: ☐
    - Có vốn đầu tư nước ngoài: ☐
 9. Thuộc danh mục cơ sở có nguy hiểm về cháy, nổ: ☐ [CHỈ ĐÁNH DẤU SAU KHI ĐỐI CHIẾU DANH MỤC]
-10. Thuộc danh mục dự án, công trình thuộc diện phải thẩm duyệt, thẩm định thiết kế về phòng cháy và chữa cháy: ☐ [CHỈ ĐÁNH DẤU SAU KHI ĐỐI CHIẾU HỒ SƠ VÀ DANH MỤC]
+10. Thuộc danh mục dự án, công trình thuộc diện phải thẩm duyệt, thẩm định thiết kế về phòng cháy và chữa cháy: ☐ [CHỈ ĐÁNH DẤU SAU KHI ĐỐI CHIẾU DANH MỤC/HỒ SƠ]
 11. Thời gian đưa vào hoạt động: [CẦN XÁC MINH]
 
 II. THÔNG TIN CÓ LIÊN QUAN ĐẾN CÔNG TÁC PHÒNG CHÁY, CHỮA CHÁY, CỨU NẠN, CỨU HỘ
 1. Thông tin về pháp lý về phòng cháy và chữa cháy (nếu có):
-- Văn bản thẩm duyệt, thẩm định thiết kế về phòng cháy và chữa cháy (số văn bản, ngày ban hành, cơ quan ban hành): [CẦN TRA HỒ SƠ TỪNG CÔNG TRÌNH]
-- Văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy (số văn bản, ngày ban hành, cơ quan ban hành): [CẦN TRA HỒ SƠ TỪNG CÔNG TRÌNH]
+- Văn bản thẩm duyệt, thẩm định thiết kế về phòng cháy và chữa cháy (số văn bản, ngày ban hành, cơ quan ban hành): [TRA HỒ SƠ]
+- Văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy (số văn bản, ngày ban hành, cơ quan ban hành): [TRA HỒ SƠ]
 
 2. Quy mô, tính chất đặc điểm nguy hiểm cháy, nổ của cơ sở:
-- Quy mô (tổng diện tích sử dụng, diện tích xây dựng): [CẦN HỒ SƠ/ĐO ĐẠC]
-- Các khối nhà trong cơ sở (tên khối nhà, diện tích xây dựng; số tầng; bậc chịu lửa; công năng sử dụng; số lối thoát nạn): [CẦN LẬP THEO TỪNG KHỐI NHÀ]
-- Các khu vực khác ngoài nhà (tên khu vực có bố trí dây chuyền công nghệ, chứa nguyên liệu, nhiên liệu, vật tư, hàng hóa, phế liệu dễ cháy, nổ; diện tích sử dụng): [CẦN KHẢO SÁT; nếu không có thì xác nhận]
+- Quy mô (tổng diện tích sử dụng, diện tích xây dựng): [HỒ SƠ/ĐO ĐẠC]
+- Các khối nhà trong cơ sở (tên khối nhà, diện tích xây dựng; số tầng; bậc chịu lửa; công năng sử dụng; số lối thoát nạn): [LẬP THEO TỪNG KHỐI NHÀ]
+- Các khu vực khác ngoài nhà (tên khu vực có bố trí dây chuyền công nghệ, chứa nguyên liệu, nhiên liệu, vật tư, hàng hóa, phế liệu dễ cháy, nổ; diện tích sử dụng): [KHẢO SÁT; xác nhận nếu không có]
 
-3. Giao thông phục vụ chữa cháy, cứu nạn, cứu hộ (kích thước chiều rộng, chiều cao thông thủy của đường giao thông, vị trí bãi đỗ xe chữa cháy bên trong và bên ngoài cơ sở): [CẦN KHẢO SÁT/ĐO ĐẠC]
+3. Giao thông phục vụ chữa cháy, cứu nạn, cứu hộ (kích thước chiều rộng, chiều cao thông thủy của đường giao thông, vị trí của bãi đỗ xe chữa cháy bên trong và bên ngoài cơ sở phục vụ công tác chữa cháy, cứu nạn, cứu hộ): [KHẢO SÁT/ĐO ĐẠC]
 
 4. Nguồn nước phục vụ chữa cháy:
-- Bồn, bể chứa nước (số lượng, vị trí, khối tích, khả năng lấy nước bằng xe chữa cháy/máy bơm chữa cháy): [CẦN KIỂM KÊ]
-- Ao, hồ, sông, suối… (số lượng, vị trí, khả năng lấy nước): [CẦN KHẢO SÁT]
-- Hệ thống cấp nước chữa cháy (số lượng, vị trí bố trí trụ cấp nước chữa cháy): [CẦN XÁC MINH]
+- Bồn, bể chứa nước (số lượng, vị trí, khối tích, khả năng lấy nước bằng các phương tiện chữa cháy: xe chữa cháy, máy bơm chữa cháy): [KIỂM KÊ]
+- Ao, hồ, sông, suối… (số lượng, vị trí, khả năng lấy nước bằng các phương tiện chữa cháy: xe chữa cháy, máy bơm chữa cháy): [KHẢO SÁT]
+- Hệ thống cấp nước chữa cháy (số lượng, vị trí bố trí trụ cấp nước chữa cháy): [XÁC MINH]
 
 5. Hệ thống phòng cháy, chữa cháy, phương tiện chữa cháy, cứu nạn, cứu hộ của cơ sở(1):
 5.1. Phương tiện chữa cháy, cứu nạn, cứu hộ
@@ -296,10 +296,12 @@ II. THÔNG TIN CÓ LIÊN QUAN ĐẾN CÔNG TÁC PHÒNG CHÁY, CHỮA CHÁY, CỨ
 | 1.1 | Tủ báo cháy trung tâm | | | | |
 | 1.2 | Đầu báo cháy… | | | | |
 | 1.3 | Nút ấn báo cháy | | | | |
+| … | … | | | | |
 | 2 | Hệ thống chữa cháy tự động (nước, khí, sol khí, bột, bọt…) | | | | |
 | 2.1 | Tủ điều khiển… | | | | |
 | 2.2 | Đầu phun chữa cháy | | | | |
 | 2.3 | Trạm bơm chữa cháy | | | | |
+| … | … | | | | |
 | 3 | Hệ thống chữa cháy bằng nước | | | | |
 | 3.1 | Tủ họng nước chữa cháy | | | | |
 | 3.2 | Trạm bơm chữa cháy | | | | |
@@ -307,13 +309,13 @@ II. THÔNG TIN CÓ LIÊN QUAN ĐẾN CÔNG TÁC PHÒNG CHÁY, CHỮA CHÁY, CỨ
 | 3.4 | Họng hút nước | | | | |
 | … | … | | | | |
 
-5.3. Phương tiện chữa cháy cơ giới (số lượng, loại phương tiện): [CẦN KIỂM KÊ; nếu không có phải xác nhận]
+5.3. Phương tiện chữa cháy cơ giới (số lượng, loại phương tiện): [KIỂM KÊ]
 
 6. Tổ chức lực lượng tại chỗ(3):
 6.1. Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở (hoặc chuyên ngành):
 - Tổng số đội viên: [CẦN XÁC MINH] người;
 - Họ và tên đội trưởng: [CẦN XÁC MINH]; Số điện thoại: [CẦN XÁC MINH]
-HOẶC
+
 6.2. Tổng số [CẦN XÁC MINH] người được phân công nhiệm vụ phòng cháy, chữa cháy và cứu nạn, cứu hộ.
 
 …, ngày … tháng … năm …
@@ -336,24 +338,31 @@ CẬP NHẬT THÔNG TIN CỦA CƠ SỞ (**)
 GHI CHÚ
 (*) Khai báo lần đầu.
 (**) Khai báo cập nhật khi có thay đổi có liên quan đến công tác phòng cháy, chữa cháy, cứu nạn, cứu hộ.
-(1) Thống kê hệ thống, phương tiện: ghi rõ chủng loại, số lượng và vị trí bố trí; chỉ thống kê phương tiện bảo đảm chất lượng theo quy định.
-(2) Ghi khối nhà, gian phòng thuộc các khối nhà, khu vực trong cơ sở được trang bị phương tiện, hệ thống PCCC.
-(3) Cơ sở phải thành lập Đội PCCC và CNCH cơ sở/chuyên ngành thì ghi mục 6.1; cơ sở không thành lập đội thì ghi mục 6.2.
-☐ Đánh dấu “X” vào ô tương ứng.
+(1) Thống kê hệ thống phòng cháy, chữa cháy, phương tiện chữa cháy, cứu nạn, cứu hộ của cơ sở: ghi rõ chủng loại, số lượng và vị trí bố trí phương tiện chữa cháy, cứu nạn, cứu hộ; các hệ thống phòng cháy, chữa cháy được trang bị, số lượng và vị trí bố trí (chỉ thống kê phương tiện chữa cháy, cứu nạn, cứu hộ bảo đảm chất lượng theo quy định).
+(2) Khối nhà, gian phòng thuộc các khối nhà, khu vực trong cơ sở được trang bị phương tiện, hệ thống phòng cháy, chữa cháy.
+(3) Đối với cơ sở phải thành lập Đội phòng cháy và chữa cháy cơ sở/chuyên ngành thì ghi mục 6.1; đối với cơ sở không thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở/chuyên ngành thì ghi mục 6.2.
+☐ Đánh dấu “X” vào ô tương ứng.`;
+ const survey=`PHỤ LỤC RIÊNG – PHIẾU KHẢO SÁT VÀ MA TRẬN DỮ LIỆU PC01
+(Tài liệu nội bộ hỗ trợ thu thập thông tin; KHÔNG PHẢI MẪU PC01 VÀ KHÔNG THAY THẾ PC01)
 
-PHIẾU KHẢO SÁT NỘI BỘ – KHÔNG THAY THẾ PC01
-Nguồn dữ liệu và tình trạng xác minh:
-- Văn bản pháp lý, bản vẽ, diện tích, số tầng, công năng: [tài liệu/người xác nhận].
-- Giao thông, nguồn nước, vị trí thiết bị, tình trạng thiết bị: [khảo sát/kiểm kê/người xác nhận].
-- Lực lượng, đội trưởng, số người phân công, huấn luyện: [quyết định/danh sách/người xác nhận].
-- Nếu có nhiều địa điểm: xác định cơ sở pháp lý, đơn vị quản lý, ranh giới, địa chỉ và cách kê khai theo hướng dẫn cơ quan quản lý PCCC; không tự gộp/tách.
-- Trạng thái tài liệu: BẢN LÀM VIỆC – CHƯA ĐỦ CĂN CỨ ĐỂ KÝ/KHAI BÁO cho đến khi toàn bộ trường bắt buộc được xác minh.
+| Nhóm dữ liệu | Nguồn cần đối chiếu | Người cung cấp/xác nhận | Trạng thái | Minh chứng |
+|---|---|---|---|---|
+| Tư cách cơ sở, tên, địa chỉ, đơn vị quản lý | Quyết định thành lập, hồ sơ pháp lý, giấy tờ địa điểm | [Đầu mối] | Cần xác minh | [Tài liệu] |
+| Phân loại pháp lý, mục I.9–I.10 | Danh mục pháp lý và hồ sơ thiết kế/nghiệm thu | [Người phụ trách] | Cần đối chiếu | [Văn bản] |
+| Quy mô, từng khối nhà, tầng, diện tích, công năng, lối thoát | Hồ sơ hoàn công, bản vẽ, đo đạc thực tế | [Quản trị cơ sở vật chất] | Cần khảo sát | [Bản vẽ/biên bản] |
+| Đường tiếp cận, bãi đỗ xe chữa cháy | Khảo sát, đo kích thước, xác nhận hiện trạng | [Đầu mối] | Cần khảo sát | [Ảnh/biên bản] |
+| Nguồn nước, bể, trụ, điểm lấy nước | Hồ sơ hệ thống và kiểm tra thực địa | [Đầu mối] | Cần kiểm kê | [Sơ đồ/ảnh] |
+| Phương tiện và hệ thống PCCC | Kiểm kê theo từng khối nhà/khu vực | [Người được giao] | Cần kiểm kê | [Danh sách/ảnh] |
+| Lực lượng tại chỗ, mục 6.1 hoặc 6.2 | Quyết định thành lập đội hoặc quyết định phân công; hồ sơ huấn luyện | [Người đứng đầu] | Cần xác nhận | [Quyết định] |
+| Cơ sở có nhiều địa điểm | Hồ sơ tổ chức, ranh giới quản lý, địa chỉ từng nơi và hướng dẫn cơ quan PCCC | [Người đứng đầu] | Chưa kết luận | [Hồ sơ] |
 
-GHI CHÚ NGUỒN VÀ CĂN CỨ
-Mẫu PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP (hiệu lực từ 15/09/2026). Nội dung biểu mẫu phải được đối chiếu bản gốc chính thức trước khi nộp. Tài liệu đầu vào do người dùng cung cấp:
-${bullets(source)}
-Thông tin bổ sung: ${missing(notes,'nguồn dữ liệu/đầu mối xác nhận và thông tin bổ sung')}`;
+NGUYÊN TẮC XÁC MINH
+- Không gộp/tách địa điểm hoặc đánh dấu mục I.9, I.10, II.6 khi chưa đủ căn cứ.
+- Dữ liệu đo đạc, vị trí thiết bị, nguồn nước và đường tiếp cận phải được xác minh thực địa.
+- Trường còn thiếu phải giữ trạng thái “CẦN XÁC MINH”; bản này chưa phải hồ sơ hoàn chỉnh để ký/kê khai.`;
+ return official+`\n\n---\n\n`+survey+`\n\nCĂN CỨ MẪU: Mẫu số PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP; hiệu lực từ 15/09/2026. Đối chiếu bản gốc chính thức trước khi khai báo.\nNguồn/tài liệu đầu vào người dùng cung cấp:\n${bullets(source)}\nThông tin bổ sung: ${missing(notes,'đầu mối cung cấp và xác nhận dữ liệu')}`;
 }
+
 function actionPlan(title:string,scope:string,source:string,notes:string) {
  const all=(title+' '+scope+' '+source+' '+notes).normalize('NFC').toLocaleLowerCase('vi')
  const isPccc=/pccc|phòng cháy|chữa cháy|cứu nạn,? cứu hộ/.test(all)
