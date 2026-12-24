@@ -67,3 +67,11 @@ AI có thể trả về sơ đồ quy trình, tổ chức, tiến độ, phối 
 ### Dựng lại sơ đồ từ ảnh tham chiếu
 
 Người dùng có thể tải tối đa 4 ảnh PNG/JPEG/WEBP (mỗi ảnh tối đa 3 MB) ở mục ảnh tham chiếu. Ảnh được chuyển thành data URL ngay trên trình duyệt và gửi qua Worker bảo vệ khóa API tới mô hình có hỗ trợ thị giác máy tính (vision). Mô hình phân tích các thành phần và trả về nút/cạnh cùng tọa độ chuẩn hóa; giao diện dựng lại bằng SVG vector. Kết quả là sơ đồ tái dựng có thể phóng to, không phải bản sao pixel-perfect. Cần dùng mô hình hỗ trợ ảnh ở biến AI_MODEL; mô hình chỉ nhận văn bản sẽ không thực hiện được chức năng này. Sơ đồ mặt bằng, lối thoát nạn và bố trí thiết bị phải được đối chiếu bản gốc/khảo sát tại chỗ trước khi sử dụng. Bản Word hiện chưa nhúng SVG như hình vẽ có thể chỉnh sửa; phần sơ đồ trong Word vẫn ở dạng mô tả chữ.
+
+### Biểu mẫu chuyên ngành PCCC và CNCH
+
+- Chế độ **Biểu mẫu chuyên ngành** hỗ trợ tạo PC01 theo Mẫu số PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP (hiệu lực 15/09/2026).
+- PC01 giữ nguyên cấu trúc, trường dữ liệu, bảng 5.1/5.2, phần cập nhật và ghi chú chính thức; dữ liệu kiểm định/bảo dưỡng mở rộng phải đặt ở phiếu kiểm kê riêng.
+- PC06 là phương án chữa cháy, cứu nạn, cứu hộ của cơ sở theo mẫu riêng; không dùng PC01 hoặc phiếu khảo sát để thay thế PC06.
+- Ứng dụng tách mẫu pháp định khỏi phiếu khảo sát nội bộ, đánh dấu dữ liệu chưa xác minh, không tự phân loại cơ sở hoặc chọn nhánh lực lượng tại chỗ.
+- Với nhiều địa điểm/điểm trường, phải xác minh tư cách cơ sở, đơn vị quản lý, ranh giới và cách kê khai trước khi gộp/tách biểu mẫu.
