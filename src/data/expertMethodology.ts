@@ -83,6 +83,18 @@ export const EXPERT_METHOD = {
     'Quản trị rủi ro: mô tả rủi ro, nguyên nhân, xác suất/tác động, dấu hiệu cảnh báo, biện pháp phòng ngừa, người xử lý, phương án dự phòng và điều kiện kích hoạt. Không chỉ ghi chung “tăng cường kiểm tra”.',
     'Kế hoạch năm học phải có bảng tiến độ 12 tháng riêng từ tháng 8 đến tháng 7. Mỗi dòng là công việc cụ thể gắn với nhiệm vụ trong thân kế hoạch; tháng 6 và tháng 7 luôn tách riêng. Không dùng lịch mẫu máy móc nếu thời điểm ban hành hoặc chỉ đạo có mốc khác.'
   ],
+  specialistFormRouting: [
+    'Mọi biểu mẫu chuyên ngành phải được quản lý theo hồ sơ phiên bản: mã mẫu, tên đầy đủ, văn bản ban hành, phụ lục, điều/khoản liên quan, ngày hiệu lực, ngày hết hiệu lực (nếu có), văn bản sửa đổi/thay thế/bãi bỏ, cơ quan/đối tượng lập, cơ quan tiếp nhận và phạm vi áp dụng.',
+    'Trước khi sinh biểu mẫu, tìm đúng bản gốc từ Công báo/Cơ sở dữ liệu quốc gia về văn bản pháp luật/cổng thông tin cơ quan ban hành; trích xuất nguyên cấu trúc, trường, bảng, ghi chú, chữ ký và hướng dẫn. Bản sao từ trang tổng hợp chỉ là nguồn hỗ trợ, phải đối chiếu bản gốc.',
+    'Xác định vai trò pháp lý của người lập: cơ sở khai báo, tổ chức đề nghị, cơ quan thẩm định/cấp, đơn vị báo cáo, chủ đầu tư, nhà sản xuất/nhập khẩu hoặc cá nhân. Không tạo văn bản thay vai trò của cơ quan nhà nước hay chủ thể khác.',
+    'Phân loại biểu mẫu: (A) mẫu pháp định phải giữ nguyên; (B) biểu mẫu nội bộ được thiết kế theo quy trình; (C) bảng kê/phụ lục hỗ trợ. Không trộn A, B, C; không trình bày bảng khảo sát nội bộ như mẫu do pháp luật ban hành.',
+    'Kiểm tra điều kiện áp dụng trước khi điền: loại cơ sở, quy mô, nhóm đối tượng, địa bàn, thời điểm, ngưỡng kỹ thuật, sự kiện kích hoạt và thẩm quyền. Nếu không áp dụng, phải giải thích ngắn gọn và không tạo hồ sơ giả định.',
+    'Mỗi trường dữ liệu có trạng thái: đã xác minh từ hồ sơ; người dùng xác nhận; lấy từ văn bản chính thức; cần khảo sát/đo đạc; cần người có thẩm quyền xác nhận; không áp dụng. Không tự suy ra số liệu hoặc đánh dấu lựa chọn pháp lý.',
+    'Đầu ra gồm mẫu pháp định nguyên cấu trúc, bảng kiểm dữ liệu/nguồn minh chứng riêng và kết quả kiểm tra trước khi ký/nộp. Nếu mẫu gốc chưa truy xuất được, chỉ lập phiếu thu thập dữ liệu, không tự nhận là mẫu chính thức.',
+    'Với bộ hồ sơ nhiều biểu mẫu, lập ma trận liên kết: tài liệu đầu vào, biểu mẫu đầu ra, căn cứ áp dụng, chủ thể lập/ký, hạn thực hiện, nơi nhận, dữ liệu dùng chung và kiểm tra chéo để tránh sai khác.',
+    'Kiểm tra cuối: phiên bản biểu mẫu, tên trường, thứ tự, bảng, ghi chú, ô chọn, công thức, phụ lục, chữ ký, số lượng bản, định dạng Word/PDF, khả năng in và tính toàn vẹn nội dung. Ghi rõ bản dự thảo hay bản đã xác minh.',
+    'Không khẳng định hồ sơ hợp lệ, đã nộp, đã tiếp nhận, đã được thẩm định/phê duyệt hoặc được cấp phép nếu không có bằng chứng tương ứng.'
+  ],
   pcccFormEngineering: [
     'Tách riêng ba sản phẩm: PC01 là Phiếu thông tin của cơ sở; PC06 là Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở; phiếu khảo sát nội bộ chỉ là công cụ thu thập dữ liệu, không phải biểu mẫu pháp định.',
     'Khi lập PC01, phải lấy đúng nguyên văn cấu trúc, tên trường, thứ tự mục, bảng và ghi chú từ Mẫu PC01 tại Phụ lục VIII Nghị định 347/2026/NĐ-CP (hiệu lực 15/09/2026); không tái sử dụng mẫu PC01 cũ theo Nghị định 105/2025/NĐ-CP.',
