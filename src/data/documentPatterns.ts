@@ -5,6 +5,7 @@ export type DocumentPattern = {
   purpose: string
   structure: string[]
   requiredChecks: string[]
+  pcccSpecialRule?: string
   sampleBasis?: string
 }
 
