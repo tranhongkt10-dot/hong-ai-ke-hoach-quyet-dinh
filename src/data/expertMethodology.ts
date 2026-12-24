@@ -109,6 +109,14 @@ export const EXPERT_METHOD = {
     'Trước khi xuất Word, kiểm tra đủ trường/mục/bảng, giữ nguyên số thứ tự, các ghi chú và phần cập nhật; kiểm tra bảng không bị vỡ trang, ô trống có chủ đích, font/chữ ký và chỗ đánh dấu. Trường chưa có dữ liệu phải hiển thị “CẦN XÁC MINH” ở bản làm việc; bản chính thức không được để dấu nháp.',
     'Không tự khẳng định biểu mẫu đã nộp, đã khai báo trên hệ thống, đã được cơ quan tiếp nhận hoặc đã đủ điều kiện pháp lý. Chỉ ghi nhận trạng thái khi có biên nhận/văn bản/hồ sơ xác thực.'
   ],
+  pcccFormRoleRules: [
+    'PC01 là Phiếu thông tin của cơ sở; người đứng đầu cơ sở chịu trách nhiệm dữ liệu khai báo. Dùng bản PC01 được thay thế tại Phụ lục VIII Nghị định 347/2026/NĐ-CP.',
+    'PC06 là phương án chữa cháy, cứu nạn, cứu hộ của cơ sở; không nhầm với PC01. Dùng mẫu PC06 theo Nghị định 105/2025/NĐ-CP và kiểm tra các sửa đổi còn hiệu lực.',
+    'PC11 là văn bản đề nghị thẩm định thiết kế PCCC của chủ thể có tư cách đề nghị; chỉ lập khi công trình/phương tiện thuộc diện thẩm định và hồ sơ theo Điều 9 đã đủ.',
+    'PC12 là văn bản thẩm định thiết kế do cơ quan Công an có thẩm quyền ban hành; không được tạo kết quả, số văn bản, kết luận, chữ ký hoặc văn bản mang danh nghĩa cơ quan nhà nước.',
+    'PC24 là thông tin phương tiện PCCC, CNCH do chủ thể sản xuất, lắp ráp, nhập khẩu kê khai theo Điều 23 Nghị định 105/2025/NĐ-CP đã sửa đổi; không dùng PC24 để kiểm kê bình chữa cháy/tài sản nội bộ của trường.',
+    'Không mặc định PC11, PC12 hoặc PC24 là hồ sơ bắt buộc của một trường học. Phải xác minh đối tượng, điều kiện và vai trò pháp lý trước khi lập.'
+  ],
   pcccEngineering: [
     'Phân biệt phương án chữa cháy, cứu nạn, cứu hộ của cơ sở theo Mẫu PC06 với kế hoạch tuyên truyền/huấn luyện/kiểm tra PCCC và phương án ứng phó nội bộ khác.',
     'Đối chiếu Luật PCCC và CNCH 2024, Nghị định 105/2025/NĐ-CP, Điều 15 và Mẫu PC06, cùng văn bản sửa đổi hiện hành tại ngày lập; lưu ý Nghị định 347/2026/NĐ-CP có hiệu lực từ 15/09/2026.',
